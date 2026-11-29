@@ -1,0 +1,83 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-11-28T11:54:57.105970+00:00",
+  "lesson": "teaser_cabin_ten_thousand_days",
+  "title": "A Thousand Ways, Ten Thousand Days: The House You Grow Into: the teaser",
+  "chapters": [
+    {
+      "slug": "slices",
+      "title": "DOMESIM",
+      "narration": [
+        "How a house is sold, and the other way."
+      ],
+      "start": 0.0,
+      "end": 3.8000000000000003
+    },
+    {
+      "slug": "harvest",
+      "title": "Twenty-two minutes",
+      "narration": [
+        "The part the owner timed."
+      ],
+      "start": 3.8000000000000003,
+      "end": 7.2
+    },
+    {
+      "slug": "sixteenth",
+      "title": "Half the weight",
+      "narration": [
+        "The skinny first frame."
+      ],
+      "start": 7.2,
+      "end": 10.6
+    },
+    {
+      "slug": "layers",
+      "title": "A dome inside a dome",
+      "narration": [
+        "Depth, not thickness."
+      ],
+      "start": 10.6,
+      "end": 14.0
+    },
+    {
+      "slug": "core",
+      "title": "The column in the middle",
+      "narration": [
+        "A tetrahedron with its top cut off."
+      ],
+      "start": 14.0,
+      "end": 17.824
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "The full film works every number on screen. It is linked below."
+      ],
+      "start": 17.824,
+      "end": 22.872
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Where would you build one? Tell me, and send this to one person who should see it."
+      ],
+      "start": 22.872,
+      "end": 28.927999999999997
+    }
+  ],
+  "render_config": {
+    "orientation": "portrait",
+    "size": "1080x1920",
+    "fps": 30,
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "+8%",
+    "voice_pitch": "-2Hz",
+    "voice_volume": "+0%",
+    "video_encoder": "libx264",
+    "video_preset": "medium",
+    "no_narration": false
+  }
+}

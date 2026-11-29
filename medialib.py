@@ -433,24 +433,58 @@ def _main_file(o: Output) -> Path | None:
     return plain[0] if plain else None
 
 
+_ROW = re.compile(r"^\| (\d{4}) \| \[([^\]]+)\]\(([^)]*)\) \| v(\d+) \| (\S+) \| (\S+) \| ([\d.,]+) (MB|GB) \|$")
+
+
+def _recorded_rows() -> dict[int, tuple]:
+    """The rows INDEX.md already holds: (slug, rel, version, made, kind, bytes) by number."""
+    path = LIBRARY / "INDEX.md"
+    out = {}
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = _ROW.match(line)
+            if m:
+                n = float(m.group(7).replace(",", "")) * (1e9 if m.group(8) == "GB" else 1e6)
+                out[int(m.group(1))] = (m.group(2), m.group(3), int(m.group(4)), m.group(5), m.group(6), n)
+    return out
+
+
 def write_index() -> tuple[Path, Path]:
     """deliverables/INDEX.md and index.html: every output, newest first, with its number,
-    its concept, its iteration, the day it was made and its size."""
-    all_out = sorted(outputs(), key=lambda o: o.seq, reverse=True)
-    total = sum(o.size for o in all_out)
-    concepts = len({o.slug for o in all_out})
+    its concept, its iteration, the day it was made and its size.
+
+    A library can be partial -- a git clone carries the small files but not the videos, and a
+    machine may lack folders another made. So a row the index already records is kept as recorded
+    unless its folder has grown since (then it is measured again, keeping its recorded date); a
+    folder missing here keeps its row too. New outputs are measured. The totals count the merged rows."""
+    recorded = _recorded_rows()
+    rows_by_seq = {}
+    for o in outputs():
+        main = _main_file(o)
+        row = (o.slug, (main or o.folder).relative_to(LIBRARY).as_posix(), o.version, o.made.isoformat(), o.kind, o.size)
+        old = recorded.get(o.seq)
+        if old and old[0] == o.slug:
+            # recorded rows stand (a clone's file dates are its checkout's) unless the folder has grown
+            grown = o.size > old[5] * 1.05 + 1e5
+            rows_by_seq[o.seq] = (row[:3] + (old[3],) + row[4:]) if grown else old
+        else:
+            rows_by_seq[o.seq] = row
+    for seq, old in recorded.items():
+        rows_by_seq.setdefault(seq, old)
+    merged = sorted(rows_by_seq.items(), reverse=True)
+    total = sum(r[5] for _s, r in merged)
+    concepts = len({r[0] for _s, r in merged})
+    count = len(merged)
     md = ["# The library\n",
-          f"{len(all_out)} outputs of {concepts} concepts, {_mb(total)}. One folder per output, numbered in "
+          f"{count} outputs of {concepts} concepts, {_mb(total)}. One folder per output, numbered in "
           "the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.\n",
           "| # | output | iteration | made | kind | size |", "|---|---|---|---|---|---|"]
     rows = []
-    for o in all_out:
-        main = _main_file(o)
-        rel = (main or o.folder).relative_to(LIBRARY).as_posix()
-        md.append(f"| {o.seq:04d} | [{o.slug}]({rel}) | v{o.version} | {o.made.isoformat()} | {o.kind} | {_mb(o.size)} |")
-        rows.append(f"<tr><td class=n>{o.seq:04d}</td><td><a href='{html.escape(rel)}'>{html.escape(o.slug)}</a></td>"
-                    f"<td>v{o.version}</td><td>{o.made.isoformat()}</td><td class=k>{o.kind}</td>"
-                    f"<td class=n>{_mb(o.size)}</td></tr>")
+    for seq, (slug, rel, version, made, kind, size) in merged:
+        md.append(f"| {seq:04d} | [{slug}]({rel}) | v{version} | {made} | {kind} | {_mb(size)} |")
+        rows.append(f"<tr><td class=n>{seq:04d}</td><td><a href='{html.escape(rel)}'>{html.escape(slug)}</a></td>"
+                    f"<td>v{version}</td><td>{made}</td><td class=k>{kind}</td>"
+                    f"<td class=n>{_mb(size)}</td></tr>")
     md_path = LIBRARY / "INDEX.md"
     md_path.write_text("\n".join(md) + "\n", encoding="utf-8")
     page = f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -463,7 +497,7 @@ td.k {{ color:var(--mut); }} td.n {{ font-variant-numeric:tabular-nums; color:va
 a {{ color:var(--acc); text-decoration:none; word-break:break-word; }} p {{ color:var(--mut); }}
 input {{ width:100%; box-sizing:border-box; padding:8px; font:inherit; margin:10px 0; background:transparent; color:var(--ink); border:1px solid var(--line); }}
 .wrap {{ overflow-x:auto; }}
-</style></head><body><h1>The library</h1><p>{len(all_out)} outputs of {concepts} concepts, {_mb(total)}. Newest first.</p>
+</style></head><body><h1>The library</h1><p>{count} outputs of {concepts} concepts, {_mb(total)}. Newest first.</p>
 <input id=q placeholder="Filter by name, kind or date"><div class=wrap><table><tr><th>#</th><th>output</th><th>iteration</th>
 <th>made</th><th>kind</th><th>size</th></tr>{''.join(rows)}</table></div>
 <script>q.oninput=()=>{{const t=q.value.toLowerCase();document.querySelectorAll('tr').forEach((r,i)=>{{if(i)r.style.display=r.textContent.toLowerCase().includes(t)?'':'none'}})}}</script>

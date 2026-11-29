@@ -1,0 +1,2 @@
+landscape: C:\Users\Don\Desktop\DomeSimulator\deliverables\0626-web-a-thousand-ways-ten-thousand-days-v2\web-a-thousand-ways-ten-thousand-days-v2.mp4
+portrait:  C:\Users\Don\Desktop\DomeSimulator\deliverables\0626-web-a-thousand-ways-ten-thousand-days-v2\web-a-thousand-ways-ten-thousand-days-v2-vertical.mp4

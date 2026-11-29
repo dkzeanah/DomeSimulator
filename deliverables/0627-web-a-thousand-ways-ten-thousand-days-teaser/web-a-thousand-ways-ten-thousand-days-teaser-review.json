@@ -1,0 +1,79 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-11-28T22:31:03",
+  "lesson": "teaser_cabin_ten_thousand_days",
+  "engine": "web",
+  "title": "A Thousand Ways, Ten Thousand Days: The House You Grow Into: the teaser",
+  "chapters": [
+    {
+      "slug": "slices",
+      "title": "A THOUSAND CUTS, TEN THOUSAND DAYS",
+      "narration": [
+        "A house is not sold to you. It is sliced: 44 slices, then 360 payments, over 10,957 days."
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 10.1164
+    },
+    {
+      "slug": "harvest",
+      "title": "SLICE THE LOG INSTEAD",
+      "narration": [
+        "The other way starts with 1.5 trees and 3.5 gallons of saw fuel."
+      ],
+      "equations": [],
+      "start": 10.1164,
+      "end": 16.3743
+    },
+    {
+      "slug": "flip",
+      "title": "Flip the inner wedge",
+      "narration": [
+        "Flip the inner ring of wedges, and every triangle becomes a seat a panel drops into."
+      ],
+      "equations": [],
+      "start": 16.3743,
+      "end": 23.396900000000002
+    },
+    {
+      "slug": "heat",
+      "title": "Warm air, not smoke",
+      "narration": [
+        "Warm air in the steel seams. The smoke goes up the chimney."
+      ],
+      "equations": [],
+      "start": 23.3969,
+      "end": 28.2549
+    },
+    {
+      "slug": "challenge",
+      "title": "THE WHOLE BILL",
+      "narration": [
+        "The whole shell: $1,807. The same shell, bought the usual way: $13,329."
+      ],
+      "equations": [],
+      "start": 28.2548,
+      "end": 38.6457
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "Every number is worked on screen in the full film, linked below."
+      ],
+      "equations": [],
+      "start": 38.6457,
+      "end": 43.8754
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Think it can be done for less? Prove it. Please do."
+      ],
+      "equations": [],
+      "start": 43.8754,
+      "end": 48.8754
+    }
+  ]
+}

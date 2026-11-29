@@ -57,6 +57,8 @@ RECORDS = {
 #: Library names that an older version of a command used.
 ALIASES = {
     "cabin-2v-geodesic-masterclass": "film:cabin_2v",
+    # the first web teaser, named from the film's whole title before teasers were named web-<film>-teaser
+    "web-a-thousand-ways--ten-thousand-days--the-house-you-grow-into--the-teaser": "film:cabin_ten_thousand_days",
 }
 
 QUEUE_ORDER = {"high": 0, "normal": 1, "low": 2}
@@ -134,7 +136,7 @@ def films() -> tuple[list[dict], list[dict]]:
         except Exception:
             pass
         if L is not None and getattr(L, "engine", "") == "web":
-            names.add(f"web-{slug}")
+            names |= {f"web-{slug}", f"web-{slug}-teaser"}     # a web film's cut, and its teaser
         names |= {a for a, t in ALIASES.items() if t == f"film:{d.lesson}"}
         row = {"key": d.lesson, "title": title, "cmd": f"py -3.12 -m film make {d.lesson}", "names": names,
                "length": _minutes(L) if L else "", "engine": getattr(L, "engine", "") if L else ""}
@@ -183,7 +185,9 @@ def presentations() -> list[dict]:
 
 def others() -> list[dict]:
     return [{"key": "cold_open", "title": "The 40-Hour Cabin: the cold open (both cuts and the release)",
-             "cmd": "py -3.12 -m wedge_book.cold_open", "names": {"the-40-hour-cabin-cold-open"}}]
+             "cmd": "py -3.12 -m wedge_book.cold_open", "names": {"the-40-hour-cabin-cold-open"}},
+            {"key": "brush_reel", "title": "The brush reel: every drawable element for ten frames, its music and the outro",
+             "cmd": "py -3.12 -m brushset reel", "names": {"brush-reel"}}]
 
 
 # ----------------------------------------------------------------------

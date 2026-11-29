@@ -61,6 +61,13 @@ class Chapter:
     chapter at all -- which is what keeps every shipped film re-rendering
     exactly as it shipped."""
 
+    motion: Mapping[str, object] | None = None
+    """What moves in this chapter's shot, for the film charter (``film_charter.json``):
+    ``{"actor": "builder", "does": "rip", "camera": "track", ...}``. ``does`` names a cast
+    action (sketch_claude/static/cast.js) or a process (sketch_claude/static/motion.js);
+    ``camera`` names a move. ``None`` for every film made before the charter, which
+    ``py -3.12 -m film_charter check`` reports rather than refuses."""
+
 
 # A scene painter receives the live app, the two geometry batches it should
 # fill, and the chapter's 0..1 progress.

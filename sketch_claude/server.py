@@ -241,9 +241,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self._file(STATIC / "season.html")
             if u.path in ("/lesson", "/lesson/"):
                 return self._file(STATIC / "lesson.html")
+            if u.path == "/api/brushset":
+                # the brush set's elements (brushset.py), for the brush reel page
+                import brushset as BS
+                items, _meta = BS.rows()
+                eng = parse_qs(u.query).get("engine", [""])[0]
+                return self._json([{k: r[k] for k in ("id", "kind", "engine", "family", "name", "file", "line")}
+                                   for r in items if not eng or r["engine"] == eng])
             if u.path.startswith("/api/lesson/"):
                 from . import lesson_web as L
-                return self._json(L.public_spec(u.path.rsplit("/", 1)[1]))
+                quick = parse_qs(u.query).get("quick", [""])[0] == "1"       # a preview timed by its words
+                return self._json(L.public_spec(u.path.rsplit("/", 1)[1], quick))
             if u.path.startswith("/api/season/"):
                 from . import writers as WR
                 parts = u.path.split("/")[3:]
@@ -336,6 +344,13 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(E.render_finish(meta["id"], raw[4 + k:], meta))
                 if u.path == "/api/render/abort":
                     return self._json(E.render_abort(q.get("id", "")))
+            if u.path == "/api/brushreel-frame":
+                q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                folder = Path(__file__).resolve().parents[1] / "tmp" / "brushreel" / "web"
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / f"{int(q['n']):05d}.jpg").write_bytes(raw)
+                return self._json({"ok": True})
             if u.path in ("/api/lesson-finish", "/api/lesson-still"):
                 from . import lesson_web as L
                 q = {k: v[0] for k, v in parse_qs(u.query).items()}

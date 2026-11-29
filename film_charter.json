@@ -1,0 +1,505 @@
+{
+  "title": "Film charter",
+  "about": "What every film build applies without being told. The owner edits it here (py -3.12 -m film_charter serve); every `film show` / `film make` checks a film against it, and every Claude session reads it through CLAUDE.md. A rule the owner marks 'block' stops `film make` when its check fails.",
+  "groups": [
+    {
+      "id": "engine",
+      "title": "Engine and pipeline"
+    },
+    {
+      "id": "truth",
+      "title": "Truth on screen"
+    },
+    {
+      "id": "words",
+      "title": "Words and voice"
+    },
+    {
+      "id": "motion",
+      "title": "Picture and motion"
+    },
+    {
+      "id": "release",
+      "title": "Every render is a release"
+    }
+  ],
+  "rules": [
+    {
+      "id": "engine-web",
+      "group": "engine",
+      "title": "New films are made on the web engine",
+      "rule": "A new film's Lesson sets engine=\"web\" and is rendered with `py -3.12 -m film make <key>` (the web engine is then automatic). The moderngl engine stays only for re-renders of films made before this rule.",
+      "why": "The web engine has the cast, the camera department and frames that are a pure function of time: it is where motion lives.",
+      "source": "owner, 2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "check",
+      "check": "engine",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "film-make",
+      "group": "engine",
+      "title": "One way to make a film",
+      "rule": "`film show` first, `film stills` of every new or changed chapter, then `film make`. No staged one-off render scripts; a video made another way gets its source added to render_commands.py before it is reported done.",
+      "why": "So any machine can make every video again from RENDER_COMMANDS.txt, with no AI.",
+      "source": "CLAUDE.md",
+      "added": "standing",
+      "enforce": "check",
+      "check": "render_commands",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "append-only",
+      "group": "engine",
+      "title": "Never overwrite a deliverable",
+      "rule": "Every render claims a new numbered folder in deliverables/ (-v2, -v3 ...). Nothing finished is replaced; deleting an old cut is a separate, deliberate act.",
+      "why": "A cut took hours and may already have been sent somewhere.",
+      "source": "CLAUDE.md",
+      "added": "standing",
+      "enforce": "code",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": "Enforced by deliverables.next_version_path and film.claim."
+    },
+    {
+      "id": "clone",
+      "group": "engine",
+      "title": "Render and commit in the clone",
+      "rule": "Renders, commits and pushes happen in C:\\Users\\Don\\Desktop\\DomeSimulator. After a render there, restore the committed INDEX.md, index.html and RENDER_COMMANDS.txt and add only the new rows (the clone has no videos, so its rebuilds drop rows).",
+      "why": "DomeSim is not a git repository and lacks the library.",
+      "source": "machine notes, 2026-11-22",
+      "added": "standing",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "computed",
+      "group": "truth",
+      "title": "Numbers are computed, not typed",
+      "rule": "Every figure on screen traces to code. Prices, rates and other inputs that cannot be derived sit in a constants table, each labelled owner / measured / estimate / assumption / standard, and that table is on screen before the figures are used.",
+      "why": "If two films state the same figure, they read it from the same function.",
+      "source": "CLAUDE.md",
+      "added": "standing",
+      "enforce": "check",
+      "check": "inputs_first",
+      "enabled": true,
+      "block": false,
+      "params": {
+        "within_first_chapters": 3
+      },
+      "note": ""
+    },
+    {
+      "id": "unflattering",
+      "group": "truth",
+      "title": "Show the number that doesn't help",
+      "rule": "When a conclusion is unflattering, it is on screen with its number, next to the ones that help.",
+      "why": "Several screens in this repository exist only to state the number that does not help the argument.",
+      "source": "CLAUDE.md",
+      "added": "standing",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "like-for-like",
+      "group": "truth",
+      "title": "Compare like with like",
+      "rule": "A comparison sets the same job against the same job (the dome's shell against a house's shell, not against a finished house) and says what it leaves out.",
+      "why": "A promotional film is trusted only as long as its comparisons are fair.",
+      "source": "2026-11-28 teaser",
+      "added": "2026-11-28",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "hazards",
+      "group": "truth",
+      "title": "Hazards on screen, with the safe way",
+      "rule": "Anything involving fire, fuel, solvents, flue gas, heights, lifting or loads overhead shows its hazard with a number and the safe way to do it. A method the numbers show is unsafe is called unsafe, and the safe version is shown beside it.",
+      "why": "Viewers copy what they see. A teaching film is responsible for what happens when they do.",
+      "source": "2026-11-28 (stove gas in wooden seams)",
+      "added": "2026-11-28",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "corrections",
+      "group": "truth",
+      "title": "Corrections belong on camera",
+      "rule": "If a published film said something wrong, the new cut names the error and corrects it in a chapter of its own (lesson_wedge_why.py is the pattern). An unpublished cut is simply re-cut as a new version.",
+      "why": "A silent re-cut leaves the people who saw the first one believing it.",
+      "source": "CLAUDE.md",
+      "added": "standing",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "motto",
+      "group": "words",
+      "title": "The motto is a fight, not a figure of speech",
+      "rule": "\"Slice a consumer a thousand ways over ten thousand days\" is death by a thousand cuts, applied to owning a home: affording it, paying for it, paying it off. The project exists to fight it. Never call it a figure of speech or rhetoric; its counted figures (slices, payments, days) come from two_v_demo/ten_thousand_days.py.",
+      "why": "Everyone has heard of death by a thousand cuts; it needs no apology.",
+      "source": "owner, 2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "check",
+      "check": "motto",
+      "enabled": true,
+      "block": true,
+      "params": {
+        "motto": "Slice a consumer a thousand ways over ten thousand days.",
+        "banned": [
+          "figure of speech",
+          "rhetorical",
+          "manner of speaking",
+          "just an expression"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "id": "multifunction",
+      "group": "words",
+      "title": "The answer: bare minimums that grow",
+      "rule": "A film on the theme shows the answer: bare minimums, reusable, expandable, able to grow over time, versatile and multifunctional, with every part doing two or more jobs. The stove heats the room and the frame. The seam liner is the duct, the starting jig, the alignment and a steel tie. The skin is weather barrier and rain catchment, and it comes off. The utility core is portable and carries every service one person needs.",
+      "why": "It is the project's answer to the thousand cuts: fewer parts, each doing more.",
+      "source": "owner, 2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "hook",
+      "group": "words",
+      "title": "Hook first, with a number",
+      "rule": "The first chapter states the film's sharpest claim with its number.",
+      "why": "A feed gives a film three seconds to earn the fourth.",
+      "source": "teasers.py",
+      "added": "standing",
+      "enforce": "check",
+      "check": "hook",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "pronouns",
+      "group": "words",
+      "title": "Nobody's pronouns are guessed",
+      "rule": "The builder and the owner are 'they' unless the owner says otherwise.",
+      "why": "A guess misgenders a real person; the neutral word never does.",
+      "source": "standing",
+      "added": "standing",
+      "enforce": "check",
+      "check": "pronouns",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "voice",
+      "group": "words",
+      "title": "Voice",
+      "rule": "The house voice (en-US-AndrewMultilingualNeural) unless a film is narrated in the owner's own voice (`--voice mine --pace 1.5`).",
+      "why": "One recognisable narrator across the library.",
+      "source": "film.py",
+      "added": "standing",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {
+        "default": "house",
+        "owner_pace": 1.5
+      },
+      "note": ""
+    },
+    {
+      "id": "subject",
+      "group": "motion",
+      "title": "A subject in motion in every shot",
+      "rule": "Every chapter has a subject doing something: the builder performing the step the narration describes (walking, sawing, spraying, lifting, strapping, laying in), or the thing itself moving (a log being ripped, a panel dropping into its seat, gas flowing, rain falling). The film module declares it in MOTION, one entry per chapter.",
+      "why": "Static shots lose the viewer; a person doing the work teaches the work.",
+      "source": "owner, 2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "check",
+      "check": "motion_plan",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": "atleast ONE per chapter, not ONLY."
+    },
+    {
+      "id": "camera",
+      "group": "motion",
+      "title": "The camera never stands still",
+      "rule": "Every shot moves: a push, pull, pan, orbit, crane, track or dolly, with Ken Burns moves on stills and sheets. No locked frame longer than max_static_s seconds.",
+      "why": "Movement carries the eye from one point to the next.",
+      "source": "owner, 2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "check",
+      "check": "camera_moves",
+      "enabled": true,
+      "block": false,
+      "params": {
+        "max_static_s": 3,
+        "moves": [
+          "push",
+          "pull",
+          "pan",
+          "orbit",
+          "crane",
+          "track",
+          "dolly"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "id": "process",
+      "group": "motion",
+      "title": "Show the action the words describe",
+      "rule": "When the narration describes doing something, the picture does it. The chainsaw runs the length of the log with chips flowing. The sprayer wets the cloth and the cloth changes colour. Treated cloth sheds rain. Straps wrap, panels drop into their seats, and the dome rises on its cables.",
+      "why": "Telling without showing is a slideshow.",
+      "source": "owner, 2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "check",
+      "check": "process_match",
+      "enabled": true,
+      "block": false,
+      "params": {
+        "keywords": {
+          "\\bchainsaw|\\brip\\b|\\bripped\\b|\\bripping\\b": "rip",
+          "\\bspray": "spray",
+          "\\brain\\b|\\brainwater\\b": "rain",
+          "\\bpie\\b|\\bslices\\b": "pie",
+          "\\bstraps?\\b|\\bbands?\\b|\\bbanding\\b": "band",
+          "\\blay (it |them |panels )?in\\b|\\blaid in\\b|\\bdrops? into\\b": "drop_in",
+          "\\bhoist|\\bwinch|\\blift it\\b": "crank|lift",
+          "\\bsmoke\\b|\\bflue\\b|\\bwarm air\\b|\\bducts?\\b": "flow",
+          "\\bdriven\\b|\\bdrive (it|them)\\b|\\bsplines?\\b": "drive"
+        }
+      },
+      "note": "Each key is a regular expression matched against the narration; the value is the action or process (| for either) the chapter's motion must include."
+    },
+    {
+      "id": "live-charts",
+      "group": "motion",
+      "title": "Charts build as they are spoken",
+      "rule": "A chart builds in real time, and the part being spoken about is highlighted (lifted, brightened) at the moment its words are said.",
+      "why": "The eye goes where the voice is.",
+      "source": "owner, 2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": "The pie process in the motion library takes cue phrases and highlights each slice as it is spoken."
+    },
+    {
+      "id": "reuse-motion",
+      "group": "motion",
+      "title": "Reuse the motion library, and grow it",
+      "rule": "Actions come from the cast (sketch_claude/static/cast.js) and the process library (sketch_claude/static/motion.js). A new action is added to the library as an evergreen piece, never written into one film only.",
+      "why": "Every film after this one gets the animation for free.",
+      "source": "owner, 2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "check",
+      "check": "actions_known",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "cabin-world",
+      "group": "motion",
+      "title": "The Cabin World is the set",
+      "rule": "New films are set on the hilltop at sunset: the solver's dome on its pad, the builder, the log, the stump and chainsaw, the member stack. Cameras aim at landmarks by name, never at copied coordinates.",
+      "why": "One recognisable place; the solver's dome, not a sketch of one.",
+      "source": "CLAUDE.md",
+      "added": "standing",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "stills",
+      "group": "motion",
+      "title": "Look before rendering",
+      "rule": "Run the lesson's selftest and look at a still from every new or changed chapter before rendering.",
+      "why": "A render takes an hour or more; a wrong camera found afterwards costs all of it.",
+      "source": "CLAUDE.md",
+      "added": "standing",
+      "enforce": "manual",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "brush-set",
+      "group": "motion",
+      "title": "Know the brushes before painting",
+      "rule": "Before writing a film, read brushset/BRUSHES.md (one line per drawable element: characters, actions, processes, camera moves, stage looks, moderngl scenes, poses, icons, moods) and reuse what is there; browse brushset/viewer.html to see each one move. After adding or changing an element, rescan (py -3.12 -m brushset) so the next film knows it; re-render the reel (py -3.12 -m brushset reel) when there are new things to see.",
+      "why": "The line-up is cheaper to read than the code, and a model that knows it reuses instead of re-inventing.",
+      "source": "owner, 2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "check",
+      "check": "brushset_fresh",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "release-set",
+      "group": "release",
+      "title": "The whole set, every time",
+      "rule": "Landscape cut, phone cut, captions, and a release folder with a thumbnail per chapter and YouTube / Facebook / Instagram copy with hashtags; then the teaser.",
+      "why": "One render produces a set, not a file.",
+      "source": "CLAUDE.md",
+      "added": "standing",
+      "enforce": "check",
+      "check": "release_set",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "teaser",
+      "group": "release",
+      "title": "A hand-written teaser",
+      "rule": "A film that carries the argument gets a hand-written teaser in teasers.SPECS: the motto or its sharpest claim with a number as the hook, ending on a dare or a question.",
+      "why": "The automatic teaser opens on a chapter promise and says no number.",
+      "source": "2026-11-28",
+      "added": "2026-11-28",
+      "enforce": "check",
+      "check": "teaser_spec",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    },
+    {
+      "id": "hashtags",
+      "group": "release",
+      "title": "Hashtags of its own",
+      "rule": "A new film gets its own entry in release.HASHTAG_BANK.",
+      "why": "Each film is found by its own audience.",
+      "source": "CLAUDE.md",
+      "added": "standing",
+      "enforce": "check",
+      "check": "hashtags",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "stove-jobs",
+      "film": "cabin_ten_thousand_days",
+      "status": "settled",
+      "question": "The stove does two jobs. Which two?",
+      "options": [
+        "It heats the room, and through the seam ducts it heats the frame",
+        "Heat and cooking",
+        "All three: the room, the frame and cooking"
+      ],
+      "choice": 2,
+      "answer": ""
+    },
+    {
+      "id": "flue-seams",
+      "film": "cabin_ten_thousand_days",
+      "status": "settled",
+      "question": "Running stove smoke through the wooden seams: wood held above about 77 C slowly chars, and smoke below about 121 C leaves creosote, so there is no temperature at which it is safe in wood. What does the film show?",
+      "options": [
+        "The numbers, then the safe version: a sealed steel flue up the core, and warm clean air (from a jacket on the flue) through the seams",
+        "Only the smoke version, as first described",
+        "Both versions side by side, with the numbers"
+      ],
+      "choice": 0,
+      "answer": "its lined with metal, by the time the heat passes through wood, it should be cooler due to heat sink metal layered key / triangular ducting."
+    },
+    {
+      "id": "liner-metal",
+      "film": "cabin_ten_thousand_days",
+      "status": "settled",
+      "question": "What metal is the seam liner?",
+      "options": [
+        "Steel: it holds at chimney-fire temperatures and carries the seam tension",
+        "Aluminium: lighter and stores more heat per kilogram, but melts at 660 C"
+      ],
+      "choice": 0,
+      "answer": ""
+    },
+    {
+      "id": "voice-v2",
+      "film": "cabin_ten_thousand_days",
+      "status": "settled",
+      "question": "Who narrates the new cut?",
+      "options": [
+        "The house voice",
+        "The owner's own voice at 1.5x"
+      ],
+      "choice": 0,
+      "answer": ""
+    },
+    {
+      "id": "published-0617",
+      "film": "cabin_ten_thousand_days",
+      "status": "settled",
+      "question": "Was cut 0617 posted anywhere?",
+      "options": [
+        "No: re-cut it as a new version",
+        "Yes: the new cut adds an on-camera correction chapter"
+      ],
+      "choice": 0,
+      "answer": ""
+    },
+    {
+      "id": "published-0622",
+      "film": "cabin_ten_thousand_days",
+      "status": "open",
+      "question": "Was cut 0622 posted anywhere? The new cut (2026-11-28 edits) changes the sawing to 7.9 hours (0622 said 3.1, from cut area alone) and adds the wooden key.",
+      "options": [
+        "No: re-cut it as a new version (proposed)",
+        "Yes: the new cut adds an on-camera correction chapter for the sawing time"
+      ],
+      "choice": 0,
+      "answer": "Proposed by Claude: not posted (made the same day); re-cut as a new numbered version."
+    }
+  ],
+  "validations": {}
+}

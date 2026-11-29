@@ -22,7 +22,7 @@
 # render; `py -3.12 -m film show <lesson>` says what a make will do without rendering anything.
 
 #==================================================================================================
-# 1. The films, as they shipped (49)
+# 1. The films, as they shipped (50)
 # Each also makes its phone cut, its release folder (thumbnails, captions, descriptions) and its teaser.
 #==================================================================================================
 # sketch_gpt_pilot: Nearly Level: S01E01 / Shelf Esteem; about 66 s; made before: 0584 (2026-10-19)
@@ -97,6 +97,8 @@ py -3.12 -m film make seam
 py -3.12 -m film make cabin_linseed_oil
 # cabin_irori: The Irori: A Sunken Hearth Under the Dome's Apex; about 9 min; made before: 0611 (2026-11-10), 0612 (2026-11-10)
 py -3.12 -m film make cabin_irori
+# cabin_ten_thousand_days: A Thousand Ways, Ten Thousand Days: The House You Grow Into; about 17 min; made before: 0617 (2026-11-28), 0619 (2026-11-28), 0620 (2026-11-28), 0622 (2026-11-28), 0623 (2026-11-28), 0626 (2026-11-28), 0627 (2026-11-28)
+py -3.12 -m film make cabin_ten_thousand_days
 # cabin_wedge_explained: The Wedge Dome, Explained; about 9 min; made before: 0279 (2026-09-28), 0284 (2026-09-28), 0286 (2026-09-28)
 py -3.12 -m film make cabin_wedge_explained
 # cabin_seam_climate: Which Way the Seam Breathes; about 18 min; made before: 0327 (2026-09-30), 0332 (2026-09-30), 0423 (2026-10-03), 0426 (2026-10-03), 0432 (2026-10-04)
@@ -186,10 +188,12 @@ py -3.12 presenter_studio.py export case_market_fit
 py -3.12 presenter_studio.py export accessibility
 
 #==================================================================================================
-# 5. Other films (1)
+# 5. Other films (2)
 #==================================================================================================
 # cold_open: The 40-Hour Cabin: the cold open (both cuts and the release); made before: 0276 (2026-09-27), 0278 (2026-09-28)
 py -3.12 -m wedge_book.cold_open
+# brush_reel: The brush reel: every drawable element for ten frames, its music and the outro; made before: 0621 (2026-11-28), 0624 (2026-11-28), 0625 (2026-11-28)
+py -3.12 -m brushset reel
 
 #==================================================================================================
 # 6. Cabin World re-renders: the re-render queue, high priority first (38)

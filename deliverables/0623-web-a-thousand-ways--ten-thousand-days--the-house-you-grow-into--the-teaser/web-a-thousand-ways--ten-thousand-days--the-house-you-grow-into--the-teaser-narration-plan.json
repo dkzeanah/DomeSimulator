@@ -1,0 +1,39 @@
+{
+  "engine": "web (sketch_claude/lesson_web.py)",
+  "lesson": "teaser_cabin_ten_thousand_days",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+8%",
+    "pitch": "-2Hz"
+  },
+  "speech_delay": 0.55,
+  "tail_padding": 0.85,
+  "chapter_durations": [
+    10.1164,
+    5.991,
+    7.0226,
+    4.858,
+    9.7413,
+    5.2297,
+    5.0
+  ],
+  "chapter_starts": [
+    0.0,
+    10.1164,
+    16.1074,
+    23.13,
+    27.9879,
+    37.7292,
+    42.9589
+  ],
+  "speech_durations": [
+    8.7164,
+    4.591,
+    5.6226,
+    3.458,
+    8.3413,
+    3.8297,
+    2.8635
+  ],
+  "total_duration": 47.9589
+}

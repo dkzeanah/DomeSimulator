@@ -45,6 +45,8 @@ ROOT = Path(__file__).resolve().parents[1]
 STILLS = ROOT / "tmp" / "lesson-stills"
 FPS = 30
 TITLE_HOLD = 2.4          # seconds the chapter's title card stays up before it shrinks to the badge
+STALL_S = 20 * 60         # a pass with no progress line for this long has stalled
+SEGMENT = 4500            # frames one browser page draws before a fresh one takes over (150 s at 30 fps)
 
 
 def _lesson(key: str):
@@ -153,15 +155,34 @@ def equations_rings() -> dict[str, list[str]]:
     return gs.equations()
 
 
+def stage_ten_thousand() -> dict:
+    """A Thousand Ways, Ten Thousand Days: the Cabin World on the web (static/stage_thousand.js)."""
+    from two_v_demo import lesson_ten_thousand_days as lt
+    return lt.web_stage()
+
+
+def equations_ten_thousand() -> dict[str, list[str]]:
+    from two_v_demo import lesson_ten_thousand_days as lt
+    return lt.web_equations()
+
+
 #: Lessons with a web stage of their own: (stage data, equations). Add a lesson here to give it one.
-WEB_STAGES = {"2v": (stage_2v, equations_2v), "rings": (stage_rings, equations_rings)}
+#: A stage whose data names a ``module`` is drawn by that module's own Stage (and world).
+WEB_STAGES = {"2v": (stage_2v, equations_2v), "rings": (stage_rings, equations_rings),
+              "cabin_ten_thousand_days": (stage_ten_thousand, equations_ten_thousand)}
 
 
 def _meta(key: str) -> dict:
     """What the sheet says about where its numbers come from, and any sheet with its own heading."""
+    if key.startswith("teaser_"):
+        key = key[len("teaser_"):]
     if key == "rings":
         from two_v_demo import grain_shrink as gs
         return {"computedBy": "two_v_demo/grain_shrink.py", "sheetTitles": dict(gs.SHEET_TITLES)}
+    if key == "cabin_ten_thousand_days":
+        from two_v_demo import lesson_ten_thousand_days as lt
+        return {"computedBy": "two_v_demo: ten_thousand_days, nested_frame, flip_seat, steel_seam, seam_key, skin_coat",
+                "sheetTitles": dict(lt.SHEET_TITLES)}
     return {"computedBy": "two_v_demo/geometry.py", "sheetTitles": {}}
 
 
@@ -187,15 +208,21 @@ def _caption_cues(lesson, durations, speech) -> list[list]:
 
 
 @lru_cache(maxsize=8)
-def spec(key: str) -> dict:
-    """Everything the browser needs to draw the film: chapters, timing, captions, the stage."""
+def spec(key: str, quick: bool = False) -> dict:
+    """Everything the browser needs to draw the film: chapters, timing, captions, the stage.
+
+    ``quick`` (previews only, never a render or a still): each chapter's speech is estimated from
+    its words instead of voiced, so the pictures can be looked at before the voice exists."""
     from two_v_demo import audio as A
     from . import episode_server as E
     lesson = _lesson(key)
     speak_promise = getattr(lesson, "style", "teaching") != "hype"
     rate = lesson.voice_rate or A.DEFAULT_RATE
     stage, eqs = WEB_STAGES.get(key, (None, None))
-    computed = eqs() if eqs else {}
+    teaser = key.startswith("teaser_")
+    if teaser and stage is None:            # a teaser draws its film's own stage, without the sheets
+        stage, eqs = WEB_STAGES.get(key[len("teaser_"):], (None, None))
+    computed = {} if teaser else (eqs() if eqs else {})
     stage_data = stage() if stage else _generic_stage()
     meta = _meta(key)
     notes = stage_data.get("notes", {})
@@ -203,21 +230,23 @@ def spec(key: str) -> dict:
     t = 0.0
     for i, ch in enumerate(lesson.chapters):
         text = A.spoken_chapter_text(i, lesson.chapters, speak_promise)
-        clip = E.voice(text, A.DEFAULT_VOICE, rate, A.DEFAULT_PITCH)
-        spoken = _duration(clip)
+        clip = None if quick else E.voice(text, A.DEFAULT_VOICE, rate, A.DEFAULT_PITCH)
+        spoken = _duration(clip) if clip else len(text.split()) / 2.6
         dur = max(float(ch.duration), A.SPEECH_DELAY + spoken + A.TAIL_PADDING)
         chapters.append({"slug": ch.slug, "number": ch.number, "title": ch.title, "promise": ch.promise,
-                         "narration": list(ch.narration), "equations": computed.get(ch.slug, list(ch.equations)),
+                         "narration": list(ch.narration), "equations": [] if teaser else computed.get(ch.slug, list(ch.equations)),
                          # the sheet says "computed" only where a computed number is on it
                          "computed": ch.slug in computed and any(re.search(r"\d\.\d", e) for e in computed[ch.slug]),
                          "stage": ch.stage if stage else "generic",
                          "sheetTitle": meta["sheetTitles"].get(ch.slug, "THE ARITHMETIC"),
                          "note": notes.get(ch.stage, "") if stage else "",
                          "camera": list(ch.camera), "start": round(t, 4), "duration": round(dur, 4),
+                         # what moves in the shot (the film charter): the actor, the action, the camera move
+                         "motion": dict(ch.motion) if getattr(ch, "motion", None) else None,
                          "speechStart": round(t + A.SPEECH_DELAY, 4), "speech": round(spoken, 4)})
         durations.append(dur)
         speech.append(spoken)
-        clips.append(str(clip))
+        clips.append(str(clip) if clip else "")
         t += dur
     return {"key": key, "title": lesson.title, "brand": lesson.brand, "fps": FPS, "titleHold": TITLE_HOLD,
             "total": round(t, 4), "chapters": chapters, "captions": _caption_cues(lesson, durations, speech),
@@ -236,8 +265,8 @@ def _generic_stage() -> dict:
             "hemiFaces": [list(map(int, f.vertices)) for f in topo.faces]}
 
 
-def public_spec(key: str) -> dict:
-    return {k: v for k, v in spec(key).items() if not k.startswith("_")}
+def public_spec(key: str, quick: bool = False) -> dict:
+    return {k: v for k, v in spec(key, quick).items() if not k.startswith("_")}
 
 
 # ----------------------------------------------------------------------
@@ -299,7 +328,12 @@ def finish(rid: str, meta: dict) -> dict:
             name = f"web-{key}"
         else:
             import medialib
-            slug = "web-" + "".join(c if c.isalnum() else "-" for c in s["title"].lower()).strip("-")
+            from two_v_demo.deliverables import DELIVERABLE_BY_LESSON
+            item = DELIVERABLE_BY_LESSON.get(key)
+            teaser_of = DELIVERABLE_BY_LESSON.get(key[len("teaser_"):]) if key.startswith("teaser_") and not item else None
+            slug = "web-" + (Path(item.filename).stem if item else
+                             Path(teaser_of.filename).stem + "-teaser" if teaser_of else
+                             "".join(c if c.isalnum() else "-" for c in s["title"].lower()).strip("-"))
             folder = medialib.new_folder(slug)
             name = folder.name.split("-", 1)[1]
         out = folder / f"{name}.mp4"
@@ -335,7 +369,7 @@ def finish(rid: str, meta: dict) -> dict:
         JOBS[key] = {"folder": str(folder), "name": name, "video": str(out), "draft": r["draft"]}
     else:
         job = JOBS.pop(key)
-        if not job["draft"]:
+        if not job["draft"] and not key.startswith("teaser_"):     # a teaser is one short file, not a release
             from two_v_demo.release import build_release
             rel = build_release(key, Path(job["video"]), portrait=out)
             result["release"] = str(getattr(rel, "folder", "")) if rel else ""
@@ -372,15 +406,31 @@ def headless(key: str, mode: str = "render", draft: bool = False, port: int | No
     chrome = _chrome_path()
     if not chrome:
         raise RuntimeError("no Chrome or Edge found for the headless render")
+    from .voice_fill import prefill
+    if not prefill(key):                   # every line voiced first, waiting out the speech service's refusals
+        raise RuntimeError(f"{key}: the speech service would not voice every line; nothing rendered")
     public_spec(key)                       # voices synthesised before the browser asks
     httpd = SV.serve(port or 0)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     results = []
+    frames = math.ceil(spec(key)["total"] * FPS)
     for orient in ("landscape", "phone"):
         size = "1920,1080" if orient == "landscape" else "1080,1920"
         url = (f"http://127.0.0.1:{httpd.server_address[1]}/lesson?lesson={key}&orient={orient}"
                f"&{'stills' if mode == 'stills' else 'autorender'}=1&draft={'1' if draft else '0'}"
                + (f"&at={at:g}" if at is not None and mode == "stills" else ""))
+        if mode != "stills" and frames > SEGMENT:
+            # a long film: one encoder job, fed by a fresh browser per segment, finished once
+            rid = E.render_start(f"lesson-{key}-{orient}", FPS, draft)["id"]
+            for a in range(0, frames, SEGMENT):
+                b = min(frames, a + SEGMENT)
+                _run_page(chrome, size, f"{url}&job={rid}&from={a}&to={b}", "[lesson-segment-done]", timeout_s)
+            res = finish(rid, {"lesson": key, "orient": orient})
+            if "error" in res:
+                httpd.shutdown()
+                raise RuntimeError(f"{orient}: {res['error']}")
+            results.append(res)
+            continue
         profile = tempfile.mkdtemp(prefix="lesson-chrome-")
         before = len(E.FINISHED)
         proc = subprocess.Popen([chrome, "--headless=new", f"--user-data-dir={profile}", f"--window-size={size}",
@@ -390,9 +440,12 @@ def headless(key: str, mode: str = "render", draft: bool = False, port: int | No
                                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
         done: list[str] = []
 
+        last = [time.time()]                  # the last sign of progress, for the stall check
+
         def relay(p=proc, d=done):
             for line in p.stderr:
                 if "[lesson" in line:
+                    last[0] = time.time()
                     msg = "[lesson" + line.split("[lesson", 1)[1].split('", source')[0].rstrip()
                     print(msg, flush=True)
                     if msg.startswith("[lesson-done]") or msg.startswith("[lesson-failed]"):
@@ -405,6 +458,8 @@ def headless(key: str, mode: str = "render", draft: bool = False, port: int | No
                     raise RuntimeError("Chrome exited before the pass finished")
                 if time.time() - t0 > timeout_s:
                     raise TimeoutError("the pass took too long")
+                if time.time() - last[0] > STALL_S:
+                    raise TimeoutError(f"no progress for {STALL_S / 60:.0f} minutes (asleep, or the page stalled)")
                 time.sleep(1.0)
             if done and done[0].startswith("[lesson-failed]"):
                 raise RuntimeError(done[0])
@@ -415,3 +470,43 @@ def headless(key: str, mode: str = "render", draft: bool = False, port: int | No
             proc.kill()
     httpd.shutdown()
     return results
+
+
+def _run_page(chrome: str, size: str, url: str, until: str, timeout_s: float) -> None:
+    """One headless page, until it logs ``until`` (or fails, stalls or runs out of time)."""
+    import tempfile
+    import threading
+    profile = tempfile.mkdtemp(prefix="lesson-chrome-")
+    proc = subprocess.Popen([chrome, "--headless=new", f"--user-data-dir={profile}", f"--window-size={size}",
+                             "--mute-audio", "--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=d3d11",
+                             "--enable-unsafe-swiftshader", "--disable-background-timer-throttling",
+                             "--disable-renderer-backgrounding", "--enable-logging=stderr", "--v=0", url],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+    done: list[str] = []
+    last = [time.time()]
+
+    def relay():
+        for line in proc.stderr:
+            if "[lesson" in line:
+                last[0] = time.time()
+                msg = "[lesson" + line.split("[lesson", 1)[1].split('", source')[0].rstrip()
+                print(msg, flush=True)
+                if msg.startswith(until) or msg.startswith("[lesson-failed]"):
+                    done.append(msg)
+    threading.Thread(target=relay, daemon=True).start()
+    t0 = time.time()
+    try:
+        while not done:
+            if proc.poll() is not None:
+                raise RuntimeError("Chrome exited before the segment finished")
+            if time.time() - t0 > timeout_s:
+                raise TimeoutError("the segment took too long")
+            if time.time() - last[0] > STALL_S:
+                raise TimeoutError(f"no progress for {STALL_S / 60:.0f} minutes (asleep, or the page stalled)")
+            time.sleep(1.0)
+        if done[0].startswith("[lesson-failed]"):
+            raise RuntimeError(done[0])
+    finally:
+        proc.kill()
+        import shutil
+        shutil.rmtree(profile, ignore_errors=True)

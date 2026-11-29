@@ -1,0 +1,83 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-11-28T12:21:29.486884+00:00",
+  "lesson": "teaser_cabin_ten_thousand_days",
+  "title": "A Thousand Ways, Ten Thousand Days: The House You Grow Into: the teaser",
+  "chapters": [
+    {
+      "slug": "slices",
+      "title": "A THOUSAND WAYS, TEN THOUSAND DAYS",
+      "narration": [
+        "A house is not sold to you. It is sliced: 44 slices, then 360 payments, over 10,957 days."
+      ],
+      "start": 0.0,
+      "end": 10.472
+    },
+    {
+      "slug": "harvest",
+      "title": "SLICE THE LOG INSTEAD",
+      "narration": [
+        "The other way starts with 1.5 trees and 1.4 gallons of saw fuel."
+      ],
+      "start": 10.472,
+      "end": 16.84
+    },
+    {
+      "slug": "nest",
+      "title": "Three ways to nest",
+      "narration": [
+        "Nest a heavier frame inside the skinny one, and it carries 13 times as much, but only if it bears at the corners."
+      ],
+      "start": 16.84,
+      "end": 25.512
+    },
+    {
+      "slug": "lift",
+      "title": "Lift it from above",
+      "narration": [
+        "Hang it from three trees, and the foundation comes last."
+      ],
+      "start": 25.512,
+      "end": 30.776
+    },
+    {
+      "slug": "challenge",
+      "title": "THE WHOLE BILL",
+      "narration": [
+        "The whole shell: $1,800. The same shell, bought the usual way: $13,329."
+      ],
+      "start": 30.776,
+      "end": 40.888
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "Every number is worked on screen in the full film, linked below."
+      ],
+      "start": 40.888,
+      "end": 46.44
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Think it can be done for less? Prove it. Please do."
+      ],
+      "start": 46.44,
+      "end": 51.44
+    }
+  ],
+  "render_config": {
+    "orientation": "portrait",
+    "size": "1080x1920",
+    "fps": 30,
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "+8%",
+    "voice_pitch": "-2Hz",
+    "voice_volume": "+0%",
+    "video_encoder": "libx264",
+    "video_preset": "medium",
+    "no_narration": false
+  }
+}

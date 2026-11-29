@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film Charter</title>
+<style>
+:root {
+  --bg: #f6f3ee; --panel: #ffffff; --ink: #1e1b16; --mut: #6b645a; --line: #e3ddd2;
+  --acc: #b85c1e; --acc-ink: #ffffff; --pass: #2f7d4f; --fail: #b3261e; --warn: #a86a00; --look: #3b6ea8; --off: #8a8378;
+  --chip: #f1ece4; --focus: #e8a15c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15130f; --panel: #1f1c17; --ink: #eee8dd; --mut: #a39b8e; --line: #34302a;
+    --acc: #e08a45; --acc-ink: #1a1510; --pass: #5fbf86; --fail: #ef6b60; --warn: #e0a83c; --look: #78a6dd; --off: #8a8378;
+    --chip: #2a2620; --focus: #e8a15c;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15130f; --panel: #1f1c17; --ink: #eee8dd; --mut: #a39b8e; --line: #34302a;
+  --acc: #e08a45; --acc-ink: #1a1510; --pass: #5fbf86; --fail: #ef6b60; --warn: #e0a83c; --look: #78a6dd; --off: #8a8378;
+  --chip: #2a2620; --focus: #e8a15c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 22px 24px 10px; max-width: 1180px; margin: 0 auto; }
+h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--mut); max-width: 820px; }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar-in { max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+select, input[type=text], input[type=number], textarea { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
+textarea { width: 100%; min-height: 44px; resize: vertical; }
+button { font: inherit; border-radius: 8px; padding: 7px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.spacer { flex: 1; }
+.dirty { color: var(--warn); font-weight: 600; }
+.tabs { display: flex; gap: 4px; }
+.tabs button { border: none; background: transparent; color: var(--mut); padding: 7px 12px; }
+.tabs button[aria-selected=true] { background: var(--chip); color: var(--ink); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 14px 24px 80px; }
+.summary { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 16px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--chip); font-size: 13px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+h2 { font-size: 17px; margin: 22px 0 8px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+.card.off { opacity: .6; }
+.row { display: flex; gap: 10px; align-items: flex-start; }
+.row .grow { flex: 1; min-width: 0; }
+.title { font-weight: 650; margin: 0; }
+.rule { margin: 4px 0 0; }
+.why { margin: 4px 0 0; color: var(--mut); font-size: 13.5px; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 12.5px; color: var(--mut); }
+.badge { padding: 1px 8px; border-radius: 6px; background: var(--chip); }
+.status { font-size: 12.5px; font-weight: 650; padding: 2px 9px; border-radius: 6px; white-space: nowrap; color: #fff; }
+.s-pass { background: var(--pass); } .s-fail { background: var(--fail); } .s-warn { background: var(--warn); }
+.s-look { background: var(--look); } .s-na, .s-off { background: var(--off); }
+.detail { margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 8px; background: var(--chip); word-break: break-word; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--mut); font-size: 13px; }
+.edit { display: grid; gap: 8px; margin-top: 8px; }
+.toggles { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; }
+label.tg { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.param { display: grid; grid-template-columns: 160px 1fr; gap: 8px; align-items: start; font-size: 13.5px; }
+.param code { font-size: 12.5px; }
+.q .opt { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; cursor: pointer; }
+.q .opt input { margin-top: 4px; }
+.vocab { display: flex; flex-wrap: wrap; gap: 6px; }
+.vocab span { font-size: 13px; padding: 2px 9px; border-radius: 6px; background: var(--chip); }
+.hist li { margin: 4px 0; font-size: 13.5px; }
+.empty { color: var(--mut); font-style: italic; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+@media (max-width: 640px) {
+  header, .bar-in, main { padding-left: 16px; padding-right: 16px; }
+  .param { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Film Charter</h1>
+  <p id="about">Loading…</p>
+</header>
+<div class="bar"><div class="bar-in">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="rules" aria-selected="true">Standing rules</button>
+    <button role="tab" data-tab="questions" aria-selected="false">Open questions</button>
+    <button role="tab" data-tab="vocab" aria-selected="false">Motion library</button>
+    <button role="tab" data-tab="history" aria-selected="false">History</button>
+  </div>
+  <span class="spacer"></span>
+  <label for="film" class="sr">Film</label>
+  <select id="film" aria-label="Film to check"><option value="">Check a film…</option></select>
+  <button id="run">Check</button>
+  <span id="dirty"></span>
+  <button id="save" class="primary" disabled>Save</button>
+</div></div>
+<main>
+  <section id="tab-rules"></section>
+  <section id="tab-questions" hidden></section>
+  <section id="tab-vocab" hidden></section>
+  <section id="tab-history" hidden></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const S = { charter: null, saved: "", results: {}, film: "" };
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ENFORCE = { check: "Checked automatically", code: "Enforced by the code", manual: "Checked by eye" };
+const STATUS = { pass: "in place", fail: "missing", warn: "look at this", look: "check by eye", na: "not yet", off: "off" };
+
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2200); }
+function dirty() {
+  const d = JSON.stringify(S.charter) !== S.saved;
+  $("#save").disabled = !d;
+  $("#dirty").innerHTML = d ? '<span class="dirty">Unsaved changes</span>' : "";
+}
+async function api(path, opts) { const r = await fetch(path, opts); const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j; }
+
+function paramEditor(rule, key, value) {
+  const id = `p-${rule.id}-${key}`;
+  if (typeof value === "number") return `<input type="number" id="${id}" data-rule="${rule.id}" data-param="${key}" data-kind="number" value="${value}">`;
+  if (typeof value === "string") return `<input type="text" id="${id}" data-rule="${rule.id}" data-param="${key}" data-kind="string" value="${esc(value)}">`;
+  return `<textarea id="${id}" data-rule="${rule.id}" data-param="${key}" data-kind="json" rows="${Math.min(10, JSON.stringify(value, null, 1).split("\n").length)}">${esc(JSON.stringify(value, null, 1))}</textarea>`;
+}
+
+function renderRules() {
+  const c = S.charter, res = S.results[S.film] || null, el = $("#tab-rules");
+  let html = "";
+  if (res) {
+    const n = {}; res.forEach((r) => (n[r.status] = (n[r.status] || 0) + 1));
+    html += `<div class="summary"><span class="pill"><b>${esc(S.film)}</b></span>` +
+      Object.entries(n).map(([k, v]) => `<span class="pill"><span class="dot s-${k}"></span>${v} ${STATUS[k] || k}</span>`).join("") + "</div>";
+  } else {
+    html += `<div class="summary"><span class="pill">Pick a film and press Check to see which rules are in place for it.</span></div>`;
+  }
+  for (const g of c.groups) {
+    html += `<h2>${esc(g.title)}</h2>`;
+    for (const r of c.rules.filter((x) => x.group === g.id)) {
+      const got = res && res.find((x) => x.id === r.id);
+      const verified = S.film && (c.validations[S.film] || {})[r.id];
+      html += `<article class="card ${r.enabled ? "" : "off"}" data-id="${r.id}">
+        <div class="row"><div class="grow">
+          <p class="title">${esc(r.title)}</p>
+          <p class="rule">${esc(r.rule)}</p>
+          <p class="why">${esc(r.why || "")}</p>
+        </div>${got ? `<span class="status s-${got.status}">${STATUS[got.status] || got.status}</span>` : ""}</div>
+        ${got && got.detail ? `<div class="detail">${esc(got.detail)}</div>` : ""}
+        <div class="meta"><span class="badge">${ENFORCE[r.enforce] || r.enforce}</span><span>from ${esc(r.source || "")}</span>${r.block ? '<span class="badge">blocks the render</span>' : ""}</div>
+        <details><summary>Edit this rule</summary><div class="edit">
+          <div class="toggles">
+            <label class="tg"><input type="checkbox" data-rule="${r.id}" data-field="enabled" ${r.enabled ? "checked" : ""}> In force</label>
+            ${r.enforce === "check" ? `<label class="tg"><input type="checkbox" data-rule="${r.id}" data-field="block" ${r.block ? "checked" : ""}> Stop <code>film make</code> when it fails</label>` : ""}
+            ${r.enforce === "manual" && S.film ? `<label class="tg"><input type="checkbox" data-verify="${r.id}" ${verified ? "checked" : ""}> I have checked this for ${esc(S.film)}</label>` : ""}
+          </div>
+          <label>Rule<textarea data-rule="${r.id}" data-field="rule" rows="3">${esc(r.rule)}</textarea></label>
+          ${Object.entries(r.params || {}).map(([k, v]) => `<div class="param"><label for="p-${r.id}-${k}"><code>${esc(k)}</code></label>${paramEditor(r, k, v)}</div>`).join("")}
+          <label>Owner's note<textarea data-rule="${r.id}" data-field="note" rows="2" placeholder="Anything a build should know about this rule">${esc(r.note || "")}</textarea></label>
+        </div></details>
+      </article>`;
+    }
+  }
+  el.innerHTML = html;
+}
+
+function renderQuestions() {
+  const qs = S.charter.questions || [], el = $("#tab-questions");
+  if (!qs.length) { el.innerHTML = '<p class="empty">Nothing is waiting on you.</p>'; return; }
+  el.innerHTML = `<p class="why">Decisions a build could not make on its own. The selected answer is what the next build uses; mark it settled when it is yours.</p>` +
+    qs.map((q) => `<article class="card q" data-q="${q.id}">
+      <div class="row"><div class="grow"><p class="title">${esc(q.question)}</p><p class="why">for ${esc(q.film || "every film")}</p></div>
+      <span class="status ${q.status === "settled" ? "s-pass" : "s-warn"}">${q.status === "settled" ? "settled" : "proposed"}</span></div>
+      ${q.options.map((o, i) => `<label class="opt"><input type="radio" name="q-${q.id}" data-q="${q.id}" value="${i}" ${+q.choice === i ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}
+      <label>Something else, in your words<textarea data-qa="${q.id}" rows="2">${esc(q.answer || "")}</textarea></label>
+      <div class="toggles" style="margin-top:6px"><label class="tg"><input type="checkbox" data-qs="${q.id}" ${q.status === "settled" ? "checked" : ""}> Settled: use this answer</label></div>
+    </article>`).join("");
+}
+
+async function renderVocab() {
+  const v = await api("/api/vocab"), el = $("#tab-vocab");
+  const procs = Object.entries(v.processes);
+  el.innerHTML = `<h2>Cast actions <span class="why">(sketch_claude/static/cast.js)</span></h2>
+    <p class="why">What a character can do on camera. A chapter names one in its motion plan.</p>
+    <div class="vocab">${v.cast.map((a) => `<span>${esc(a)}</span>`).join("")}</div>
+    <h2>Processes <span class="why">(sketch_claude/static/motion.js)</span></h2>
+    <p class="why">Things that happen in the world: a saw ripping a log, a sprayer wetting cloth, rain, a chart building as it is spoken.</p>
+    ${procs.length ? `<div class="card">${procs.map(([k, d]) => `<p><b>${esc(k)}</b>: ${esc(d)}</p>`).join("")}</div>` : '<p class="empty">The process library has not been written yet.</p>'}`;
+}
+
+async function renderHistory() {
+  const h = await api("/api/history"), el = $("#tab-history");
+  el.innerHTML = h.length ? `<ul class="hist">${h.map((x) => `<li><b>${esc(x.at)}</b> by ${esc(x.by)}: ${esc(x.changes.join(", "))}</li>`).join("")}</ul>`
+                          : '<p class="empty">No changes saved yet.</p>';
+}
+
+function rule(id) { return S.charter.rules.find((r) => r.id === id); }
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.dataset.field && t.dataset.rule) {
+    const r = rule(t.dataset.rule);
+    r[t.dataset.field] = t.type === "checkbox" ? t.checked : t.value;
+  } else if (t.dataset.param) {
+    const r = rule(t.dataset.rule);
+    if (t.dataset.kind === "number") r.params[t.dataset.param] = parseFloat(t.value);
+    else if (t.dataset.kind === "string") r.params[t.dataset.param] = t.value;
+    else { try { r.params[t.dataset.param] = JSON.parse(t.value); t.style.borderColor = ""; } catch { t.style.borderColor = "var(--fail)"; return; } }
+  } else if (t.dataset.verify) {
+    const v = (S.charter.validations[S.film] = S.charter.validations[S.film] || {});
+    if (t.checked) v[t.dataset.verify] = { by: "owner", date: new Date().toISOString().slice(0, 10) }; else delete v[t.dataset.verify];
+  } else if (t.dataset.q && t.type === "radio") {
+    S.charter.questions.find((q) => q.id === t.dataset.q).choice = +t.value;
+  } else if (t.dataset.qa) {
+    S.charter.questions.find((q) => q.id === t.dataset.qa).answer = t.value;
+  } else if (t.dataset.qs) {
+    S.charter.questions.find((q) => q.id === t.dataset.qs).status = t.checked ? "settled" : "proposed";
+    renderQuestions();
+  } else return;
+  dirty();
+});
+
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+  for (const t of ["rules", "questions", "vocab", "history"]) $("#tab-" + t).hidden = t !== b.dataset.tab;
+  if (b.dataset.tab === "vocab") renderVocab();
+  if (b.dataset.tab === "history") renderHistory();
+}));
+
+$("#run").addEventListener("click", async () => {
+  const f = $("#film").value; if (!f) { toast("Pick a film first"); return; }
+  $("#run").disabled = true; $("#run").textContent = "Checking…";
+  try { S.results[f] = await api("/api/check?lesson=" + encodeURIComponent(f)); S.film = f; renderRules(); }
+  catch (e) { toast("Check failed: " + e.message); }
+  finally { $("#run").disabled = false; $("#run").textContent = "Check"; }
+});
+$("#film").addEventListener("change", () => { S.film = $("#film").value; renderRules(); });
+
+$("#save").addEventListener("click", async () => {
+  try {
+    const r = await api("/api/charter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(S.charter) });
+    S.saved = JSON.stringify(S.charter); dirty();
+    toast(r.changes.length ? `Saved: ${r.changes.length} change${r.changes.length > 1 ? "s" : ""}` : "Nothing changed");
+    if (S.film && S.results[S.film]) { S.results[S.film] = await api("/api/check?lesson=" + encodeURIComponent(S.film)); renderRules(); }
+  } catch (e) { toast("Not saved: " + e.message); }
+});
+window.addEventListener("beforeunload", (e) => { if (!$("#save").disabled) { e.preventDefault(); e.returnValue = ""; } });
+
+(async () => {
+  S.charter = await api("/api/charter"); S.saved = JSON.stringify(S.charter);
+  S.charter.validations = S.charter.validations || {};
+  $("#about").textContent = S.charter.about;
+  const want = new URLSearchParams(location.search).get("film");
+  if (want) S.film = want;
+  renderRules(); renderQuestions(); dirty();
+  const open = (S.charter.questions || []).filter((q) => q.status !== "settled").length;
+  if (open) document.querySelector('[data-tab="questions"]').textContent = `Open questions (${open})`;
+  // The film list needs every lesson loaded, which takes the server about a minute the first time.
+  $("#film").options[0].textContent = "Loading films…";
+  const films = await api("/api/films");
+  $("#film").options[0].textContent = "Check a film…";
+  $("#film").innerHTML += films.map((f) => `<option value="${esc(f.key)}">${esc(f.key)} — ${esc(f.title)}</option>`).join("");
+  if (want) { $("#film").value = want; $("#run").click(); }
+})();
+</script>
+</body>
+</html>

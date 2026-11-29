@@ -300,6 +300,12 @@ DELIVERABLES: tuple[Deliverable, ...] = (
                 "what they cost the floor, warm air and wood moisture, and why an "
                 "open charcoal fire needs a hood, a flue and an alarm in a tight dome.",
                 compose=True),
+    Deliverable("cabin_ten_thousand_days", "a-thousand-ways-ten-thousand-days.mp4",
+                "The project's motto -- housing slices a consumer a thousand ways over ten thousand days -- "
+                "and the wedge dome's answer: two trees and a chainsaw, layers in any order, the dome lifted "
+                "so the foundation comes last. Whether a sixteenth-log first frame is the weak link (the solver's "
+                "dome says the joints are), the owner's whole bill, and the house it is compared against.",
+                compose=True),
     Deliverable("cabin_wedge_explained", "the-wedge-dome-explained.mp4",
                 "The whole method in the Cabin World, and the channel in every "
                 "seam: what fits (water, wire), what does not (a round duct), "

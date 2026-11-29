@@ -318,6 +318,18 @@ PRESETS: tuple[RenderPreset, ...] = (
         fields={"lesson": "cabin_irori", "action": "shots",
                 "shots": chapter_shots("cabin_irori")},
     ),
+    _video("cabin_ten_thousand_days", "cabin_ten_thousand_days", "a-thousand-ways-ten-thousand-days.mp4",
+           "A THOUSAND WAYS, TEN THOUSAND DAYS. The project's problem statement and its answer: a frame "
+           "from two trees, layers added in any order, lifted so the foundation comes last; whether a skinny "
+           "first frame is the weak link (it is the joints); and the whole bill against the house.",
+           compose_segments=True),
+    RenderPreset(
+        key="cabin_ten_thousand_days_stills",
+        label="a thousand ways, ten thousand days -- one still per chapter",
+        summary="Inspect every chapter before rendering the film.",
+        fields={"lesson": "cabin_ten_thousand_days", "action": "shots",
+                "shots": chapter_shots("cabin_ten_thousand_days")},
+    ),
     _video("cabin_wedge_explained", "cabin_wedge_explained", "the-wedge-dome-explained.mp4",
            "THE WEDGE DOME, EXPLAINED. The whole method in the Cabin World, and the "
            "channel in every seam: what fits in it (water, wire), what does not (a "

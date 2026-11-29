@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brush Set</title>
+<style>
+:root {
+  --bg: #f5f2ec; --panel: #ffffff; --ink: #1d1a15; --mut: #6d665b; --line: #e2dbcf; --chip: #efe9df;
+  --acc: #b45b1c; --acc-ink: #fff; --code: #f3efe7; --focus: #e39b55;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141310; --panel: #1d1b17; --ink: #ece6da; --mut: #a39b8d; --line: #322e28; --chip: #27241f;
+    --acc: #e0894a; --acc-ink: #17130e; --code: #191714; --focus: #e39b55;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141310; --panel: #1d1b17; --ink: #ece6da; --mut: #a39b8d; --line: #322e28; --chip: #27241f;
+  --acc: #e0894a; --acc-ink: #17130e; --code: #191714; --focus: #e39b55;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
+header { padding: 14px 18px 8px; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: 20px; }
+header p { margin: 2px 0 8px; color: var(--mut); font-size: 13px; }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input[type=search] { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 240px; flex: 1; max-width: 420px; }
+.chip { border: 1px solid var(--line); background: var(--chip); color: var(--ink); border-radius: 999px; padding: 4px 11px; cursor: pointer; font: inherit; font-size: 13px; }
+.chip[aria-pressed=true] { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); }
+.chip:focus-visible, input:focus-visible, .item:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+main { flex: 1; display: grid; grid-template-columns: minmax(280px, 38%) 1fr; min-height: 0; }
+.list { overflow: auto; border-right: 1px solid var(--line); padding: 8px; }
+.item { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 7px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+.item:hover { background: var(--chip); }
+.item[aria-selected=true] { background: var(--chip); border-color: var(--acc); }
+.thumb { width: 96px; height: 54px; border-radius: 5px; background: var(--code); object-fit: cover; display: block; }
+.nothumb { width: 96px; height: 54px; border-radius: 5px; background: var(--code); display: grid; place-items: center; color: var(--mut); font-size: 11px; }
+.iname { font-weight: 650; word-break: break-word; }
+.imeta { color: var(--mut); font-size: 12px; word-break: break-word; }
+.detail { overflow: auto; padding: 16px 20px 40px; }
+.detail h2 { margin: 0 0 2px; font-size: 19px; word-break: break-word; }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 12px 0; }
+.kv div:nth-child(odd) { color: var(--mut); }
+.kv div { word-break: break-word; }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow: auto; font: 12.5px/1.45 Consolas, "Cascadia Mono", monospace; max-height: 420px; }
+video { width: 100%; max-width: 860px; border-radius: 8px; background: #000; display: block; }
+.empty { color: var(--mut); font-style: italic; padding: 20px; }
+.count { color: var(--mut); font-size: 12px; margin-left: 4px; }
+.hint { color: var(--mut); font-size: 12px; }
+@media (max-width: 760px) {
+  main { grid-template-columns: 1fr; grid-template-rows: 45% 55%; }
+  .list { border-right: none; border-bottom: 1px solid var(--line); }
+  header { padding: 12px 16px 6px; }
+  .detail { padding: 12px 16px 30px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Brush Set</h1>
+  <p id="about">Loading…</p>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search names, files, summaries, code" aria-label="Search">
+    <div id="kinds" class="bar" role="group" aria-label="Kinds"></div>
+  </div>
+</header>
+<main>
+  <div class="list" id="list" role="listbox" aria-label="Elements"></div>
+  <section class="detail" id="detail"><p class="empty">Pick an element. Up and down arrows (or j and k) step through the list.</p></section>
+</main>
+<script src="brushes.js"></script>
+<script>
+const D = window.BRUSHES || { items: [], kinds: {}, meta: {} };
+const S = { kind: "", q: "", sel: null, shown: [] };
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reel = D.meta.reel || "";
+
+function about() {
+  const counts = JSON.parse(D.meta.counts || "{}");
+  $("#about").textContent = `${D.items.length} elements, scanned ${D.meta.scanned_at || "?"} from the code. ` +
+    (reel ? `Reel: ${reel} (each element ten frames at ${D.meta.reel_fps || 30} fps).` : "No reel rendered yet: py -3.12 -m brushset reel.");
+  const kinds = Object.keys(D.kinds).filter((k) => counts[k]);
+  $("#kinds").innerHTML = [`<button class="chip" data-k="" aria-pressed="true">all<span class="count">${D.items.length}</span></button>`]
+    .concat(kinds.map((k) => `<button class="chip" data-k="${k}" aria-pressed="false" title="${esc(D.kinds[k])}">${k}<span class="count">${counts[k]}</span></button>`)).join("");
+}
+
+function filter() {
+  const q = S.q.toLowerCase();
+  S.shown = D.items.filter((it) => (!S.kind || it.kind === S.kind) &&
+    (!q || [it.id, it.file, it.summary, it.symbol, it.code, (it.used_by || []).join(" ")].join(" ").toLowerCase().includes(q)));
+  $("#list").innerHTML = S.shown.length ? S.shown.map((it, i) =>
+    `<div class="item" role="option" tabindex="0" data-i="${i}" aria-selected="${S.sel === it.id}">` +
+    (it.thumb ? `<img class="thumb" loading="lazy" src="${esc(it.thumb)}" alt="">` : `<div class="nothumb">${esc(it.kind)}</div>`) +
+    `<div><div class="iname">${esc(it.name)}</div><div class="imeta">${esc(it.kind)} · ${esc(it.engine)}${it.family ? " · " + esc(it.family) : ""}</div>` +
+    `<div class="imeta">${esc(it.summary).slice(0, 90)}</div></div></div>`).join("") : `<p class="empty">Nothing matches.</p>`;
+}
+
+function show(it) {
+  S.sel = it.id;
+  document.querySelectorAll(".item").forEach((n) => n.setAttribute("aria-selected", S.shown[+n.dataset.i]?.id === it.id));
+  const params = it.params && Object.keys(it.params).length ? JSON.stringify(it.params, null, 1) : "";
+  const inReel = reel && it.reel_start_s != null;
+  $("#detail").innerHTML = `<h2>${esc(it.name)}</h2><div class="hint">${esc(it.id)}</div>
+    ${inReel ? `<p><video id="v" src="${esc(reel)}" muted playsinline controls preload="auto"></video></p><p class="hint">Its ${it.reel_frames || 10} frames start at ${(+it.reel_start_s).toFixed(2)} s in the reel; they loop here.</p>` : ""}
+    <div class="kv">
+      <div>kind</div><div>${esc(it.kind)} — ${esc(D.kinds[it.kind] || "")}</div>
+      <div>engine</div><div>${esc(it.engine)}</div>
+      <div>file</div><div>${esc(it.file)}:${esc(it.line)}</div>
+      <div>symbol</div><div>${esc(it.symbol)}</div>
+      <div>what it is</div><div>${esc(it.summary)}</div>
+      <div>how it moves</div><div>${esc(it.animates)}</div>
+      ${(it.used_by || []).length ? `<div>used by</div><div>${esc(it.used_by.slice(0, 30).join(", "))}${it.used_by.length > 30 ? " …" : ""}</div>` : ""}
+    </div>
+    ${params ? `<h3>Parameters</h3><pre>${esc(params)}</pre>` : ""}
+    ${it.code ? `<h3>Code</h3><pre>${esc(it.code)}</pre>` : ""}`;
+  if (inReel) {
+    const v = $("#v"), a = +it.reel_start_s, b = a + (it.reel_frames || 10) / (+D.meta.reel_fps || 30);
+    // the reel is often already loaded (the same file for every element): seek now, or as soon as it can
+    // ten frames are a third of a second, finer than "timeupdate" (about 4 a second): watch every
+    // animation frame instead, and loop at half speed so the motion can be followed
+    const go = () => { v.playbackRate = 0.5; v.currentTime = a + 0.001; v.play().catch(() => {}); };
+    if (v.readyState >= 1) go(); else v.addEventListener("loadedmetadata", go, { once: true });
+    const guard = () => {
+      if (!document.body.contains(v)) return;
+      if (!v.paused && (v.currentTime >= b - 0.02 || v.currentTime < a - 0.05)) v.currentTime = a + 0.001;
+      requestAnimationFrame(guard);
+    };
+    requestAnimationFrame(guard);
+  }
+}
+
+$("#kinds").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  S.kind = b.dataset.k; document.querySelectorAll("#kinds .chip").forEach((c) => c.setAttribute("aria-pressed", c === b)); filter();
+});
+$("#q").addEventListener("input", (e) => { S.q = e.target.value; filter(); });
+$("#list").addEventListener("click", (e) => { const n = e.target.closest(".item"); if (n) show(S.shown[+n.dataset.i]); });
+document.addEventListener("keydown", (e) => {
+  if (e.target === $("#q")) return;
+  const i = S.shown.findIndex((x) => x.id === S.sel);
+  const step = e.key === "ArrowDown" || e.key === "j" ? 1 : e.key === "ArrowUp" || e.key === "k" ? -1 : 0;
+  if (!step || !S.shown.length) return;
+  e.preventDefault();
+  const next = S.shown[Math.max(0, Math.min(S.shown.length - 1, i + step))];
+  show(next); document.querySelector(`.item[data-i="${S.shown.indexOf(next)}"]`)?.scrollIntoView({ block: "nearest" });
+});
+about(); filter();
+</script>
+</body>
+</html>

@@ -18,6 +18,12 @@ One cue, shaped to a film's structure rather than looped under it:
 
 For a narrated film, pass ``bed=True``: the same palette without the loud
 moments, meant to sit at soundboard gain under a voice.
+
+For a scan reel -- many short shots cut on a fixed grid -- :func:`pop_bed` is a fast, bright cue
+locked to that grid: one beat per shot, a hat on every cut, a kick and clap backbeat, a I-V-vi-IV
+bass, a pentatonic hook, a crash and a riser at every change of section, and a resolve at the end.
+
+    track = pop_bed(250.0, beat=1 / 3, sections=(0.0, 12.0, 15.6), end_at=250.0, tail=14.0)
 """
 
 from __future__ import annotations
@@ -201,6 +207,129 @@ def loop_bed(seconds: float = 150.0, xfade: float = 8.0, seed: int = 7) -> np.nd
     return body / peak * 0.89
 
 
+# ----------------------------------------------------------------------
+# The pop bed: a fast cue locked to a cut grid
+# ----------------------------------------------------------------------
+
+#: I-V-vi-IV in D, one chord a bar: root (bass), and the chord tones the arpeggio walks.
+PROGRESSION = ((38, (62, 66, 69, 74)), (45, (61, 64, 69, 73)), (47, (62, 66, 71, 74)), (43, (62, 67, 71, 74)))
+#: The hook: two four-bar phrases of eighth notes (None rests), over the progression.
+HOOK = (
+    (78, None, 81, None, 78, 76, 74, None), (76, None, 73, None, 69, 71, 73, 76),
+    (74, None, 78, None, 74, 73, 71, None), (69, None, 71, 74, None, 71, 69, None),
+    (81, None, 83, 81, 78, None, 76, 74), (76, None, 78, 76, 73, None, 69, None),
+    (78, None, 74, None, 71, None, 74, 76), (74, None, None, None, 69, 71, 74, None),
+)
+
+
+def kick(seconds: float = 0.45) -> np.ndarray:
+    t = _t(seconds)
+    sweep = np.cumsum(46 + 84 * np.exp(-t * 28)) / SAMPLE_RATE
+    return (np.sin(math.tau * sweep) * np.exp(-t * 7.5) + 0.25 * np.exp(-t * 300)) * 0.95
+
+
+def clap(seconds: float = 0.35, seed: int = 21) -> np.ndarray:
+    t = _t(seconds)
+    rng = np.random.default_rng(seed)
+    noise = np.diff(rng.standard_normal(len(t) + 1))           # brighter than white
+    env = sum(np.exp(-np.clip(t - d, 0, None) * 60) * (t >= d) for d in (0.0, 0.011, 0.023)) + 0.6 * np.exp(-t * 14)
+    body = np.sin(math.tau * 196 * t) * np.exp(-t * 30) * 0.4
+    return (noise * env * 0.22 + body) * 0.8
+
+
+def hat(seconds: float = 0.06, open_: bool = False, seed: int = 31) -> np.ndarray:
+    t = _t(0.22 if open_ else seconds)
+    rng = np.random.default_rng(seed)
+    noise = np.diff(np.diff(rng.standard_normal(len(t) + 2)))  # high-passed twice: a tick, not a hiss
+    return noise * np.exp(-t * (16 if open_ else 70)) * 0.11
+
+
+def crash(seconds: float = 1.8, seed: int = 41) -> np.ndarray:
+    t = _t(seconds)
+    rng = np.random.default_rng(seed)
+    noise = np.diff(rng.standard_normal(len(t) + 1))
+    return noise * np.exp(-t * 2.6) * np.clip(t / 0.004, 0, 1) * 0.16
+
+
+def bass_note(midi: float, seconds: float) -> np.ndarray:
+    t = _t(seconds)
+    f = _hz(midi)
+    tone = sum(np.sin(math.tau * f * n * t) / n ** 1.35 for n in range(1, 6))
+    return tone * np.exp(-t * 5.5) * np.clip(t / 0.003, 0, 1) * np.clip((seconds - t) / 0.01, 0, 1) * 0.2
+
+
+def _hook_voice(midi: float) -> np.ndarray:
+    """The hook's note: a pluck with a quieter octave above it, loud enough to carry over the drums."""
+    base = pluck(midi, 0.9)
+    octave = np.zeros_like(base)
+    up = pluck(midi + 12, 0.6)
+    octave[:len(up)] = up
+    return (base + 0.35 * octave) * 2.2
+
+
+def pop_bed(seconds: float, beat: float, sections=(0.0,), end_at: float | None = None,
+            tail: float = 0.0, seed: int = 13) -> np.ndarray:
+    """A fast bed on a grid of ``beat`` seconds (one beat per shot), ``seconds`` of groove then
+    ``tail`` seconds of a held, resolving chord (for an outro's voice to sit on). ``sections`` are
+    the times a new section starts: each gets a crash, the one after it a riser into it, and the
+    hook restarts there. Stereo float, peak about -1 dBFS."""
+    end_at = seconds if end_at is None else end_at
+    total = end_at + tail
+    track = np.zeros((int(total * SAMPLE_RATE), 2))
+    rng = np.random.default_rng(seed)
+    sounds = {"kick": kick() * 0.75, "clap": clap(), "hat": hat() * 1.8, "ohat": hat(open_=True) * 1.5, "crash": crash()}
+    plucks = {}
+    starts = sorted(set(round(x / beat) for x in sections if 0 <= x < end_at))
+    b, nbeats = 0, int(round(end_at / beat))
+    while b < nbeats:
+        at = b * beat
+        sec_i = max([i for i, s0 in enumerate(starts) if s0 <= b] or [0])
+        sb = b - (starts[sec_i] if starts else 0)            # beats into this section
+        bar, pos = divmod(sb, 4)
+        root, tones = PROGRESSION[bar % 4]
+        # drums: kick on 1 and 3, clap on 2 and 4, a hat on every cut and between, an open hat to lift bar 4
+        if pos in (0, 2) or (pos == 3 and bar % 2 == 1 and rng.random() < 0.5):
+            _place(track, sounds["kick"], at)
+        if pos in (1, 3):
+            _place(track, sounds["clap"], at, pan=0.05)
+        _place(track, sounds["hat"] * (1.25 if pos % 2 == 0 else 1.0), at, pan=0.35)
+        _place(track, sounds["ohat"] if (pos == 3 and bar % 4 == 3) else sounds["hat"] * 0.7, at + beat / 2, pan=0.35)
+        # bass: root on the beat, its octave on the off-beat
+        _place(track, bass_note(root, beat * 0.9), at)
+        _place(track, bass_note(root + 12, beat * 0.45) * 0.6, at + beat / 2)
+        # the hook for eight bars, then four of arpeggio, again and again
+        phrase = bar % 12
+        for half in (0, 1):
+            step = pos * 2 + half
+            if phrase < 8:
+                m = HOOK[phrase][step]
+            else:
+                m = tones[(step + phrase) % 4] + (12 if step % 4 == 3 else 0)
+            if m is not None:
+                if m not in plucks:          # the hook carries the tune: a pluck and a quieter octave above it
+                    plucks[m] = _hook_voice(m)
+                _place(track, plucks[m] * (1.0 if phrase < 8 else 0.7), at + half * beat / 2,
+                       pan=(-0.25 if phrase < 8 else 0.3 * math.sin(step)))
+        b += 1
+    for s0 in starts:
+        at = s0 * beat
+        _place(track, sounds["crash"], at, pan=-0.2)
+        if at > 1.5:
+            _place(track, riser(1.3, seed + s0) * 0.6, at - 1.3)
+    # the pad under it all, a little lower in the dense middle; the end: one bloom, the chord held
+    t = _t(total)
+    level = np.where(t < end_at, 0.22, 0.5 * np.exp(-np.clip(t - end_at, 0, None) / max(1.0, tail / 2)))
+    track += pad(total, level)
+    _place(track, bloom(min(6.0, tail + 0.5)) * 0.8, end_at)
+    _place(track, sounds["crash"], end_at, pan=0.2)
+    track = reverb(track, seconds=1.6, wet=0.18)
+    fade = np.clip((total - t) / 1.2, 0, 1)
+    track *= fade[:, None]
+    track = np.tanh(track * 1.15)
+    peak = float(np.max(np.abs(track))) or 1.0
+    return track / peak * 0.89
+
+
 def write_wav(track: np.ndarray, path: Path) -> Path:
     """Stereo 16-bit PCM."""
     data = np.clip(track * 32767.0, -32768, 32767).astype("<i2")
@@ -223,3 +352,11 @@ def validate_score() -> None:
     assert rms(5.95, 6.0) < 0.02
     bed = compose(6.0, bed=True)
     assert np.all(np.isfinite(bed))
+    pop = pop_bed(8.0, beat=1 / 3, sections=(0.0, 4.0), end_at=8.0, tail=3.0)
+    assert pop.shape == (11 * SAMPLE_RATE, 2) and np.all(np.isfinite(pop)) and np.max(np.abs(pop)) <= 0.9
+    rmsp = lambda a, b: float(np.sqrt(np.mean(pop[int(a * SAMPLE_RATE):int(b * SAMPLE_RATE)] ** 2)))
+    assert rmsp(1.0, 3.0) > 0.05, "the groove is busy"
+    assert rmsp(10.9, 11.0) < 0.02, "it resolves and fades"
+    # every beat starts with a hit: the energy just after each grid line beats the energy just before it
+    hits = [rmsp(k / 3, k / 3 + 0.03) > rmsp(k / 3 - 0.05, k / 3 - 0.02) for k in range(3, 20)]
+    assert sum(hits) >= 0.8 * len(hits), "locked to the grid"

@@ -12,6 +12,7 @@
 
 import * as THREE from "three";
 import { Stage } from "/static/lessonstage.js";
+import { cameraMove } from "/static/motion.js";
 
 const qs = new URLSearchParams(location.search);
 const KEY = qs.get("lesson") || "2v";
@@ -19,11 +20,15 @@ let ORIENT = qs.get("orient") === "phone" ? "phone" : "landscape";
 const log = (s) => { console.log(s); const el = document.getElementById("status"); if (el) el.textContent = s.replace(/^\[lesson[^\]]*\]\s*/, ""); };
 
 const STILL_AT = Math.min(0.999, Math.max(0, parseFloat(qs.get("at") || "0.62")));   // where in each chapter a still is taken
-const L = { spec: null, stage: null, renderer: null, scene: null, cam: null, W: 1920, H: 1080, pg: null };
+const L = { spec: null, stage: null, renderer: null, scene: null, cam: null, W: 1920, H: 1080, pg: null, mod: null };
 
 async function boot() {
-  L.spec = await (await fetch(`/api/lesson/${KEY}`)).json();
+  // ?quick=1: a preview timed by the words, before the voice exists (never for stills or a render)
+  const quick = qs.get("quick") === "1" && !qs.get("stills") && !qs.get("autorender");
+  L.spec = await (await fetch(`/api/lesson/${KEY}${quick ? "?quick=1" : ""}`)).json();
   document.title = `${L.spec.title} - Lesson Studio`;
+  // a film with a stage of its own (its data names a module) brings its own Stage and world
+  if (L.spec.stage && L.spec.stage.module) L.mod = await import(L.spec.stage.module);
   setup();
   if (qs.get("stills")) return stills();
   if (qs.get("autorender")) return render();
@@ -40,8 +45,8 @@ function setup() {
     L.renderer.shadowMap.enabled = true;
     L.renderer.outputColorSpace = THREE.SRGBColorSpace;
     L.scene = new THREE.Scene();
-    buildWorld(L.scene);
-    L.stage = new Stage(THREE, L.scene, L.spec.stage);
+    if (L.mod && L.mod.buildWorld) L.mod.buildWorld(THREE, L.scene, L.spec.stage); else buildWorld(L.scene);
+    L.stage = new ((L.mod && L.mod.Stage) || Stage)(THREE, L.scene, L.spec.stage);
     L.cam = new THREE.PerspectiveCamera(36, W / H, 0.05, 400);
     L.cam.up.set(0, 0, 1);
   }
@@ -84,7 +89,11 @@ function chapterAt(t) {
 
 function drawFrame(t) {
   const { i, c, p } = chapterAt(t);
-  L.stage.set(c.stage, p, t);
+  L.stage.chapter = c;                 // the chapter's timing, for anything cued to its words
+  L.stage.orient = ORIENT;             // a stage may frame a phone shot tighter than a wide one
+  // a teaser's beat plays only a window of its chapter (motion.window): past the set-up, into the payoff
+  const win = c.motion && c.motion.window;
+  L.stage.set(c.stage, win ? win[0] + (win[1] - win[0]) * p : p, t);
   // the chapter's own camera direction (the moderngl film's), the stage's framing, a slow drift
   const f = L.stage.frame(c.stage);
   const dir = (f.dir ? f.dir.clone() : new THREE.Vector3(...c.camera).normalize());
@@ -99,10 +108,17 @@ function drawFrame(t) {
   const fit = f.half / Math.tan(hfov / 2) / room;
   // and its height: the phone keeps the top half for the subject, a wide frame most of it
   const fitV = f.halfH ? f.halfH / Math.tan((L.cam.fov * Math.PI) / 360) / (phone ? 0.5 : 0.78) : 0;
-  const dist = Math.max(f.dist * (phone ? 1.05 : 1.0), fit * 1.08, fitV * 1.08) * (1.04 - 0.04 * p);
+  // the chapter's camera move (the film charter: the camera never stands still), else the slow push
+  const move = c.motion && c.motion.camera;
+  const dist = Math.max(f.dist * (phone ? 1.05 : 1.0), fit * 1.08, fitV * 1.08) * (move ? 1 : (1.04 - 0.04 * p));
   L.cam.setViewOffset(L.W, L.H, (0.5 - fx) * L.W, (0.5 - fy) * L.H, L.W, L.H);
-  L.cam.position.copy(f.target).addScaledVector(dir, dist);
-  L.cam.lookAt(f.target);
+  const from = f.target.clone().addScaledVector(dir, dist);
+  if (move) {
+    const s = cameraMove(THREE, move, { from, subject: f.target, p });
+    L.cam.position.copy(s.pos); L.cam.lookAt(s.target);
+  } else {
+    L.cam.position.copy(from); L.cam.lookAt(f.target);
+  }
   L.renderer.render(L.scene, L.cam);
   const g = L.pg, W = L.W, H = L.H;
   g.drawImage(L.renderer.domElement, 0, 0, W, H);
@@ -231,16 +247,21 @@ async function stills() {
 
 async function render() {
   const fps = L.spec.fps, frames = Math.ceil(L.spec.total * fps), draft = qs.get("draft") === "1";
+  // a segment of a job the driver started (&job=&from=&to=): one page draws only frames [from, to),
+  // so a long film never asks one browser page for more frames than it can hold (lesson_web.headless)
+  const seg = qs.get("job");
+  const from = seg ? +qs.get("from") : 0, to = seg ? Math.min(frames, +qs.get("to")) : frames;
   try {
-    const job = await (await post("/api/render/start", JSON.stringify({ slug: `lesson-${KEY}-${ORIENT}`, fps, draft }))).json();
+    const job = seg ? { id: seg } : await (await post("/api/render/start", JSON.stringify({ slug: `lesson-${KEY}-${ORIENT}`, fps, draft }))).json();
     const inflight = [], wall = performance.now();
-    for (let n = 0; n < frames; n++) {
+    for (let n = from; n < to; n++) {
       drawFrame(n / fps);
       inflight.push(post(`/api/render/frame?id=${job.id}&n=${n}`, await blob("image/jpeg", 0.93)));
       if (inflight.length > 4) await inflight.shift();
-      if (n % (fps * 5) === 0) log(`[lesson] ${ORIENT} ${(n / fps).toFixed(0)} of ${L.spec.total.toFixed(0)} s (${(n / ((performance.now() - wall) / 1000)).toFixed(1)} fps)`);
+      if (n % (fps * 5) === 0) log(`[lesson] ${ORIENT} ${(n / fps).toFixed(0)} of ${L.spec.total.toFixed(0)} s (${((n - from) / ((performance.now() - wall) / 1000)).toFixed(1)} fps)`);
     }
     await Promise.all(inflight);
+    if (seg) { log(`[lesson-segment-done] ${to}`); return; }
     log("[lesson] mixing the sound and filing the release...");
     const res = await (await post(`/api/lesson-finish?id=${job.id}`, JSON.stringify({ lesson: KEY, orient: ORIENT }))).json();
     log(`[lesson-done] ${JSON.stringify(res)}`);

@@ -13,6 +13,12 @@
 words and the house voice, numbers computed for the screen, landscape and a framed phone cut,
 the release. The moderngl engine stays the default until every film has a web stage.
 
+**A web film (``Lesson(engine="web")``) is one fire-and-forget command:** ``film make <key>``
+voices every line of the film and its teaser first, waiting out the speech service
+(``sketch_claude.voice_fill``), renders landscape and phone and files the release, renders the
+teaser, then rewrites the library index and RENDER_COMMANDS.txt. Run it in the background and
+leave it; its last line is ``film made`` or ``film not made``.
+
 Before this there were four ways to make a film -- the launcher's Masterclass tab,
 staged per-film scripts (narrate / plan / render, written out by hand each time),
 ``segmented_render.py``, and ``two_v_demo.teasers`` -- and outputs landed in five
@@ -302,7 +308,39 @@ def list_films() -> None:
         print(f"{item.lesson:34s} {state}{tag}")
 
 
+class _StayAwake:
+    """While a film renders, tell Windows the machine is busy so it does not idle-sleep (a slept
+    machine freezes the headless browser mid-film). The flag the media players use; it changes no
+    setting and lapses when this process ends. A closed lid or a chosen Sleep still sleeps."""
+
+    def __enter__(self):
+        try:
+            import ctypes
+            ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+        except Exception:
+            pass
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            import ctypes
+            ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)
+        except Exception:
+            pass
+        return False
+
+
 def main(argv: list[str] | None = None) -> int:
+    with _StayAwake():
+        return _main(argv)
+
+
+def _main(argv: list[str] | None = None) -> int:
+    # a make is started in the background and left: its log must show progress as it happens
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except AttributeError:
+        pass
     ap = argparse.ArgumentParser(prog="film", description="Make a film, one way, into the library.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list")
@@ -332,6 +370,13 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "list":
         list_films()
         return 0
+    if a.cmd in ("show", "make"):
+        # The owner's standing direction (film_charter.json): printed before every show and make;
+        # a rule the owner marked "block" stops a make whose check fails.
+        import film_charter
+        if not film_charter.gate(a.lesson) and a.cmd == "make":
+            print("not made: a rule marked 'block' fails (py -3.12 -m film_charter serve to see it)")
+            return 2
     web_only = False
     if a.cmd in ("make", "stills"):
         from two_v_demo.lesson_registry import get_lesson
@@ -341,14 +386,51 @@ def main(argv: list[str] | None = None) -> int:
             pass
     if (web_only or getattr(a, "engine", "moderngl") == "web") and a.cmd in ("make", "stills"):
         from sketch_claude.lesson_web import headless
-        for r in headless(a.lesson, "stills" if a.cmd == "stills" else "render"):
-            print(f"OUTPUT {json.dumps(r)}", flush=True)
+        from sketch_claude.voice_fill import prefill
+        teaser = a.cmd == "make" and web_only and not getattr(a, "no_teaser", False)
+        # fire and forget: every line of the film and its teaser voiced before any frame is drawn
+        for key in [a.lesson] + (["teaser_" + a.lesson] if teaser else []):
+            if not prefill(key):
+                print(f"film not made: {key} could not be voiced (the speech service kept refusing)", flush=True)
+                return 1
+        outputs = []
+        try:
+            outputs += headless(a.lesson, "stills" if a.cmd == "stills" else "render")
+            for r in outputs:
+                print(f"OUTPUT {json.dumps(r)}", flush=True)
+            if teaser:
+                # every render is a release, and a release ends with its teaser: on the web engine too
+                print("film done; now the teaser, on the web engine", flush=True)
+                for r in headless("teaser_" + a.lesson, "render"):
+                    outputs.append(r)
+                    print(f"OUTPUT {json.dumps(r)}", flush=True)
+        except Exception as exc:
+            print(f"film not made: {type(exc).__name__}: {exc}", flush=True)
+            return 1
+        if any("error" in json.dumps(r).lower() for r in outputs):
+            print("film not made: a pass reported an error (see the OUTPUT lines above)", flush=True)
+            return 1
+        if a.cmd == "make":
+            import medialib
+            medialib.write_index()
+            try:
+                import render_commands
+                render_commands.write()
+            except Exception as e:     # never fail a finished render over its bookkeeping
+                print(f"RENDER_COMMANDS.txt not refreshed ({e}); run py -3.12 -m render_commands")
+            print("film made", flush=True)
         return 0
     if a.cmd in ("show", "make"):
         return make(a.lesson, voice=a.voice, pace=a.pace, landscape_only=a.landscape_only,
                     teaser=not a.no_teaser, segments=a.segments, fps=a.fps, size=a.size,
                     dry_run=a.cmd == "show")
     if a.cmd == "teaser":
+        from two_v_demo.lesson_registry import get_lesson
+        if get_lesson(a.lesson).engine == "web" and a.voice != "mine":
+            from sketch_claude.lesson_web import headless
+            for r in headless("teaser_" + a.lesson, "render"):
+                print(f"OUTPUT {json.dumps(r)}", flush=True)
+            return 0
         return teaser(a.lesson, a.voice, a.pace)
     return stills(a.lesson, stages=tuple(s.strip() for s in a.chapters.split(",") if s.strip()), at=a.at)
 

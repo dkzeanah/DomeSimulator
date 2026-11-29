@@ -17,6 +17,10 @@ export const CAST = {
            height: 1.84, skin: "#d7a585", shirt: "#8a7a5a", shirt2: "#5e5338", pants: "#4c4a42", hair: "#cfcac0", hairStyle: "hat", belly: 1.0 },
   toby:  { name: "Toby Hardwick", role: "eleven, asks the question", voice: "en-US-AnaNeural", rate: "+6%", pitch: "+0Hz",
            height: 1.42, skin: "#e9bc98", shirt: "#e0a53a", shirt2: "#a8761e", pants: "#3a4f7a", hair: "#6a4428", hairStyle: "cap", belly: 0.9 },
+  // the lesson films' builder: the owner doing the work, in a hi-vis shirt and a cap; never named, never gendered
+  builder: { name: "The builder", role: "the owner, building it", voice: "en-US-AndrewMultilingualNeural", rate: "+0%", pitch: "+0Hz",
+           height: 1.78, skin: "#d9a582", shirt: "#e8742a", shirt2: "#b5531a", pants: "#2e3a4f", hair: "#3b2a1e", hairStyle: "cap",
+           belly: 1.0, toolbelt: true },
 };
 
 export class Character {
@@ -272,6 +276,14 @@ export class Character {
       case "lean": P.lean = -0.08; P.arm[1] = [0.2, -0.2, 0.4]; P.arm[-1] = [0.35, 0.25, 1.4]; P.hipsZ = -0.02; break;
       case "spiral": { const w = Math.sin(t * 2.3); P.arm[1] = [1.2 + 0.3 * w, -0.4, 2.0]; P.arm[-1] = [0.6 - 0.3 * w, 0.4, 1.2 + 0.4 * Math.sin(t * 3.1)]; P.headPitch = -0.15 + 0.1 * Math.sin(t * 1.7); P.headYaw = 0.3 * Math.sin(t * 0.9); break; }
       case "phone": P.arm[1] = [1.2, -0.25, 1.45]; P.arm[-1] = [0.1, 0.12, 0.2]; P.headPitch = 0.1; break;
+      // work actions for the lesson films (sketch_claude/static/motion.js puts the tool in the hands)
+      case "saw": { const v = 0.04 * Math.sin(t * 40); P.arm[1] = [1.0 + v, -0.1, 0.5]; P.arm[-1] = [1.0 + v, 0.15, 0.75];
+        P.lean = 0.35; P.leg[1] = [0.55, -0.85]; P.leg[-1] = [0.3, -0.6]; P.hipsZ = -0.12; P.headPitch = 0.4; break; }
+      case "spray": { const sw = Math.sin(t * 1.6); P.arm[1] = [1.45, -0.25 + 0.35 * sw, 0.15]; P.arm[-1] = [0.6, 0.2, 1.3];
+        P.headYaw = 0.3 * sw; P.lean = 0.05; break; }
+      case "strap": { const c = Math.sin(t * 6); P.arm[1] = [0.9, -0.1, 1.5 + 0.3 * c]; P.arm[-1] = [0.9, 0.1, 1.4]; P.lean = 0.15; P.headPitch = 0.3; break; }
+      case "stir": { const a = t * 3; P.arm[1] = [0.9 + 0.15 * Math.sin(a), -0.15 + 0.15 * Math.cos(a), 0.9]; P.arm[-1] = [0.5, 0.2, 1.2];
+        P.lean = 0.12; P.headPitch = 0.35; break; }
       case "fall": break;
       case "sit": P.leg[1] = [1.45, -1.5]; P.leg[-1] = [1.45, -1.5]; P.hipsZ = -0.44; P.arm[1] = [0.6, -0.1, 0.9]; P.arm[-1] = [0.6, 0.1, 0.9]; break;
       default:

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brush Reel</title>
+<script type="importmap">{ "imports": { "three": "/static/vendor/three.module.min.js" } }</script>
+<style>
+  body { margin: 0; background: #111; color: #ddd; font: 13px system-ui, sans-serif; }
+  #gl { display: none; }
+  #program { width: 100%; max-width: 1280px; display: block; }
+  #status { padding: 6px 10px; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="program" width="1280" height="720"></canvas>
+<div id="status">Loading...</div>
+<script type="module" src="/static/brushreel.js"></script>
+</body>
+</html>

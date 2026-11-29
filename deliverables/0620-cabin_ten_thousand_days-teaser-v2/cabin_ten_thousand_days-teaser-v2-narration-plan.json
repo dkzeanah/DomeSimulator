@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "voice_profile": "en-US-AndrewMultilingualNeural",
+  "track": "C:\\Users\\Don\\Desktop\\DomeSimulator\\deliverables\\0620-cabin_ten_thousand_days-teaser-v2\\cabin_ten_thousand_days-teaser-v2-narration.m4a",
+  "clips": [
+    "C:\\Users\\Don\\Desktop\\DomeSimulator\\deliverables\\0620-cabin_ten_thousand_days-teaser-v2\\cabin_ten_thousand_days-teaser-v2-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-5927c87ab9\\chapter_01.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSimulator\\deliverables\\0620-cabin_ten_thousand_days-teaser-v2\\cabin_ten_thousand_days-teaser-v2-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-5927c87ab9\\chapter_02.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSimulator\\deliverables\\0620-cabin_ten_thousand_days-teaser-v2\\cabin_ten_thousand_days-teaser-v2-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-5927c87ab9\\chapter_03.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSimulator\\deliverables\\0620-cabin_ten_thousand_days-teaser-v2\\cabin_ten_thousand_days-teaser-v2-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-5927c87ab9\\chapter_04.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSimulator\\deliverables\\0620-cabin_ten_thousand_days-teaser-v2\\cabin_ten_thousand_days-teaser-v2-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-5927c87ab9\\chapter_05.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSimulator\\deliverables\\0620-cabin_ten_thousand_days-teaser-v2\\cabin_ten_thousand_days-teaser-v2-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-5927c87ab9\\chapter_06.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSimulator\\deliverables\\0620-cabin_ten_thousand_days-teaser-v2\\cabin_ten_thousand_days-teaser-v2-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-5927c87ab9\\chapter_07.mp3"
+  ],
+  "chapter_durations": [
+    10.472,
+    6.367999999999999,
+    8.672,
+    5.263999999999999,
+    10.112,
+    5.552,
+    5.0
+  ],
+  "speech_durations": [
+    9.072,
+    4.968,
+    7.272,
+    3.864,
+    8.712,
+    4.152,
+    3.192
+  ],
+  "chapter_starts": [
+    0.0,
+    10.472,
+    16.84,
+    25.512,
+    30.776,
+    40.888,
+    46.44
+  ],
+  "speech_delay": 0.55,
+  "review_words_sha256": "7c049cca73e14ec4a45ea7bc7e1d1e8cc39afe81cb7f648dc5a74112c880b104"
+}

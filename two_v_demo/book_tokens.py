@@ -2185,6 +2185,7 @@ def _build() -> tuple[Token, ...]:
         *_part3_tokens(),
         *_seed_tokens(),
         *_methodology_tokens(),
+        *_ten_thousand_tokens(),
 
         # -- build choices ---------------------------------------------
         Token("jig.head_overfit_in", "stock deliberately left long",
@@ -3475,6 +3476,41 @@ def _seam_groups() -> tuple[tuple[float, int], ...]:
             counts[angle] = counts.get(angle, 0) + 1
         _SEAM_GROUPS = tuple(sorted(counts.items()))
     return _SEAM_GROUPS
+
+
+_TEN_THOUSAND = {
+    # token suffix: what it is. The value is the film's own formatted figure.
+    "slices": "slices the builders' survey cuts a new house into",
+    "payments": "monthly payments on a thirty-year loan",
+    "days": "days those payments run",
+    "trees": "trees in the wedge dome's frame",
+    "fuel_gal": "US gallons of saw fuel to rip the whole frame",
+    "corners_x": "how many times stronger a nested frame is when it bears at the corners",
+    "lift_ratio": "how many times less a five-leg bridle loads a wedge than an apex hook",
+    "total": "the owner's dome shell, all in",
+    "house_same": "the average new house, scaled to the dome's floor",
+    "shell_same": "the same house's own shell items, scaled to the dome's floor",
+    "loan_days": "days of the average loan the dome shell costs",
+}
+
+
+@lru_cache(maxsize=1)
+def _ten_thousand_figures() -> dict:
+    from . import lesson_ten_thousand_days as film
+    return film.G
+
+
+def _ten_thousand_tokens() -> list[Token]:
+    """The motto's figures ("slice a consumer a thousand ways over ten thousand days"),
+    exactly as the film A Thousand Ways, Ten Thousand Days prints them.
+
+    The values are the film's own table (``lesson_ten_thousand_days.G``, computed by
+    :mod:`ten_thousand_days` and :mod:`nested_frame`), read only when a token is
+    resolved, so a book build never loads the film unless it quotes one.
+    """
+    return [Token(f"tt.{key}", "a thousand ways, ten thousand days: " + what,
+                  lambda key=key: str(_ten_thousand_figures()[key]))
+            for key, what in _TEN_THOUSAND.items()]
 
 
 def _methodology_tokens() -> list[Token]:

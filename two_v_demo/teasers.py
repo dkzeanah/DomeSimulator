@@ -242,6 +242,37 @@ SPECS: dict[str, TeaserSpec] = {
         hook=Beat("open", "Every dome in these films starts with one number: {{dm.phi}}.",
                   "It starts with one number: {{dm.phi}}.", "DOME FROM SCRATCH"),
         beats=(Beat("pipeline"), Beat("coordinates"), Beat("project"), Beat("frame"))),
+    # The film that states the project's motto. The automatic spec opened on the
+    # chapter's promise and never said the motto or a single number; the hook is
+    # the motto with its counted figures, and the last beat is the owner's dare.
+    "cabin_ten_thousand_days": TeaserSpec(
+        hook=Beat("slices",
+                  "A house is not sold to you. It is sliced: {{tt.slices}} slices, then "
+                  "{{tt.payments}} payments, over {{tt.days}} days.",
+                  "{{tt.slices}} slices. {{tt.payments}} payments. {{tt.days}} days.",
+                  "A THOUSAND CUTS, TEN THOUSAND DAYS"),
+        beats=(
+            Beat("harvest",
+                 "The other way starts with {{tt.trees}} trees and {{tt.fuel_gal}} gallons "
+                 "of saw fuel.",
+                 "{{tt.trees}} trees. {{tt.fuel_gal}} gallons of fuel.",
+                 "SLICE THE LOG INSTEAD", window=(0.0, 0.3)),
+            Beat("flip",
+                 "Flip the inner ring of wedges, and every triangle becomes a seat a panel drops into.",
+                 "Flip the wedge: every triangle a seat.", window=(0.5, 0.95)),
+            Beat("heat",
+                 "Warm air in the steel seams. The smoke goes up the chimney.",
+                 "Warm air in the seams. Smoke up the chimney.", window=(0.55, 0.95)),
+            Beat("challenge",
+                 "The whole shell: {{tt.total}}. The same shell, bought the usual way: "
+                 "{{tt.shell_same}}.",
+                 "{{tt.total}} against {{tt.shell_same}}, shell for shell.",
+                 "THE WHOLE BILL", window=(0.25, 0.85)),
+        ),
+        cta="Every number is worked on screen in the full film, linked below.",
+        cta_words="Every number, worked on screen.",
+        outreach="Think it can be done for less? Prove it. Please do.",
+        outreach_words="Beat it. Please do."),
 }
 
 
@@ -352,6 +383,13 @@ def _build(source: Lesson, spec: TeaserSpec) -> Lesson:
         words = _resolve(beat.words) if beat.words else line
         kicker = _resolve(beat.kicker) if beat.kicker else base.title
         number = f"{index + 1:02d}"
+        if source.engine == "web":
+            # the web stage draws the source chapter's own look, inside the beat's window
+            motion = {**dict(base.motion or {"camera": "push", "does": "idle", "actor": "builder"}),
+                      "window": list(beat.window)}
+            chapters.append(Chapter(base.slug, number, kicker, words, (line,), (), beat.seconds,
+                                    base.camera, base.stage, "hype", motion=motion))
+            continue
         stage = f"tz{index:02d}"
         scenes[stage] = _borrow(source, base, beat.window)
         sources[number] = (base, beat.window, source)
@@ -359,6 +397,19 @@ def _build(source: Lesson, spec: TeaserSpec) -> Lesson:
                                 base.camera, stage, "hype"))
     count = len(chapters)
     call, call_words, ask, ask_words = CALLS[kind_of(source.key)]
+    if source.engine == "web":
+        last = source.chapters[-1]
+        kicker = "THE FULL FILM"
+        chapters.append(Chapter("teaser_cta", f"{count + 1:02d}", kicker, _resolve(spec.cta_words or call_words),
+                                (_resolve(spec.cta or call),), (), 4.0, last.camera, last.stage, "hype",
+                                motion={"actor": "builder", "does": "point", "camera": "crane", "window": [0.6, 0.8]}))
+        chapters.append(Chapter("teaser_outreach", f"{count + 2:02d}", "YOUR TURN",
+                                _resolve(spec.outreach_words or ask_words), (_resolve(spec.outreach or ask),), (), 5.0,
+                                last.camera, last.stage, "hype",
+                                motion={"actor": "builder", "does": "cheer", "camera": "orbit", "window": [0.8, 1.0]}))
+        return Lesson(key=PREFIX + source.key, brand=source.brand, title=f"{source.title}: the teaser",
+                      chapters=tuple(chapters), scenes={}, snapshot_prefix=PREFIX + source.key, style="hype",
+                      voice_rate=VOICE_RATE, audio_bed=BED, audio_bed_gain=0.12, ground="off", engine="web")
     kicker = {"story": "THE FULL EPISODE", "series": "THE WHOLE SERIES",
               "look": "THE LOOKBOOK"}.get(kind_of(source.key), "THE FULL FILM")
     chapters.append(Chapter("teaser_cta", f"{count + 1:02d}", kicker,

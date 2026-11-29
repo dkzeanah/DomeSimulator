@@ -1,9 +1,24 @@
 # The library
 
-611 outputs of 406 concepts, 31.86 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+626 outputs of 413 concepts, 34.99 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
+| 0627 | [web-a-thousand-ways-ten-thousand-days-teaser](0627-web-a-thousand-ways-ten-thousand-days-teaser/web-a-thousand-ways-ten-thousand-days-teaser.mp4) | v1 | 2026-11-28 | video | 57.2 MB |
+| 0626 | [web-a-thousand-ways-ten-thousand-days](0626-web-a-thousand-ways-ten-thousand-days-v2/web-a-thousand-ways-ten-thousand-days-v2.mp4) | v2 | 2026-11-28 | video | 1.08 GB |
+| 0625 | [brush-reel](0625-brush-reel-v3/brush-reel-v3.mp4) | v3 | 2026-11-28 | video | 126.1 MB |
+| 0624 | [brush-reel](0624-brush-reel-v2/brush-reel-v2.mp4) | v2 | 2026-11-28 | video | 126.1 MB |
+| 0623 | [web-a-thousand-ways--ten-thousand-days--the-house-you-grow-into--the-teaser](0623-web-a-thousand-ways--ten-thousand-days--the-house-you-grow-into--the-teaser/web-a-thousand-ways--ten-thousand-days--the-house-you-grow-into--the-teaser.mp4) | v1 | 2026-11-28 | video | 56.8 MB |
+| 0622 | [web-a-thousand-ways-ten-thousand-days](0622-web-a-thousand-ways-ten-thousand-days/web-a-thousand-ways-ten-thousand-days.mp4) | v1 | 2026-11-28 | video | 990.2 MB |
+| 0621 | [brush-reel](0621-brush-reel/brush-reel.mp4) | v1 | 2026-11-28 | video | 113.6 MB |
+| 0620 | [cabin_ten_thousand_days-teaser](0620-cabin_ten_thousand_days-teaser-v2/cabin_ten_thousand_days-teaser-v2.mp4) | v2 | 2026-11-28 | video | 24.8 MB |
+| 0619 | [cabin_ten_thousand_days-teaser](0619-cabin_ten_thousand_days-teaser/cabin_ten_thousand_days-teaser.mp4) | v1 | 2026-11-28 | video | 17.6 MB |
+| 0618 | [a-thousand-ways-ten-thousand-days](0618-a-thousand-ways-ten-thousand-days-v2) | v2 | 2026-11-28 | folder | 0.9 MB |
+| 0617 | [a-thousand-ways-ten-thousand-days](0617-a-thousand-ways-ten-thousand-days/a-thousand-ways-ten-thousand-days.mp4) | v1 | 2026-11-28 | video | 527.4 MB |
+| 0616 | [cabin_ten_thousand_days-stills](0616-cabin_ten_thousand_days-stills-v4/cabin_ten_thousand_days_0426.58s.png) | v4 | 2026-11-28 | image | 0.4 MB |
+| 0615 | [cabin_ten_thousand_days-stills](0615-cabin_ten_thousand_days-stills-v3/cabin_ten_thousand_days_0027.06s.png) | v3 | 2026-11-28 | image | 0.9 MB |
+| 0614 | [cabin_ten_thousand_days-stills](0614-cabin_ten_thousand_days-stills-v2/cabin_ten_thousand_days_0027.06s.png) | v2 | 2026-11-28 | image | 4.0 MB |
+| 0613 | [cabin_ten_thousand_days-stills](0613-cabin_ten_thousand_days-stills/cabin_ten_thousand_days_0027.06s.png) | v1 | 2026-11-28 | image | 5.6 MB |
 | 0612 | [cabin_irori-teaser](0612-cabin_irori-teaser/cabin_irori-teaser.mp4) | v1 | 2026-11-10 | video | 15.4 MB |
 | 0611 | [the-irori-under-the-dome](0611-the-irori-under-the-dome/the-irori-under-the-dome.mp4) | v1 | 2026-11-10 | video | 389.6 MB |
 | 0610 | [web-why-a-wedge-stays-true](0610-web-why-a-wedge-stays-true/web-why-a-wedge-stays-true.mp4) | v1 | 2026-11-09 | video | 185.5 MB |

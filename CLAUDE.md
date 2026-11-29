@@ -15,6 +15,45 @@ The current symbol index covers Python, not every language or document. Use a
 bounded native read when evidence is missing, including imports/module-level code,
 and state the gap. Recorded call edges are hints, not proof that a refactor is safe.
 
+## The film charter is the owner's standing direction
+
+`film_charter.json` (repository root) holds every rule a film follows without the owner
+repeating it, each marked by how it is enforced, plus the open questions for a film. **Read it
+before writing or changing any film, and follow it.** The owner edits it in its page
+(`py -3.12 -m film_charter serve`, http://127.0.0.1:8783); `film show` and `film make` print
+`py -3.12 -m film_charter check <lesson>` first, and a rule marked *block* stops a make. When a
+build meets an ambiguity the charter does not settle, add it to the charter's `questions` with a
+proposed answer rather than guessing silently. As of 2026-11-28 it says, among other things:
+
+* **New films are made on the web engine** (`Lesson(engine="web")`; `film make` then uses it).
+* **Every shot moves, with a subject doing something**: the builder performing the step the
+  narration describes, or the thing itself moving. The camera always moves (push, pan, orbit,
+  crane, track; Ken Burns on sheets). Each chapter declares this in `Chapter.motion`.
+* **The picture performs what the words describe**: the chainsaw runs the length of the log
+  with chips flowing, the sprayer wets cloth and it changes colour, treated cloth sheds rain,
+  charts build as they are spoken with the spoken part highlighted. Actions come from the cast
+  (`sketch_claude/static/cast.js`) and the process library (`sketch_claude/static/motion.js`);
+  a new one is added there as an evergreen piece, never inside one film.
+* **The motto is death by a thousand cuts, never "a figure of speech"**, and the answer is
+  bare minimums that grow, every part doing two or more jobs.
+* **Hazards are on screen with a number and the safe way**; a method the numbers show is
+  unsafe is called unsafe, with the safe version beside it.
+
+**The brush set: what the films can already draw.** `brushset/BRUSHES.md` lists every drawable
+element -- characters, cast actions, motion processes, camera moves, web stage looks, the
+moderngl scene painters, poses, icons, moods -- one line each with its file:line. Read it before
+writing a film (it is far cheaper than reading the code) and reuse what is there. The owner browses
+the same set in `brushset/viewer.html` (standalone: code, parameters, thumbnail, and each element's
+ten frames in the scan reel). Rescan after adding or changing an element: `py -3.12 -m brushset`;
+re-render the reel with `py -3.12 -m brushset reel` (`--reuse-gl` redraws only the web half). The reel
+runs whole looks first and the cast last (`brushreel.REEL_ORDER`), ends on the films' own outro, and
+has a bed locked to its cuts (`score.pop_bed`). The database is `brushset/brushes.sqlite`.
+
+**A web film's whole release is one command**: `py -3.12 -m film make <key>` voices every line of
+the film and its teaser first (waiting out the speech service), renders landscape and phone,
+files the release, renders the teaser and updates the library index and RENDER_COMMANDS.txt. Start
+it in the background and leave it; its last line is `film made` or `film not made`.
+
 ## Never overwrite a deliverable
 
 **Rendered output is append-only.** A video, a fabrication package or an export that
