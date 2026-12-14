@@ -89,12 +89,19 @@ down the roll in this order, with the rest of the roll kept for strips.
 The sizes are not the bare frame's. The jacket goes over the frame *and* over every
 layer added later, so it is cut for the outermost surface it will ever lie on, and
 cut loose. A layer under the jacket pushes every face outward from the dome's centre,
-and every edge grows with it. The question is how thick the layers can be before the
-one roll runs out, and two things decide it. Every piece grows longer, eating the
-remaining cloth the strips come from. And every piece grows wider than the
-{{tt_jk.roll_w}}-inch roll, so each needs a strip sewn along its top edge, a strip as
-long as the piece, in one length, never joined across the slope. The remaining cloth
-has to stay longer than the longest piece.
+and every edge grows with it. Every piece then comes out wider than the
+{{tt_jk.roll_w}}-inch roll, so each gets a strip sewn along its top edge. The strips
+are cut the owner's way: across the remaining cloth, each a roll-width long, joined
+end to end until a strip is as long as its piece. And every piece also grows longer,
+eating the remaining cloth those strips come from. How thick the layers can be is
+where the two meet.
+
+Every piece is marked out the same way: its strut lines first, hub to hub, then a
+cut line standing out from each outside edge by its **tab**: a {{tt_jo.hem}}-inch hem
+on the edges that are sewn to the next piece or tucked under a lap, and
+{{tt_jo.tab_low}} inches (hem and shingle lap together) on every downhill edge. Where
+two tab lines would meet in a long spike at a sharp corner, more than {{tt_jo.clip}}
+tab widths out from the hub, the spike is trimmed square across: it covers nothing.
 
 Worked through, the roll allows up to {{tt_jo.max_in}} inches of layers under this
 cut. The cut is drawn for **{{tt_jo.design_in}} inches**: seven layers averaging
@@ -102,8 +109,9 @@ cut. The cut is drawn for **{{tt_jo.design_in}} inches**: seven layers averaging
 of 72, every short one {{tt_jo.short}} instead of {{tt_jo.bare_short}}, {{tt_jo.grow_pct}}%
 bigger all round. The seven pieces take {{tt_jo.used}} inches of the roll and leave
 {{tt_jo.left}}. The strips are {{tt_jo.strip_lo}} to {{tt_jo.strip_hi}} inches wide, two
-of that the seam, and all seven lie side by side down the remaining cloth, using
-{{tt_jo.strip_w_total}} inches of its width and leaving {{tt_jo.spare_w}} for patches.
+inches of that the seam: {{tt_jo.strip_cuts}} of them across the remaining cloth
+(cap piece A needs {{tt_jo.cap_a_n}} joined, every other piece {{tt_jo.mid_n}}), using
+{{tt_jo.strip_need}} inches of it and leaving {{tt_jo.spare}} for patches.
 
 What seven layers might be, laid loose (these thicknesses are estimates, not measured):
 
@@ -136,8 +144,10 @@ single roll.
 
 **Sewing the strips.** Lay the strip on the outside, over the blank's top edge, by
 two inches, so on the dome the upper cloth laps over the lower like the shingle laps.
-Flat-fell it: both raw edges turned under, two rows of stitches. Then draw the grown
-pattern across blank and strip together, and cut.
+Flat-fell it: both raw edges turned under, two rows of stitches. Join a piece's strips end to
+end first, with the same seam. Then draw the grown pattern across blank and strip
+together, and cut. The drawings give every hub and every cut corner as a measurement:
+along the roll from the piece's own start line, and up from the roll's lower edge.
 
 **Loose, but not loose on the cap.** The cap's triangles are the flattest cloth on the
 dome, about {{tt_jo.cap_slope}} degrees. Slack there sags into a pocket between the
@@ -152,7 +162,8 @@ rolled coat takes about {{tt_jo.coat_gal}} gallons, and the owner's five gallons
 about {{tt_jo.coats}} coats.
 
 The dimensioned drawing, every edge at its grown length, comes from
-`py -3.12 -m dome_cover.jacket_overfit --draw`.
+`py -3.12 -m dome_cover.jacket_overfit --draw`: the whole roll, with every section's
+end line measured from the roll's start, and one full-page sheet for each piece.
 
 ## Fitting and rolling the jacket
 
