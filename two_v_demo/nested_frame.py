@@ -177,10 +177,16 @@ def pair_side_i(outer: int, inner: int, composite: bool) -> float:
 # ----------------------------------------------------------------------
 
 @lru_cache(maxsize=1)
-def dome() -> tuple[np.ndarray, np.ndarray, list, list]:
-    """The solver's hubs (metres, floor centre at the origin), faces, edges and wedges per edge."""
+def dome(open_faces: tuple = ()) -> tuple[np.ndarray, np.ndarray, list, list]:
+    """The solver's hubs (metres, floor centre at the origin), faces, edges and wedges per edge.
+
+    ``open_faces`` (face indices) are left out with their wedges: a door. An edge one of them
+    shared keeps the other panel's wedge; an edge only they had is gone.
+    """
     from . import irori
     v, faces = irori.dome()
+    if open_faces:
+        faces = np.array([f for i, f in enumerate(faces) if i not in set(open_faces)], dtype=int)
     count: dict[tuple, int] = {}
     for f in faces:
         for a, b in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0])):
@@ -229,9 +235,9 @@ def _frame_k(xa, xb, sec, e, g, up):
     return t.T @ k @ t, t, k, length
 
 
-def _nodal_loads(splits: int, case: str) -> tuple[np.ndarray, dict]:
+def _nodal_loads(splits: int, case: str, open_faces: tuple = ()) -> tuple[np.ndarray, dict]:
     """Gravity on every hub: wedges (half to each end), shell per panel, snow on plan."""
-    v, faces, edges, wedges = dome()
+    v, faces, edges, wedges = dome(open_faces)
     f = np.zeros((len(v), 3))
     s = section(splits)
     wood = shell = snow = 0.0
@@ -246,7 +252,7 @@ def _nodal_loads(splits: int, case: str) -> tuple[np.ndarray, dict]:
         area, plan = np.linalg.norm(cross) / 2, abs(cross[2]) / 2
         psf = C("shell_psf") + (C("concrete_in") / 12 * C("concrete_pcf") if case == "concrete" else 0.0)
         load = area * psf * PSF
-        if case in ("standing", "concrete"):
+        if case in ("standing", "concrete", "anchored"):
             load_snow = plan * C("snow_psf") * PSF
         else:
             load_snow = 0.0
@@ -257,20 +263,21 @@ def _nodal_loads(splits: int, case: str) -> tuple[np.ndarray, dict]:
 
 
 @lru_cache(maxsize=None)
-def solve(splits: int, case: str) -> dict:
+def solve(splits: int, case: str, open_faces: tuple = ()) -> dict:
     """Frame analysis of the solver's dome built of ``splits`` wedges.
 
     ``case``: ``standing`` (resting on the ten base hubs, snow on), ``concrete`` (the same,
     with a concrete layer on the shell), ``apex`` (hung by one
-    cable from the apex hub) or ``bridle`` (hung from a hook by five cables to the five
-    hubs of the ring below the apex). A hung dome is held against spinning and swinging by
+    cable from the apex hub), ``bridle`` (hung from a hook by five cables to the five
+    hubs of the ring below the apex) or ``anchored`` (standing, snow on, its base hubs held
+    in every direction by a foundation ring). ``open_faces`` leaves panels out (a door). A hung dome is held against spinning and swinging by
     feather-light springs, whose reactions are checked to be negligible.
     """
-    v, faces, edges, wedges = dome()
+    v, faces, edges, wedges = dome(open_faces)
     n = len(v)
     e = C("green_e_gpa") * 1e9
     g = e * C("shear_ratio")
-    loads, totals = _nodal_loads(splits, case)
+    loads, totals = _nodal_loads(splits, case, open_faces)
     centre = np.array([0.0, 0.0, 0.0])
     ndof = 6 * (n + 1)                       # one extra node: the hook
     hook = n
@@ -312,6 +319,10 @@ def solve(splits: int, case: str) -> dict:
         for i in range(n):
             if abs(v[i, 2]) < 1e-6:
                 fixed.add(6 * i + 2)
+    if case == "anchored":
+        for i in range(n):
+            if abs(v[i, 2]) < 1e-6:
+                fixed |= {6 * i, 6 * i + 1, 6 * i + 2}
     fixed |= set(range(6 * hook, 6 * hook + 6))
     # Feather springs: hold the dome against sliding, swinging and spinning; they carry
     # almost nothing, and the selftest checks that they do not.
@@ -340,9 +351,9 @@ def solve(splits: int, case: str) -> dict:
             "max_drop_mm": float((u[2::6][:n].max() - u[2::6][:n].min()) * 1000)}
 
 
-def demand(splits: int, case: str) -> dict:
+def demand(splits: int, case: str, open_faces: tuple = ()) -> dict:
     """The hardest-working members of one case, per wedge, in kN."""
-    r = solve(splits, case)
+    r = solve(splits, case, tuple(sorted(open_faces)))
     ms = r["members"]
     comp = min(ms, key=lambda m: m["axial_n"] / m["wedges"])
     tens = max(ms, key=lambda m: m["axial_n"] / m["wedges"])

@@ -1,0 +1,2 @@
+landscape: C:\Users\Don\Desktop\DomeSimulator\deliverables\0632-web-one-roll-one-door-one-ring\web-one-roll-one-door-one-ring.mp4
+portrait:  C:\Users\Don\Desktop\DomeSimulator\deliverables\0632-web-one-roll-one-door-one-ring\web-one-roll-one-door-one-ring-vertical.mp4

@@ -2186,6 +2186,7 @@ def _build() -> tuple[Token, ...]:
         *_seed_tokens(),
         *_methodology_tokens(),
         *_ten_thousand_tokens(),
+        *_as_built_tokens(),
 
         # -- build choices ---------------------------------------------
         Token("jig.head_overfit_in", "stock deliberately left long",
@@ -3511,6 +3512,19 @@ def _ten_thousand_tokens() -> list[Token]:
     return [Token(f"tt.{key}", "a thousand ways, ten thousand days: " + what,
                   lambda key=key: str(_ten_thousand_figures()[key]))
             for key, what in _TEN_THOUSAND.items()]
+
+
+def _as_built_tokens() -> list[Token]:
+    """The owner's as-built figures (one roll of duck cloth, the silicone coat, the
+    foundation ring), exactly as the film One Roll, One Door, One Ring prints them
+    (``lesson_cloth_ground.G``, computed by :mod:`dome_cover.roll_tiling`,
+    :mod:`skin_coat`, :mod:`wedge_foundation` and :mod:`ten_thousand_days`)."""
+    def value(key):
+        from . import lesson_cloth_ground as film
+        return str(film.G[key])
+    from . import lesson_cloth_ground as film
+    return [Token(f"ab.{key}", "as built (cloth, coat, ground): " + key,
+                  lambda key=key: value(key)) for key in film.G]
 
 
 def _methodology_tokens() -> list[Token]:

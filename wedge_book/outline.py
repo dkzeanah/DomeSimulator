@@ -2614,10 +2614,85 @@ PART_GRAMMAR = Part(
               CH_ARCHETYPES, CH_NODES, CH_PITH, CH_RATING))
 
 
+# ---------------------------------------------------------------- Part 17: as built
+# The owner's own build, as bought (2026-12-14): one roll of duck cloth, the silicone
+# coat, and a foundation of the same wedges. The figures are the film One Roll, One
+# Door, One Ring's (``ab.*`` tokens, lesson_cloth_ground.G).
+
+CH_ROLL = Chapter(
+    number=98, ref="one_roll", strand="howto",
+    title="One Roll, One Door",
+    deck="The roll is as wide as the long strut, so every triangle tiles it with "
+         "nothing on the floor; the whole dome does not fit, and a hexagon door "
+         "is what makes it fit, with seam tape to spare",
+    derives=("dome_cover.roll_tiling.plan", "dome_cover.roll_tiling.options"),
+    pages=(
+        _p("opener", "Just short",
+           "The roll against the dome, and why a door is the answer.", words=320),
+        _p("howto", "Two triangles a rectangle",
+           "Cut straight across; one whole face and two halves that lap.", words=460,
+           beats=("the long edge equals the roll width",
+                  "selvage laps never fray")),
+        _p("worked", "Pentagon or hexagon",
+           "The spare cloth decides it: strips wide enough to staple.", words=360),
+        _p("howto", "Seams on the wood",
+           "Bead, strip, staple; every seam a fastening line; laths at the hem.", words=380),
+        _p("text", "Measure before you cut",
+           "The edge over the bark, and the swatch.", words=300),
+    ))
+
+CH_COAT = Chapter(
+    number=99, ref="silicone_coat", strand="howto",
+    title="A Coat That Stacks",
+    deck="Twenty-four tubes and five gallons of naphtha make about two coats; "
+         "the electric sprayer is the wrong tool for naphtha, and the safe ways "
+         "sit beside it; fresh silicone bonds to old, so coats stack",
+    derives=("two_v_demo.skin_coat.owner_plan", "two_v_demo.skin_coat.spray_safety",
+             "two_v_demo.skin_coat.recoat"),
+    pages=(
+        _p("worked", "What the tubes cover",
+           "Batch, solution, coats and grams a square metre.", words=420),
+        _p("safety", "Naphtha and a motor",
+           "The number that does not help, and the safe way beside it.", words=380),
+        _p("howto", "Coats stack",
+           "When to recoat, and what never to put over it.", words=300),
+    ))
+
+CH_GROUND = Chapter(
+    number=100, ref="wedge_ring", strand="explain",
+    title="One Ring Under It",
+    deck="The door cuts the dome's base ring; a foundation ring of the same "
+         "wedges puts it back. The owner's spoke wheel, weighed honestly, and "
+         "the ring-first layout that keeps its spokes",
+    derives=("two_v_demo.wedge_foundation.facts",),
+    pages=(
+        _p("worked", "The door cuts the ring",
+           "What the frame analysis says with and without a held base.", words=380),
+        _p("worked", "The spoke wheel",
+           "Where radiating wedges touch, and how far a wedge spans.", words=420),
+        _p("text", "Point up, and the blocks lock",
+           "Parallelogram against keystone; where alternating pays.", words=340),
+        _p("howto", "Ring first, spokes second",
+           "Piers, ring, spokes, blocks, anchors; what it weighs and costs.", words=420),
+        _p("table", "The order of work",
+           "Swatch to hose test, and the bill.", words=220),
+    ))
+
+PART_AS_BUILT = Part(
+    number=17, title="As Built: Cloth, Coat and Ground",
+    epigraph="Bare minimums that grow, every part doing two jobs: the seam that "
+             "holds the skin down, the ring that seats the dome and closes the "
+             "door's cut.",
+    promise="The owner's own skin and foundation, as bought: how one roll of duck "
+            "covers the dome with a door left open, what the silicone covers and "
+            "how to put it on safely, and a foundation of the same wedges.",
+    chapters=(CH_ROLL, CH_COAT, CH_GROUND))
+
+
 PARTS: tuple[Part, ...] = (PART_RIGHT, PART_MATHS, PART_STICK, PART_PANEL,
                            PART_SKIN, PART_WATER, PART_FLOOR, PART_ECON, PART_NETWORK, PART_SHAPES,
                            PART_CATALOGUE, PART_STEMCELL, PART_VARIATIONS,
-                           PART_STYLE, PART_TOOLS, PART_GRAMMAR)
+                           PART_STYLE, PART_TOOLS, PART_GRAMMAR, PART_AS_BUILT)
 
 BOOK = Book(title=TITLE, subtitle=SUBTITLE, front=FRONT, parts=PARTS,
             back=BACK)

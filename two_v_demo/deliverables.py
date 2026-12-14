@@ -306,6 +306,12 @@ DELIVERABLES: tuple[Deliverable, ...] = (
                 "so the foundation comes last. Whether a sixteenth-log first frame is the weak link (the solver's "
                 "dome says the joints are), the owner's whole bill, and the house it is compared against.",
                 compose=True),
+    Deliverable("cabin_cloth_and_ground", "one-roll-one-door-one-ring.mp4",
+                "The owner's as-built skin and foundation: one six-foot roll of duck tiles the dome's "
+                "triangles with nothing wasted once a hexagon bay door is left open, the silicone coat's "
+                "coverage and the unsafe naphtha-in-an-electric-sprayer with the safe ways beside it, coats "
+                "that stack, and a foundation ring of the same wedges that the door makes necessary.",
+                compose=True),
     Deliverable("cabin_wedge_explained", "the-wedge-dome-explained.mp4",
                 "The whole method in the Cabin World, and the channel in every "
                 "seam: what fits (water, wire), what does not (a round duct), "

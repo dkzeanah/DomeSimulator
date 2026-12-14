@@ -166,10 +166,22 @@ def equations_ten_thousand() -> dict[str, list[str]]:
     return lt.web_equations()
 
 
+def stage_cloth_ground() -> dict:
+    """One Roll, One Door, One Ring: the owner's as-built cloth, coat and foundation (static/stage_asbuilt.js)."""
+    from two_v_demo import lesson_cloth_ground as lc
+    return lc.web_stage()
+
+
+def equations_cloth_ground() -> dict[str, list[str]]:
+    from two_v_demo import lesson_cloth_ground as lc
+    return lc.web_equations()
+
+
 #: Lessons with a web stage of their own: (stage data, equations). Add a lesson here to give it one.
 #: A stage whose data names a ``module`` is drawn by that module's own Stage (and world).
 WEB_STAGES = {"2v": (stage_2v, equations_2v), "rings": (stage_rings, equations_rings),
-              "cabin_ten_thousand_days": (stage_ten_thousand, equations_ten_thousand)}
+              "cabin_ten_thousand_days": (stage_ten_thousand, equations_ten_thousand),
+              "cabin_cloth_and_ground": (stage_cloth_ground, equations_cloth_ground)}
 
 
 def _meta(key: str) -> dict:
@@ -183,6 +195,10 @@ def _meta(key: str) -> dict:
         from two_v_demo import lesson_ten_thousand_days as lt
         return {"computedBy": "two_v_demo: ten_thousand_days, nested_frame, flip_seat, steel_seam, seam_key, skin_coat",
                 "sheetTitles": dict(lt.SHEET_TITLES)}
+    if key == "cabin_cloth_and_ground":
+        from two_v_demo import lesson_cloth_ground as lc
+        return {"computedBy": "roll_tiling, skin_coat, wedge_foundation, nested_frame",
+                "sheetTitles": dict(lc.SHEET_TITLES)}
     return {"computedBy": "two_v_demo/geometry.py", "sheetTitles": {}}
 
 

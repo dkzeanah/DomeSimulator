@@ -44,8 +44,14 @@ OWNER, MEASURED, ESTIMATE, DECIDED = "owner", "measured", "estimate", "decided"
 # name, value, unit, kind, reason. Owner figures are the owner's own words of 2026-11-28.
 CONSTANTS = (
     ("hardware_usd", 100.0, "USD", OWNER, "Spent so far on hardware for the frame."),
-    ("skin_usd", 600.0, "USD", OWNER,
-     "Planned: 12 oz duck cloth over the dome, sprayed with silicone dissolved in naphtha."),
+    ("skin_usd", 750.0, "USD", OWNER,
+     "Bought (2026-12-14): the duck cloth, $250, and the naphtha, silicone and sprayer, $500. "
+     "Planned at $600 on 2026-11-28."),
+    ("cloth_usd", 250.0, "USD", OWNER, "Bought (2026-12-14): 12 oz duck, 6 ft x 30 yd."),
+    ("coat_usd", 500.0, "USD", OWNER, "Bought (2026-12-14): naphtha, 24 tubes of silicone, a cordless sprayer."),
+    ("harvest_gas_gal", 3.0, "gal", OWNER, "Saw gas for every log harvested for the frame, at most (2026-12-14)."),
+    ("harvest_gas_usd", 20.0, "USD", OWNER, "What that gas cost (2026-12-14)."),
+    ("harvest_trees", 2.0, "trees", OWNER, "Pines felled for all 120 struts, 48 ft of trunk each (2026-12-14)."),
     ("lift_low_usd", 200.0, "USD", OWNER, "Cables and winches for hoisting triangles and the whole dome: low end."),
     ("lift_high_usd", 500.0, "USD", OWNER, "The same, high end, with every tool bought."),
     ("foam_usd", 440.0, "USD", OWNER, "Planned: 40 foam panels from Lowe's, one between each triangle's members."),

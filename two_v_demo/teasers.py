@@ -242,6 +242,34 @@ SPECS: dict[str, TeaserSpec] = {
         hook=Beat("open", "Every dome in these films starts with one number: {{dm.phi}}.",
                   "It starts with one number: {{dm.phi}}.", "DOME FROM SCRATCH"),
         beats=(Beat("pipeline"), Beat("coordinates"), Beat("project"), Beat("frame"))),
+    # The owner's as-built film: one roll of duck cloth, the coat, the foundation ring.
+    # The hook is the coincidence the whole cut rests on; the hazard beat says the
+    # unflattering number (naphtha in an electric sprayer) with the safe way beside it.
+    "cabin_cloth_and_ground": TeaserSpec(
+        hook=Beat("width",
+                  "The roll is six feet wide. So is the dome's long strut. So every triangle tiles the roll: "
+                  "{{ab.rects}} rectangles, nothing on the floor.",
+                  "Six-foot roll. Six-foot strut. {{ab.rects}} rectangles, no waste.",
+                  "ONE ROLL", window=(0.3, 0.9)),
+        beats=(
+            Beat("door",
+                 "Leave a hexagon open for the door, and the spare cloth becomes {{ab.hex_strip}}-inch seam strips.",
+                 "Hexagon door. {{ab.hex_strip}}-inch strips.", "ONE DOOR", window=(0.4, 0.95)),
+            Beat("sprayer",
+                 "Naphtha flashes near {{ab.flash}} degrees. In an electric sprayer that is unsafe: "
+                 "mineral spirits, or a hand pump.",
+                 "Naphtha in an electric sprayer: unsafe.", "THE SAFE WAY", window=(0.3, 0.9)),
+            Beat("ring",
+                 "The door cuts the base ring. A ring of the same wedges puts it back.",
+                 "The door cuts the ring. Wedges put it back.", "ONE RING", window=(0.3, 0.9)),
+            Beat("challenge",
+                 "Skin and seat for {{ab.all_in}}, all in.",
+                 "{{ab.all_in}}, all in.", "BEAT IT", window=(0.2, 0.8)),
+        ),
+        cta="Every number is worked on screen in the full film, linked below.",
+        cta_words="Every number, worked on screen.",
+        outreach="Think it can be done for less? Prove it. Please do.",
+        outreach_words="Beat it. Please do."),
     # The film that states the project's motto. The automatic spec opened on the
     # chapter's promise and never said the motto or a single number; the hook is
     # the motto with its counted figures, and the last beat is the owner's dare.

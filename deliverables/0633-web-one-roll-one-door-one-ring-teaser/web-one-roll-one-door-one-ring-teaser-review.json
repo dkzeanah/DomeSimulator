@@ -1,0 +1,79 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-14T07:23:58",
+  "lesson": "teaser_cabin_cloth_and_ground",
+  "engine": "web",
+  "title": "One Roll, One Door, One Ring: Skinning and Seating the Wedge Dome: the teaser",
+  "chapters": [
+    {
+      "slug": "width",
+      "title": "ONE ROLL",
+      "narration": [
+        "The roll is six feet wide. So is the dome's long strut. So every triangle tiles the roll: 17 rectangles, nothing on the floor."
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 10.546
+    },
+    {
+      "slug": "door",
+      "title": "ONE DOOR",
+      "narration": [
+        "Leave a hexagon open for the door, and the spare cloth becomes 3.6-inch seam strips."
+      ],
+      "equations": [],
+      "start": 10.546,
+      "end": 17.5092
+    },
+    {
+      "slug": "sprayer",
+      "title": "THE SAFE WAY",
+      "narration": [
+        "Naphtha flashes near 10 degrees. In an electric sprayer that is unsafe: mineral spirits, or a hand pump."
+      ],
+      "equations": [],
+      "start": 17.5091,
+      "end": 25.8352
+    },
+    {
+      "slug": "ring",
+      "title": "ONE RING",
+      "narration": [
+        "The door cuts the base ring. A ring of the same wedges puts it back."
+      ],
+      "equations": [],
+      "start": 25.8353,
+      "end": 31.2067
+    },
+    {
+      "slug": "challenge",
+      "title": "BEAT IT",
+      "narration": [
+        "Skin and seat for $1,284, all in."
+      ],
+      "equations": [],
+      "start": 31.2067,
+      "end": 36.4165
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "Every number is worked on screen in the full film, linked below."
+      ],
+      "equations": [],
+      "start": 36.4165,
+      "end": 41.6462
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Think it can be done for less? Prove it. Please do."
+      ],
+      "equations": [],
+      "start": 41.6462,
+      "end": 46.6462
+    }
+  ]
+}

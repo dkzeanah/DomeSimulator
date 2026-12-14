@@ -1,0 +1,39 @@
+{
+  "engine": "web (sketch_claude/lesson_web.py)",
+  "lesson": "teaser_cabin_cloth_and_ground",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+8%",
+    "pitch": "-2Hz"
+  },
+  "speech_delay": 0.55,
+  "tail_padding": 0.85,
+  "chapter_durations": [
+    10.546,
+    6.9632,
+    8.3261,
+    5.3714,
+    5.2098,
+    5.2297,
+    5.0
+  ],
+  "chapter_starts": [
+    0.0,
+    10.546,
+    17.5091,
+    25.8353,
+    31.2067,
+    36.4165,
+    41.6462
+  ],
+  "speech_durations": [
+    9.146,
+    5.5632,
+    6.9261,
+    3.9714,
+    3.8098,
+    3.8297,
+    2.8635
+  ],
+  "total_duration": 46.6462
+}
