@@ -774,10 +774,24 @@ def _stamp_pdf_metadata(path: Path, book: Book) -> None:
     the author on the listing, so the interior must say the same name as
     the store page."""
     import os
-    import fitz
 
     full_title = (f"{book.title}: {book.subtitle}" if book.subtitle
                   else book.title)
+    try:
+        import fitz
+    except ImportError:  # PyMuPDF absent: pypdf writes the same fields
+        from pypdf import PdfReader, PdfWriter
+        writer = PdfWriter(clone_from=PdfReader(str(path)))
+        writer.add_metadata({"/Title": full_title, "/Author": "Donovan Zeanah",
+                             "/Subject": book.tagline,
+                             "/Creator": "DomeSim two_v_demo.book_export",
+                             "/Producer": "DomeSim two_v_demo.book_export"})
+        writer.compress_identical_objects()
+        scratch = path.with_name(path.name + ".meta.tmp")
+        with open(scratch, "wb") as handle:
+            writer.write(handle)
+        os.replace(scratch, path)
+        return
     document = fitz.open(str(path))
     document.set_metadata({
         "title": full_title,
@@ -859,10 +873,17 @@ def _read_page_markers(pdf: Path) -> dict[str, int]:
     second pass sets the numbers for real. Page 1 is the first sheet of
     the PDF, which is what Chrome's own ``counter(page)`` prints.
     """
-    import fitz
-    document = fitz.open(str(pdf))
     page_map: dict[str, int] = {}
     marker = re.compile(r"pgx-(part\d+|ch\d+)")
+    try:
+        import fitz
+    except ImportError:  # PyMuPDF absent: pypdf reads the same text layer
+        from pypdf import PdfReader
+        for index, page in enumerate(PdfReader(str(pdf)).pages):
+            for match in marker.findall(page.extract_text() or ""):
+                page_map.setdefault(match, index + 1)
+        return page_map
+    document = fitz.open(str(pdf))
     for index in range(len(document)):
         for match in marker.findall(document[index].get_text()):
             page_map.setdefault(match, index + 1)
