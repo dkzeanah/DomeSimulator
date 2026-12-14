@@ -2686,7 +2686,7 @@ CH_JACKET = Chapter(
          "removable jacket, cut in a few big shingled sections from one roll, "
          "rolled with silicone, worn over whatever goes on underneath",
     derives=("dome_cover.jacket.solve", "dome_cover.jacket.token_values",
-             "two_v_demo.skin_coat.jacket_plan"),
+             "two_v_demo.skin_coat.jacket_plan", "dome_cover.jacket_overfit.token_values"),
     pages=(
         _p("story", "Outside the skin of the ship",
            "The owner's lookout watches, and the layers that made them possible.", words=520),
@@ -2694,6 +2694,8 @@ CH_JACKET = Chapter(
            "The roll's width against the cap's, and what joins it instead.", words=320),
         _p("worked", "Four ways to cut the roll",
            "Skirt all round, most of the bottom, zero-waste, and the hybrid.", words=520),
+        _p("worked", "The owner's cut, cut loose for seven layers",
+           "The owner's seven pieces, grown for the layers under them; strips from the rest.", words=780),
         _p("howto", "Fitting and rolling the jacket",
            "Bottom first, cap last; taut on the dome; rolled, never sprayed.", words=420),
         _p("text", "Cut it for the dome it will wear",
