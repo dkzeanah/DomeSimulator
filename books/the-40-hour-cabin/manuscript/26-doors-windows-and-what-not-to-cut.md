@@ -60,6 +60,11 @@ frame hangs *inside* them, on the same threaded inserts of Chapter
 **The threshold is the base ring.** It is already level, already continuous,
 and already the thing the floor meets. Do not build a sill on top of it.
 
+**A wider door breaks the ring.** The hexagon bay door of Chapter {{ch.one_roll}}
+takes a sill strut with it, and a broken base ring is a frame with too thin a
+margin. Cut that door only after the foundation ring of Chapter {{ch.wedge_ring}}
+is in, holding the base hubs.
+
 ## The sequence
 
 1. **Decide after the shell is up.** This is the one decision in the whole

@@ -21,10 +21,10 @@ from __future__ import annotations
 
 import re
 
-#: Part 15, The Tools: the chapters that are about the software itself.
-SOFTWARE_CHAPTERS = frozenset(range(84, 89))
+#: The Tools part: the chapters about the software itself, by ``ref`` (numbers move).
+SOFTWARE_CHAPTERS = frozenset({"tooling", "screen", "worlds", "world", "bom", "everypiece"})
 #: Chapters where "the owner" is whoever owns a pad or a house, not the author.
-OWNER_CHAPTERS = frozenset({43, 44, 51, 55})
+OWNER_CHAPTERS = frozenset({"pad", "tree_worth", "pad_kit", "why_me"})
 
 FILM = re.compile(r"\bthis\s+film\b|\bin\s+the\s+film\b|\bthe\s+film's\b|\bthe\s+film\s+(?:works|is|shows|has)\b",
                   re.I)
@@ -48,15 +48,17 @@ def _prose_lines(text: str) -> list[str]:
     return out
 
 
-def leaks(number: int, text: str) -> list[str]:
-    """Every leak in one chapter's filled-in text, as ``"ch N: kind: excerpt"``."""
+def leaks(number: int, text: str, ref: str = "") -> list[str]:
+    """Every leak in one chapter's filled-in text, as ``"ch N: kind: excerpt"``.
+
+    ``ref`` is the chapter's stable name, which decides the exceptions."""
     found = []
 
     def note(kind: str, match: re.Match, where: str) -> None:
         start = max(0, match.start() - 40)
         found.append(f"ch {number}: {kind}: ...{where[start:match.end() + 40]!s}...".replace("\n", " "))
 
-    if number not in SOFTWARE_CHAPTERS:
+    if ref not in SOFTWARE_CHAPTERS:
         for m in FILM.finditer(text):
             note("film narration", m, text)
         for m in COMMAND.finditer(text):
@@ -64,7 +66,7 @@ def leaks(number: int, text: str) -> list[str]:
         for line in _prose_lines(text):
             for m in SNAKE.finditer(line):
                 note("code name", m, line)
-    if number not in OWNER_CHAPTERS:
+    if ref not in OWNER_CHAPTERS:
         for m in OWNER.finditer(text):
             note("'the owner' for the author", m, text)
     from .tokens import CODE_NAME_ROW
@@ -84,9 +86,9 @@ def validate_leaks() -> None:
     found: list[str] = []
     for chapter in outline.BOOK.chapters:
         body = manuscript.read_chapter(chapter, outline.MANUSCRIPT_DIR).body or ""
-        found += leaks(chapter.number, resolve(body))
+        found += leaks(chapter.number, resolve(body), chapter.key)
     deck = [f"ch {c.number}: deck: {c.deck}" for c in outline.BOOK.chapters
-            if c.number not in OWNER_CHAPTERS and OWNER.search(getattr(c, "deck", "") or "")]
+            if c.key not in OWNER_CHAPTERS and OWNER.search(getattr(c, "deck", "") or "")]
     found += deck
     found += [f"part {p.number}: {field}: {text}" for p in outline.BOOK.parts
               for field in ("title", "promise", "summary", "deck")

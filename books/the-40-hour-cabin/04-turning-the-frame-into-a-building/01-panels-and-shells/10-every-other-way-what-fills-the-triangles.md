@@ -26,6 +26,9 @@ EVERY OTHER WAY OF DOING IT
     Square Mirror        $    9,959    1,464 lb
     Concrete Form Panel  $    2,349    2,027 lb
     Precast Concrete     $    6,384   10,359 lb
+    Wedge Cut 1/16       $    3,703    7,887 lb
+    Wedge Cut 1/32       $    3,703    7,887 lb
+    Wedge Cut 1/64       $    3,703    7,887 lb
 
 The dearest of these is 140.0 times the cheapest. That is the size of the decision, and it is why the book states which one it assumes rather than leaving it to a reader to infer.
 

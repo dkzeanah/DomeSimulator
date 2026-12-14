@@ -1134,12 +1134,24 @@ def plain_names(value: str) -> str:
     return "\n".join(lines)
 
 
-def export_resolver():
+def export_resolver(holds: frozenset[str] | None = None):
     """Fresh values per export, reusing its token catalogue across chapters.
 
     The book's export reads each table row's figure in words (:func:`plain_names`),
-    not by the code name the films and the checks use."""
+    not by the code name the films and the checks use.
+
+    ``holds`` is the chapter refs an edition prints (Book One alone, for the
+    paperback). A ``{{ch.ref}}`` to a chapter it does not hold reads "N of the
+    Complete Edition", so the reader is sent somewhere real."""
     table = tokens()
+    if holds is not None:
+        from .outline import BOOK
+        table = dict(table)
+        for chapter in BOOK.chapters:
+            if chapter.key not in holds:
+                name = f"ch.{chapter.key}"
+                table[name] = Token(name, table[name].describe,
+                                    lambda n=chapter.number: f"{n} of the Complete Edition")
 
     def book_resolve(text: str, strict: bool = True) -> str:
         return resolve(text, strict, table=table, words=True)

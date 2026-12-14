@@ -18,6 +18,8 @@ EVERY OTHER WAY OF DOING IT
     Dimensional Lumber      8,685 lb   299.3 cm2 of section; section 46.39 sq in
     Hex Strut               2,564 lb   88.4 cm2 of section; section 13.70 sq in
     Quarter Wedge           1,550 lb   53.4 cm2 of section; section 8.28 sq in   <- the reference build
+    Eighth Wedge            2,646 lb   91.2 cm2 of section; section 14.14 sq in
+    Sixteenth Wedge         5,091 lb   175.5 cm2 of section; section 27.20 sq in
 
 These change the frame itself. Every other choice in this book can be made after the dome is standing; these cannot be made twice.
 

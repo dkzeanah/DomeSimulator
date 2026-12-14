@@ -138,3 +138,18 @@ standard building, counted the same way -- frame, panels, shell, utility
 column and the rest -- is **{{money.labour_hours}} hours** of labour, and
 Chapter {{ch.core}} shows every one of them. The title is the part one
 person can do in a week. The rest is the part worth doing slowly.
+
+## Two books in one
+
+This book comes in two halves. **Book One, Build It,** is the cabin in the
+order you build it: what has to be right, the geometry, the stick, the panel,
+the ground under it, then raising and the skin. Everything a builder needs is
+in it, and a builder can stop at its last page. **Book Two** is why it works,
+what it costs, and what else the same frame can become: the air in the seam,
+the money, the pad network, other shapes, and the software behind every
+number. Read it in any order.
+
+The paperback is Book One alone. The Complete Edition, sold at zeanahlab.com
+with that software, has both; where Book One points into Book Two, the
+paperback names the chapter "of the Complete Edition" rather than sending
+you to a page it does not have.

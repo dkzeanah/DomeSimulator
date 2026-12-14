@@ -249,6 +249,11 @@ aside.box-clock .box-label { color: #2f6b4a; }
 .part-epigraph { font-style: italic; color: var(--muted); margin: 0 0 .8rem; }
 .part-promise { font-size: .93rem; color: var(--muted); }
 
+.volume { page-break-before: always; padding: 30% 0 0; text-align: center; }
+.volume-title { font: 700 2.4rem/1.2 "Segoe UI", sans-serif; }
+.volume-note { font-style: italic; color: var(--muted); max-width: 26rem;
+               margin: 1.2rem auto 0; }
+
 .chapter { page-break-before: always; }
 .chapter-eyebrow { font: 700 .78rem/1 "Segoe UI", sans-serif;
                    letter-spacing: .16em; text-transform: uppercase;
@@ -258,6 +263,9 @@ aside.box-clock .box-label { color: #2f6b4a; }
 nav.toc { margin: 2rem 0 4rem; font: .92rem/1.6 "Segoe UI", sans-serif; }
 nav.toc h2 { font-size: 1.1rem; }
 nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc .toc-volume { margin: 2rem 0 .2rem; font: 700 .8rem/1.4 "Segoe UI", sans-serif;
+                       letter-spacing: .16em; text-transform: uppercase;
+                       color: var(--accent); border-bottom: 1px solid var(--rule); }
 nav.toc .toc-part { margin: 1.3rem 0 .35rem; font-weight: 700;
                      display: flex; }
 nav.toc .toc-part .pg { margin-left: auto; min-width: 2.2rem;
@@ -592,11 +600,16 @@ def book_html(root: Path = MANUSCRIPT_DIR, book: Book = BOOK,
                '<strong>howto</strong> the manual &middot; '
                '<strong>explain</strong> why it works &middot; '
                '<strong>reference</strong> the tables.</p><ol>']
+        toc_volume = ""
         for part in book.parts:
             listed = [chapter for chapter in part.chapters
                       if chapter in written_chapters]
             if not listed and not include_unwritten:
                 continue
+            if part.volume and part.volume != toc_volume:
+                toc_volume = part.volume
+                out.append(f'<li class="toc-volume">'
+                           f"{html_escape.escape(part.volume)}</li>")
             part_page = (page_map or {}).get(f"part{part.number}", "")
             out.append(
                 f'<li class="toc-part">Part {part.number} &middot; '
@@ -634,11 +647,20 @@ def book_html(root: Path = MANUSCRIPT_DIR, book: Book = BOOK,
         else:
             parts.append(matter_html(matter, "front"))
 
+    volume = ""
     for part in book.parts:
         included = [chapter for chapter in part.chapters
                     if chapter in written_chapters]
         if not included and not include_unwritten:
             continue
+        if part.volume and part.volume != volume:
+            volume = part.volume
+            parts.append(
+                f'<section class="volume">'
+                f'<div class="volume-title">{html_escape.escape(part.volume)}</div>'
+                + (f'<p class="volume-note">{html_escape.escape(part.volume_note)}</p>'
+                   if part.volume_note else "")
+                + "</section>")
         parts.append(
             f'<section class="part">'
             f'<div class="part-eyebrow">Part {part.number}</div>'

@@ -229,7 +229,17 @@ CH_UGLY = Chapter(
                        "The geometry does not check your credit."),)),
     ))
 
+#: The two halves of the one manuscript. Book One is the build, in the order it is
+#: built, and is the paperback on its own (:data:`BOOK_ONE`); the site's Complete
+#: Edition is both (:data:`BOOK`).
+VOLUME_ONE = "Book One: Build It"
+VOLUME_TWO = "Book Two: Why, What It Costs, and What Else"
+
 PART_RIGHT = Part(
+    volume=VOLUME_ONE,
+    volume_note="Everything the cabin takes, in the order you build it: what has to be "
+                "right, the geometry, the stick, the panel, the ground under it, then "
+                "raising and the skin. A builder can stop at the end of Book One.",
     number=1, title="What Actually Has to Be Right",
     epigraph="A dome is a frame, a skin and a floor -- and the frame is the "
              "part you are allowed to get wrong.",
@@ -445,6 +455,7 @@ CH_FINISH = Chapter(
     ))
 
 PART_STICK = Part(
+    volume=VOLUME_ONE,
     number=3, title="The Stick",
     epigraph="Every radius of a round log is the same as every other. "
              "That is the whole trick, and the tree held the tolerance.",
@@ -655,6 +666,7 @@ CH_COVERAGE = Chapter(
     ))
 
 PART_PANEL = Part(
+    volume=VOLUME_ONE,
     number=4, title="The Panel",
     epigraph="Forty panels come off one board, and nothing on the board is "
              "adjusted between them. Panel forty is panel one.",
@@ -669,7 +681,7 @@ PART_PANEL = Part(
 # ----------------------------------------------------------------------
 
 CH_RAISE = Chapter(
-    number=28, ref="raise", strand="howto",
+    number=31, ref="raise", strand="howto",
     title="Raising It",
     deck="Twenty panels round the ring, fifteen above them, and five around the "
          "apex -- in that order, and braced until the second course closes",
@@ -687,7 +699,7 @@ CH_RAISE = Chapter(
     ))
 
 CH_ONE_LAYER = Chapter(
-    number=29, ref="one_layer", strand="explain",
+    number=32, ref="one_layer", strand="explain",
     title="One Watertight Layer, and Only One",
     deck="Two impermeable skins with insulation between them is a trap, and "
          "this project shipped that design before it noticed",
@@ -708,7 +720,7 @@ CH_ONE_LAYER = Chapter(
     ))
 
 CH_HATS = Chapter(
-    number=31, ref="hats", strand="explain",
+    number=34, ref="hats", strand="explain",
     title="A Dome Is a Head, and It Wears Hats",
     deck="Bare skin, then layers, then one rain-slick shell over the lot -- "
          "the way you dress for the Arctic, and for the same reasons",
@@ -727,7 +739,7 @@ CH_HATS = Chapter(
     ))
 
 CH_SEAM_MODULE = Chapter(
-    number=30, ref="seam_module", strand="explain",
+    number=33, ref="seam_module", strand="explain",
     title="The Seam Does Four Jobs",
     deck="Gutter, vent, dehumidifier and air barrier -- all of it in the "
          "space two sawn faces were always going to leave",
@@ -754,7 +766,7 @@ CH_SEAM_MODULE = Chapter(
     ))
 
 CH_BOM = Chapter(
-    number=87, ref="bom", strand="reference",
+    number=91, ref="bom", strand="reference",
     title="Every Part, Priced",
     deck="The column, the pad, the hardware, the power bench and the water "
          "bench -- the whole bill, with a source on every line",
@@ -771,22 +783,12 @@ CH_BOM = Chapter(
     ))
 
 
-PART_SKIN = Part(
-    number=5, title="The Skin",
-    epigraph="A frame that is out by an inch stands for fifty years. A skin "
-             "that leaks for one winter takes the frame with it.",
-    promise="Raising the shell, the single watertight layer over it, and the "
-            "hats that go on afterwards -- the part of the building this "
-            "book says matters most.",
-    chapters=(CH_RAISE, CH_ONE_LAYER, CH_SEAM_MODULE, CH_HATS))
-
-
 # ----------------------------------------------------------------------
 # PART -- The seam at work: air, water and what the channel is made of
 # ----------------------------------------------------------------------
 
 CH_CHANNEL = Chapter(
-    number=32, ref="channel", strand="reference",
+    number=38, ref="channel", strand="reference",
     title="What Fits in the Channel",
     deck="Water and wire, yes. A round duct, no -- and the channel does not "
          "need one, because it already is one",
@@ -827,7 +829,7 @@ CH_CHANNEL = Chapter(
     ))
 
 CH_DEWPOINT = Chapter(
-    number=33, ref="dewpoint", strand="explain",
+    number=39, ref="dewpoint", strand="explain",
     title="Compare Dew Points, Not Humidity",
     deck="Three questions decide every move the seam's air makes, and none of "
          "them is about relative humidity",
@@ -854,7 +856,7 @@ CH_DEWPOINT = Chapter(
     ))
 
 CH_LEVELS = Chapter(
-    number=34, ref="levels", strand="explain",
+    number=40, ref="levels", strand="explain",
     title="Four Levels, and the Ring That Cannot Drain",
     deck="The solver's dome stands on five heights, its seams fall into five "
          "bands, and the slope of each one decides its job",
@@ -883,7 +885,7 @@ CH_LEVELS = Chapter(
     ))
 
 CH_DESICCANT = Chapter(
-    number=36, ref="desiccant", strand="explain",
+    number=42, ref="desiccant", strand="explain",
     title="The Desiccant Belongs in a Drawer",
     deck="Molecular sieve holds a fifth of its weight in water -- and a seam "
          "packed with it passes almost no air and can never be dried in place",
@@ -917,7 +919,7 @@ CH_DESICCANT = Chapter(
     ))
 
 CH_METAL = Chapter(
-    number=37, ref="metal", strand="explain",
+    number=43, ref="metal", strand="explain",
     title="Metal in the Seam",
     deck="A Peltier plate is a heat pump that runs both ways, and aluminium, "
          "copper and stainless make a battery the moment the seam is wet",
@@ -953,7 +955,7 @@ CH_METAL = Chapter(
     ))
 
 CH_BREATHE = Chapter(
-    number=35, ref="breathe", strand="explain",
+    number=41, ref="breathe", strand="explain",
     title="A Cap With No Holes Still Breathes",
     deck="Take the room's air in at the crown, inside the shell; send it down "
          "the seam channels; let it out at the rim, facing the ground. The cap "
@@ -980,7 +982,7 @@ CH_BREATHE = Chapter(
     ))
 
 CH_RING = Chapter(
-    number=38, ref="ring", strand="explain",
+    number=44, ref="ring", strand="explain",
     title="Ten Plates, Round the Clock",
     deck="Ten twenty-dollar Peltier modules at the rim ports, run day and night "
          "on the sun: what they really move, what water they really make, and "
@@ -1006,7 +1008,7 @@ CH_RING = Chapter(
     ))
 
 CH_IRORI = Chapter(
-    number=39, ref="irori", strand="explain",
+    number=45, ref="irori", strand="explain",
     title="A Fire in the Middle of the Floor",
     deck="The Japanese irori puts the hearth where a dome has its centre: the "
          "hook hangs from the apex, the seats fit, the warm air dries the frame "
@@ -1029,7 +1031,11 @@ CH_IRORI = Chapter(
     ))
 
 PART_WATER = Part(
-    number=6, title="The Seam at Work",
+    volume=VOLUME_TWO,
+    volume_note="Why it works, what it costs, and what else the same frame can become: "
+                "the seam's air, the money, the network, other shapes and the tools "
+                "behind every number. Read it in any order.",
+    number=7, title="The Seam at Work",
     epigraph="Send air toward the wood only when it is drier than the water "
              "you want to remove -- unless it is going to a cold metal surface "
              "built to catch and drain it.",
@@ -1045,7 +1051,7 @@ PART_WATER = Part(
 # ----------------------------------------------------------------------
 
 CH_FLOOR = Chapter(
-    number=40, ref="floor", strand="howto",
+    number=28, ref="floor", strand="howto",
     title="The Floor Is the Other Thing to Get Right",
     deck="It carries everything you own, you touch it all day, and it is "
          "where the ground sends its water",
@@ -1069,7 +1075,7 @@ CH_FLOOR = Chapter(
     ))
 
 CH_PAD = Chapter(
-    number=43, ref="pad", strand="explain",
+    number=52, ref="pad", strand="explain",
     title="A Pad, Not a Plot",
     deck="The ground is the one thing you cannot take with you, so stop "
          "buying it",
@@ -1090,7 +1096,7 @@ CH_PAD = Chapter(
 # ----------------------------------------------------------------------
 
 CH_TREE_WORTH = Chapter(
-    number=44, ref="tree_worth", strand="explain",
+    number=46, ref="tree_worth", strand="explain",
     title="A Twenty-Dollar Pine Is Not a Twenty-Dollar Pine",
     deck="One tree priced on every rung: on the stump, burned, sawn, split, built "
          "in, and carried on a mortgage -- the wood never changes, the use does",
@@ -1105,7 +1111,7 @@ CH_TREE_WORTH = Chapter(
     ))
 
 CH_HANDS = Chapter(
-    number=45, ref="hands", strand="explain",
+    number=47, ref="hands", strand="explain",
     title="Fifteen Sets of Hands",
     deck="Every machine and every middleman between a tree and a stud, counted -- "
          "and the same frame bought at the rack, with everything nobody counts",
@@ -1120,7 +1126,7 @@ CH_HANDS = Chapter(
     ))
 
 CH_HOUR = Chapter(
-    number=46, ref="hour", strand="explain",
+    number=48, ref="hour", strand="explain",
     title="How Much Shelter Does an Hour Buy",
     deck="Not how cheap the house is: how much house an hour of your life buys, "
          "how debt multiplies it, and the wage above which you should just buy",
@@ -1139,7 +1145,7 @@ CH_HOUR = Chapter(
     ))
 
 CH_HOUSE_MONEY = Chapter(
-    number=47, ref="house_money", strand="reference",
+    number=49, ref="house_money", strand="reference",
     title="Where a House's Money Goes",
     deck="The builders' own survey of a new house, the factory's split of a "
          "trailer, and where the dome's saving actually comes from",
@@ -1156,7 +1162,7 @@ CH_HOUSE_MONEY = Chapter(
     ))
 
 CH_PRICED = Chapter(
-    number=48, ref="priced", strand="reference",
+    number=50, ref="priced", strand="reference",
     title="What It Costs, Line by Line",
     deck="The invoice, the price guide, the pad, the stay and the factory -- every "
          "figure typed in declared before anything is claimed",
@@ -1171,7 +1177,7 @@ CH_PRICED = Chapter(
     ))
 
 CH_STAPLE = Chapter(
-    number=49, ref="staple", strand="explain",
+    number=51, ref="staple", strand="explain",
     title="The Staple House",
     deck="My McDouble: cheap, fast, known, the same every time -- the first "
          "rung of housing built to be a staple instead of a project, and the papercuts "
@@ -1189,6 +1195,7 @@ CH_STAPLE = Chapter(
     ))
 
 PART_ECON = Part(
+    volume=VOLUME_TWO,
     number=8, title="What It Costs and What It Is Worth",
     epigraph="The tree is the same on every rung. What moves it up the ladder is how "
              "much of it you keep, and how many of the steps between the tree and "
@@ -1200,7 +1207,7 @@ PART_ECON = Part(
 
 
 CH_PENTAGON = Chapter(
-    number=41, ref="pentagon", strand="howto",
+    number=29, ref="pentagon", strand="howto",
     title="The Pentagon From Five Logs",
     deck="Five 20 ft half trunks and the star inside them: the golden ratio splits every "
          "diagonal so one log gives one long piece and one short -- the centreline lengths, "
@@ -1215,7 +1222,7 @@ CH_PENTAGON = Chapter(
     ))
 
 CH_WORLD = Chapter(
-    number=42, ref="world", strand="howto",
+    number=90, ref="world", strand="howto",
     title="One World, Three Structures",
     deck="The foundation, the dome and the zome on one hilltop, with their jigs and skins: a "
          "layers panel, and every piece selectable, sawn, deleted, added, moved or copied, "
@@ -1228,21 +1235,13 @@ CH_WORLD = Chapter(
         _p("text", "The three jigs", "Stakes, the panel jig, the table.", words=300),
     ))
 
-PART_FLOOR = Part(
-    number=7, title="The Floor and the Ground",
-    epigraph="Everything you own sits on the floor, and the ground is the "
-             "one part of the building you cannot take with you.",
-    promise="The second thing that has to be right, the five ways to build "
-            "it, and the argument for standing on somebody else's ground.",
-    chapters=(CH_FLOOR, CH_PENTAGON, CH_WORLD, CH_PAD))
-
 
 # ----------------------------------------------------------------------
 # PART 6 -- The network
 # ----------------------------------------------------------------------
 
 CH_NETWORK = Chapter(
-    number=50, ref="network", strand="explain",
+    number=53, ref="network", strand="explain",
     title="Why a Network Beats a Park",
     deck="An RV park rents you a slot for a week. This rents you a "
          "foundation for a decade, and both sides come out ahead",
@@ -1275,7 +1274,7 @@ CH_NETWORK = Chapter(
     ))
 
 CH_PAD_KIT = Chapter(
-    number=51, ref="pad_kit", strand="explain",
+    number=54, ref="pad_kit", strand="explain",
     title="What a Pad Actually Is",
     deck="A deck, a rim, three pipes up the middle and a meter at the edge -- "
          "and the line between the host's half and the tenant's that never moves",
@@ -1296,7 +1295,7 @@ CH_PAD_KIT = Chapter(
     ))
 
 CH_HOST = Chapter(
-    number=52, ref="host", strand="explain",
+    number=55, ref="host", strand="explain",
     title="What a Host Earns, Line by Line",
     deck="The cheapest pad that works, the ten-thousand-dollar target it misses, "
          "the rents that would repay it, and the bill a host stops paying",
@@ -1314,7 +1313,7 @@ CH_HOST = Chapter(
     ))
 
 CH_TENANT = Chapter(
-    number=53, ref="tenant", strand="explain",
+    number=56, ref="tenant", strand="explain",
     title="A House That Moves, and Grows",
     deck="Start small, reallocate the rooms as life changes, add a layer when you "
          "can afford it, and take all of it with you when you go",
@@ -1333,7 +1332,7 @@ CH_TENANT = Chapter(
     ))
 
 CH_TURNS = Chapter(
-    number=54, ref="turns", strand="explain",
+    number=57, ref="turns", strand="explain",
     title="The Pad Turns, and the Site Shares",
     deck="A rotating base, cells on the shell, a bathhouse so a house can carry "
          "no plumbing -- and the surplus power a tenant cannot use",
@@ -1348,7 +1347,7 @@ CH_TURNS = Chapter(
     ))
 
 CH_WHY_ME = Chapter(
-    number=55, ref="why_me", strand="story",
+    number=58, ref="why_me", strand="story",
     title="Who This Is For",
     deck="A nineteen-year-old with nowhere steady to live, a single mother working "
          "two shifts, and a man on his seventh holiday watching a rental portfolio",
@@ -1366,13 +1365,14 @@ CH_WHY_ME = Chapter(
     ))
 
 PART_NETWORK = Part(
+    volume=VOLUME_TWO,
     number=9, title="The Network",
     epigraph="Own the building. Rent the ground. Move when you want to, and "
              "leave a platform behind rather than a house.",
     promise="The pad network from both sides of it: what a pad is, what a host "
             "earns and stops paying for, what the house that lands on it can "
             "become, the deluxe pad that turns, and who all of it is for.",
-    chapters=(CH_NETWORK, CH_PAD_KIT, CH_HOST, CH_TENANT, CH_TURNS, CH_WHY_ME))
+    chapters=(CH_PAD, CH_NETWORK, CH_PAD_KIT, CH_HOST, CH_TENANT, CH_TURNS, CH_WHY_ME))
 
 
 # ----------------------------------------------------------------------
@@ -1380,7 +1380,7 @@ PART_NETWORK = Part(
 # ----------------------------------------------------------------------
 
 CH_ALTERNATIVES = Chapter(
-    number=62, ref="alternatives", strand="reference",
+    number=65, ref="alternatives", strand="reference",
     title="Every Other Way of Doing It",
     deck="Eight frame materials, eight sections, sixteen panels, nine "
          "claddings and twelve foundations -- priced on this dome, not in "
@@ -1404,7 +1404,7 @@ CH_ALTERNATIVES = Chapter(
     ))
 
 CH_FLOATING = Chapter(
-    number=77, ref="floating", strand="explain",
+    number=80, ref="floating", strand="explain",
     title="Hang It Between Two Trees",
     deck="The most speculative corner of the method: a mast, three cables, "
          "and no ground at all -- priced, and explicitly not rated",
@@ -1423,7 +1423,7 @@ CH_FLOATING = Chapter(
     ))
 
 CH_SKYWEB = Chapter(
-    number=78, ref="skyweb", strand="howto",
+    number=81, ref="skyweb", strand="howto",
     title="Build It in the Air",
     deck="An X of wire rope between four living trees, a 12 V winch, and forty "
          "triangles hung on three cords each, then gathered to one point, "
@@ -1469,7 +1469,7 @@ CH_SKYWEB = Chapter(
     ))
 
 CH_HUBBED = Chapter(
-    number=73, ref="hubbed", strand="howto",
+    number=76, ref="hubbed", strand="howto",
     title="If You Build It on Hubs",
     deck="The conventional two-frequency dome, for anybody with a hub system "
          "and no splitting maul: two lengths, one deduction, two bevels, and "
@@ -1489,7 +1489,7 @@ CH_HUBBED = Chapter(
     ))
 
 CH_FRANKEN = Chapter(
-    number=74, ref="franken", strand="story",
+    number=77, ref="franken", strand="story",
     title="The Frankendome",
     deck="A hundred and twenty sticks of no particular description, brackets "
          "folded out of a washing machine, ten days, and half a year standing",
@@ -1504,7 +1504,7 @@ CH_FRANKEN = Chapter(
     ))
 
 CH_EMPIRE = Chapter(
-    number=75, ref="empire", strand="story",
+    number=78, ref="empire", strand="story",
     title="The Evil Dome Empire",
     deck="A house as a platform, a business plan built on ink cartridges, the "
          "one catastrophic weakness in it -- and then the serious part",
@@ -1521,7 +1521,7 @@ CH_EMPIRE = Chapter(
     ))
 
 CH_FULLER = Chapter(
-    number=76, ref="fuller", strand="story",
+    number=79, ref="fuller", strand="story",
     title="So a Mother Could Raise Her Child",
     deck="A single mother, a repossessed trailer, the school lunches I would not "
          "take -- and the sentence of Buckminster Fuller's that made this a mission",
@@ -1535,6 +1535,7 @@ CH_FULLER = Chapter(
     ))
 
 PART_VARIATIONS = Part(
+    volume=VOLUME_TWO,
     number=13, title="Variations",
     epigraph="The same frame can wear more than one roof, stand on more than "
              "one ground, and hang from nothing at all.",
@@ -1550,7 +1551,7 @@ PART_VARIATIONS = Part(
 # ----------------------------------------------------------------------
 
 CH_TOOLING = Chapter(
-    number=84, ref="tooling", strand="reference",
+    number=87, ref="tooling", strand="reference",
     title="The Software That Wrote This Book",
     deck="Eight three-dimensional worlds, a cost model and a solver -- what "
          "each one is for, what it can do, and how to open it",
@@ -1564,7 +1565,7 @@ CH_TOOLING = Chapter(
     ))
 
 CH_WORLDS = Chapter(
-    number=86, ref="worlds", strand="reference",
+    number=89, ref="worlds", strand="reference",
     title="What Each World Shows You",
     deck="One picture from every three-dimensional environment in the "
          "project, with what it is for and what to do in it",
@@ -1598,7 +1599,7 @@ CH_WORLDS = Chapter(
     ))
 
 CH_SCREEN = Chapter(
-    number=85, ref="screen", strand="explain",
+    number=88, ref="screen", strand="explain",
     title="From One Number to a Lit Pixel",
     deck="How every picture in this book was drawn: a strut given a body, a "
          "camera placed with two angles, three matrices, one divide, one "
@@ -1615,7 +1616,7 @@ CH_SCREEN = Chapter(
     ))
 
 CH_EVERY_PIECE = Chapter(
-    number=88, ref="everypiece", strand="howto",
+    number=92, ref="everypiece", strand="howto",
     title="Every Piece, Numbered",
     deck="The calculator that fills a triangle and frames the floor: every "
          "piece numbered, every cut set up on the saw before the blade turns, "
@@ -1673,7 +1674,7 @@ CH_EVERY_PIECE = Chapter(
 
 
 CH_STY_CABIN = Chapter(
-    number=79, ref="stycabin", strand="explain",
+    number=82, ref="stycabin", strand="explain",
     title="The Cabin in the Creator",
     deck="The forty-hour cabin's dome rebuilt in the Dome Creator at its own size -- "
          "the same struts and panels -- priced line by line, with every place the "
@@ -1690,7 +1691,7 @@ CH_STY_CABIN = Chapter(
     ))
 
 CH_STY_TWELVE = Chapter(
-    number=80, ref="stytwelve", strand="howto",
+    number=83, ref="stytwelve", strand="howto",
     title="Twelve Ways to Dress One Frame",
     deck="The cabin's frame in the skin, colours and foundation of each of the "
          "Creator's twelve designs: rendered, priced, weighed and timed",
@@ -1710,7 +1711,7 @@ CH_STY_TWELVE = Chapter(
     ))
 
 CH_STY_MENUS = Chapter(
-    number=81, ref="stymenus", strand="howto",
+    number=84, ref="stymenus", strand="howto",
     title="One Menu at a Time",
     deck="Every frame material, every panel, every cladding and every foundation "
          "on the bare cabin in turn -- which menu moves the money, and by how much",
@@ -1724,7 +1725,7 @@ CH_STY_MENUS = Chapter(
     ))
 
 CH_STY_GRID = Chapter(
-    number=82, ref="stygrid", strand="reference",
+    number=85, ref="stygrid", strand="reference",
     title="Every Skin on Every Frame",
     deck="The permutations in full: every panel on every frame material, every "
          "cladding on every foundation, each a priced rebuild of the cabin -- and "
@@ -1738,7 +1739,7 @@ CH_STY_GRID = Chapter(
     ))
 
 CH_STY_PRICES = Chapter(
-    number=83, ref="styprices", strand="reference",
+    number=86, ref="styprices", strand="reference",
     title="The Price List, Item by Item",
     deck="Every unit price the Creator uses, as declared -- frame, panels, cladding, "
          "foundations, fixings, wire and pipe -- and every piece of equipment it can "
@@ -1752,6 +1753,7 @@ CH_STY_PRICES = Chapter(
     ))
 
 PART_STYLE = Part(
+    volume=VOLUME_TWO,
     number=14, title="Style It",
     epigraph="The frame is forty hours. Everything you will look at for the next "
              "forty years goes on after it.",
@@ -1763,6 +1765,7 @@ PART_STYLE = Part(
 
 
 PART_TOOLS = Part(
+    volume=VOLUME_TWO,
     number=15, title="The Tools",
     epigraph="Every number in this book came out of a program about a second "
              "before it reached the page. Here are the programs.",
@@ -1770,7 +1773,7 @@ PART_TOOLS = Part(
             "model and the calculators, what each is for and how to drive "
             "it -- and the arithmetic that turns one number into every "
             "picture in these pages.",
-    chapters=(CH_TOOLING, CH_SCREEN, CH_WORLDS, CH_BOM, CH_EVERY_PIECE))
+    chapters=(CH_TOOLING, CH_SCREEN, CH_WORLDS, CH_WORLD, CH_BOM, CH_EVERY_PIECE))
 
 
 # ----------------------------------------------------------------------
@@ -1809,7 +1812,6 @@ BACK: tuple[Matter, ...] = (
            words=620),
     )),
 )
-
 
 
 # ----------------------------------------------------------------------
@@ -1946,6 +1948,7 @@ CH_SIZE = Chapter(
     ))
 
 PART_MATHS = Part(
+    volume=VOLUME_ONE,
     number=2, title="The Geometry, From Scratch",
     epigraph="One irrational number places twelve points in perfectly even "
              "space. Everything else in this book is consequences.",
@@ -1960,7 +1963,7 @@ PART_MATHS = Part(
 # ----------------------------------------------------------------------
 
 CH_ZOME = Chapter(
-    number=56, ref="zome", strand="explain",
+    number=59, ref="zome", strand="explain",
     title="A Zome Is Not a Piece of a Sphere",
     deck="Swept from a star of directions instead of subdivided from a "
          "solid -- which is why every panel comes out flat, guaranteed",
@@ -1984,7 +1987,7 @@ CH_ZOME = Chapter(
     ))
 
 CH_HEX = Chapter(
-    number=59, ref="hex", strand="explain",
+    number=62, ref="hex", strand="explain",
     title="Exactly Twelve Pentagons, Always",
     deck="A sheet of hexagons will not curve. Curvature is bought with "
          "missing angle, and the price is always twelve pentagons",
@@ -2005,7 +2008,7 @@ CH_HEX = Chapter(
     ))
 
 CH_ZOME_FLAT = Chapter(
-    number=58, ref="zome_flat", strand="howto",
+    number=61, ref="zome_flat", strand="howto",
     title="A Zome Without a Bevel",
     deck="Four identical sticks to a panel, a miter at each end and no "
          "bevel anywhere -- and the gap on the outside that the method "
@@ -2025,7 +2028,7 @@ CH_ZOME_FLAT = Chapter(
     ))
 
 CH_PANEL_GEO = Chapter(
-    number=60, ref="panel_geo", strand="explain",
+    number=63, ref="panel_geo", strand="explain",
     title="Three Frequency, Five Eighths",
     deck="The dome most bought plans build: a three-frequency sphere cut "
          "below its middle, a base that zig-zags, and two panel shapes",
@@ -2052,7 +2055,7 @@ CH_PANEL_GEO = Chapter(
     ))
 
 CH_PANEL_JIG = Chapter(
-    number=61, ref="panel_jig", strand="howto",
+    number=64, ref="panel_jig", strand="howto",
     title="A Panel on a Jig",
     deck="Rip, draw, rail, pinwheel, skin, raise: the framed-panel method "
          "start to finish, and the bevel no single saw setting gets right",
@@ -2080,7 +2083,7 @@ CH_PANEL_JIG = Chapter(
     ))
 
 CH_ZOME_BUILD = Chapter(
-    number=57, ref="zome_build", strand="howto",
+    number=60, ref="zome_build", strand="howto",
     title="Building a Zome, Ring by Ring",
     deck="Two numbers -- a count and a pitch -- give the parts list, the level "
          "rings, the templates, the hub schedule and the one repeated floor cut",
@@ -2101,6 +2104,7 @@ CH_ZOME_BUILD = Chapter(
     ))
 
 PART_SHAPES = Part(
+    volume=VOLUME_TWO,
     number=10, title="Other Shapes",
     epigraph="A zome is swept, a hex dome is tiled, and a geodesic dome is "
              "subdivided. Three answers to one question about curvature.",
@@ -2116,7 +2120,7 @@ PART_SHAPES = Part(
 # ----------------------------------------------------------------------
 
 CH_FRAMING = Chapter(
-    number=63, ref="framing", strand="explain",
+    number=66, ref="framing", strand="explain",
     title="Hubs, or No Hubs",
     deck="The trade this whole method is an answer to, counted across "
          "twelve designs rather than argued",
@@ -2133,7 +2137,7 @@ CH_FRAMING = Chapter(
     ))
 
 CH_CREATOR = Chapter(
-    number=64, ref="creator", strand="reference",
+    number=67, ref="creator", strand="reference",
     title="Twelve Buildings, One Tool",
     deck="Every finish, floor division and fit-out the Dome Creator will "
          "put on a shell, priced against each other",
@@ -2152,7 +2156,7 @@ CH_CREATOR = Chapter(
     ))
 
 CH_TWELVE = Chapter(
-    number=65, ref="twelve", strand="reference",
+    number=68, ref="twelve", strand="reference",
     title="The Twelve, One at a Time",
     deck="Every design the Dome Creator ships, rebuilt from its preset and "
          "read off its own bill of materials -- from a seven-thousand-dollar "
@@ -2168,7 +2172,7 @@ CH_TWELVE = Chapter(
     ))
 
 CH_CHOICES = Chapter(
-    number=66, ref="choices", strand="explain",
+    number=69, ref="choices", strand="explain",
     title="What Every Choice Costs",
     deck="Which menu is the expensive one, where the hours go, what the fit-out "
          "adds, how many domes the menus make -- and what no model prices",
@@ -2189,6 +2193,7 @@ CH_CHOICES = Chapter(
     ))
 
 PART_CATALOGUE = Part(
+    volume=VOLUME_TWO,
     number=11, title="The Catalogue",
     epigraph="Twelve finished buildings, drawn by the tool that builds "
              "them, with the price of every choice in each one.",
@@ -2204,7 +2209,7 @@ PART_CATALOGUE = Part(
 # ----------------------------------------------------------------------
 
 CH_STEMCELL = Chapter(
-    number=67, ref="stemcell", strand="explain",
+    number=70, ref="stemcell", strand="explain",
     title="Why We Call It a Stem Cell",
     deck="One body, undifferentiated, that becomes fifteen different "
          "buildings depending on what you put in it",
@@ -2221,7 +2226,7 @@ CH_STEMCELL = Chapter(
     ))
 
 CH_CORE = Chapter(
-    number=68, ref="core", strand="explain",
+    number=71, ref="core", strand="explain",
     title="Sink the Money Into the Part That Moves",
     deck="The utility core is thirty per cent of the dome and the only "
          "part that transfers -- so it is the part worth overbuilding",
@@ -2244,7 +2249,7 @@ CH_CORE = Chapter(
     ))
 
 CH_SEEDS = Chapter(
-    number=70, ref="seeds", strand="reference",
+    number=73, ref="seeds", strand="reference",
     title="Fifteen Buildings From One Body",
     deck="The catalogue a homestead wants second, priced from the same "
          "frame and the same core",
@@ -2266,7 +2271,7 @@ CH_SEEDS = Chapter(
     ))
 
 CH_CORE_BUILD = Chapter(
-    number=69, ref="core_build", strand="howto",
+    number=72, ref="core_build", strand="howto",
     title="Build One Utility Core",
     deck="Fourteen steps in five stages: drain first, water proved before anything "
          "electrical exists, power last into a core already known to be dry",
@@ -2282,7 +2287,7 @@ CH_CORE_BUILD = Chapter(
     ))
 
 CH_TEN = Chapter(
-    number=71, ref="ten", strand="explain",
+    number=74, ref="ten", strand="explain",
     title="Ten Reasons This Shape",
     deck="Less skin for the same floor, nothing for the wind to push on, a parts list "
          "that does not grow with the house -- and the stem wall, brim and paint "
@@ -2301,7 +2306,7 @@ CH_TEN = Chapter(
     ))
 
 CH_ARTICLE = Chapter(
-    number=72, ref="article", strand="explain",
+    number=75, ref="article", strand="explain",
     title="The Standard Article, and What the Money Is For",
     deck="Twelve thousand dollars with the invoice on the page, the four ways to build "
          "the same dome, running it on nothing, and two campaigns' asks as lists",
@@ -2320,6 +2325,7 @@ CH_ARTICLE = Chapter(
     ))
 
 PART_STEMCELL = Part(
+    volume=VOLUME_TWO,
     number=12, title="The Stem Cell",
     epigraph="Buy the plumbing once. The shell is the thing that grows, "
              "and the core is the thing that moves.",
@@ -2343,7 +2349,7 @@ PART_STEMCELL = Part(
 # ----------------------------------------------------------------------
 
 CH_WHY2V = Chapter(
-    number=89, ref="why2v", strand="explain",
+    number=93, ref="why2v", strand="explain",
     title="Why a Two-Frequency Dome",
     deck="Of all the buildings a pile of split wedges could frame, the "
          "two-frequency geodesic hemisphere is the one that asks the wedge for "
@@ -2394,7 +2400,7 @@ CH_WHY2V = Chapter(
     ))
 
 CH_FAMILIES = Chapter(
-    number=90, ref="families", strand="explain",
+    number=94, ref="families", strand="explain",
     title="Area Was Never the Argument",
     deck="Hold the wood constant and split it finer, and the eighth, "
          "sixteenth, thirty-second and sixty-fourth of a log are not four "
@@ -2426,7 +2432,7 @@ CH_FAMILIES = Chapter(
     ))
 
 CH_GRAIN = Chapter(
-    number=91, ref="grain", strand="explain",
+    number=95, ref="grain", strand="explain",
     title="Follow the Grain",
     deck="Wood is three different materials along three axes, and a radial "
          "split is the one conversion that keeps all three on the member "
@@ -2450,7 +2456,7 @@ CH_GRAIN = Chapter(
     ))
 
 CH_CONNECT = Chapter(
-    number=92, ref="connect", strand="explain",
+    number=96, ref="connect", strand="explain",
     title="The Wedges Supply Material; the Connections Make the Structure",
     deck="A bundle is not a beam until something carries the shear between "
          "its parts -- and the gap between a stack that slides and a stack "
@@ -2478,7 +2484,7 @@ CH_CONNECT = Chapter(
     ))
 
 CH_DYAD = Chapter(
-    number=93, ref="dyad", strand="howto",
+    number=97, ref="dyad", strand="howto",
     title="Mirror the Wedge, Reverse the Taper",
     deck="One sector is a part; two opposing sectors, one turned end for "
          "end, are a structural unit -- symmetric, taper cancelled, with two "
@@ -2504,7 +2510,7 @@ CH_DYAD = Chapter(
     ))
 
 CH_ARCHETYPES = Chapter(
-    number=94, ref="archetypes", strand="explain",
+    number=98, ref="archetypes", strand="explain",
     title="What the Shape Wants to Become",
     deck="A handful of assemblies that fit the wood rather than fight it: "
          "the axial stick, the separated-chord beam, the hollow column, the "
@@ -2529,7 +2535,7 @@ CH_ARCHETYPES = Chapter(
     ))
 
 CH_NODES = Chapter(
-    number=95, ref="nodes", strand="explain",
+    number=99, ref="nodes", strand="explain",
     title="Standardize the Node, Not the Tree",
     deck="Trying to machine every wedge identical throws away the whole "
          "advantage; standardize the five interfaces instead, and let the "
@@ -2553,7 +2559,7 @@ CH_NODES = Chapter(
     ))
 
 CH_PITH = Chapter(
-    number=96, ref="pith", strand="explain",
+    number=100, ref="pith", strand="explain",
     title="Keep the Point, or Cut It Off",
     deck="Every full sector runs to the pith, and the pith is the youngest, "
          "weakest, most-checked wood -- so the best member may be the one "
@@ -2579,7 +2585,7 @@ CH_PITH = Chapter(
     ))
 
 CH_RATING = Chapter(
-    number=97, ref="rating", strand="reference",
+    number=101, ref="rating", strand="reference",
     title="A Second Moment Is Not a Load",
     deck="Everything in this part is geometry. A stamped working load comes "
          "from testing the primitive, then the node, then the bundle, then "
@@ -2601,6 +2607,7 @@ CH_RATING = Chapter(
     ))
 
 PART_GRAMMAR = Part(
+    volume=VOLUME_TWO,
     number=16, title="The Wedge as a Structural Member",
     epigraph="The dome is one building the wedge can make. The member is more "
              "general than the building.",
@@ -2620,7 +2627,7 @@ PART_GRAMMAR = Part(
 # Door, One Ring's (``ab.*`` tokens, lesson_cloth_ground.G).
 
 CH_ROLL = Chapter(
-    number=98, ref="one_roll", strand="howto",
+    number=35, ref="one_roll", strand="howto",
     title="One Roll, One Door",
     deck="The roll is as wide as the long strut, so every triangle tiles it with "
          "nothing on the floor; the whole dome does not fit, and a hexagon door "
@@ -2642,7 +2649,7 @@ CH_ROLL = Chapter(
     ))
 
 CH_COAT = Chapter(
-    number=99, ref="silicone_coat", strand="howto",
+    number=36, ref="silicone_coat", strand="howto",
     title="A Coat That Stacks",
     deck="Twenty-four tubes and five gallons of naphtha make about two coats; "
          "the electric sprayer is the wrong tool for naphtha, and the safe ways "
@@ -2659,7 +2666,7 @@ CH_COAT = Chapter(
     ))
 
 CH_GROUND = Chapter(
-    number=100, ref="wedge_ring", strand="explain",
+    number=30, ref="wedge_ring", strand="explain",
     title="One Ring Under It",
     deck="The door cuts the dome's base ring; a foundation ring of the same "
          "wedges puts it back. My spoke wheel, weighed honestly, and "
@@ -2679,7 +2686,7 @@ CH_GROUND = Chapter(
     ))
 
 CH_JACKET = Chapter(
-    number=101, ref="jacket", strand="story",
+    number=37, ref="jacket", strand="story",
     title="The Pumpkin Suit",
     deck="On Arctic lookout there was one way to stay warm: seven layers of cloth "
          "and one waterproof suit over all of them. The dome gets the same: a "
@@ -2702,24 +2709,45 @@ CH_JACKET = Chapter(
            "Insulation makes a bigger dome; the door moves below the gutter.", words=300),
     ))
 
-PART_AS_BUILT = Part(
-    number=17, title="As Built: Cloth, Coat and Ground",
-    epigraph="Bare minimums that grow, every part doing two jobs: the seam that "
-             "holds the skin down, the ring that seats the dome and closes the "
-             "door's cut.",
-    promise="My own skin and foundation, as bought: how one roll of duck "
-            "covers the dome with a door left open, what the silicone covers and "
-            "how to put it on safely, and a foundation of the same wedges.",
-    chapters=(CH_ROLL, CH_COAT, CH_GROUND, CH_JACKET))
+
+PART_FLOOR = Part(
+    volume=VOLUME_ONE,
+    number=5, title="The Ground Under It",
+    epigraph="Everything you own sits on the floor, and the ground is the "
+             "one part of the building you cannot take with you.",
+    promise="The second thing that has to be right, the pentagon floor from five "
+            "logs, and the ring of wedges the door depends on -- all of it before "
+            "the frame goes up.",
+    chapters=(CH_FLOOR, CH_PENTAGON, CH_GROUND))
+
+PART_SKIN = Part(
+    volume=VOLUME_ONE,
+    number=6, title="Raise It and Skin It",
+    epigraph="A frame that is out by an inch stands for fifty years. A skin "
+             "that leaks for one winter takes the frame with it.",
+    promise="Raising the shell onto its ring, the single watertight layer over it, "
+            "the hats that go on afterwards, and my own skin as bought: one roll of "
+            "duck, its coat and the jacket cut from it.",
+    chapters=(CH_RAISE, CH_ONE_LAYER, CH_SEAM_MODULE, CH_HATS, CH_ROLL, CH_COAT,
+              CH_JACKET))
 
 
 PARTS: tuple[Part, ...] = (PART_RIGHT, PART_MATHS, PART_STICK, PART_PANEL,
-                           PART_SKIN, PART_WATER, PART_FLOOR, PART_ECON, PART_NETWORK, PART_SHAPES,
+                           PART_FLOOR, PART_SKIN,
+                           PART_WATER, PART_ECON, PART_NETWORK, PART_SHAPES,
                            PART_CATALOGUE, PART_STEMCELL, PART_VARIATIONS,
-                           PART_STYLE, PART_TOOLS, PART_GRAMMAR, PART_AS_BUILT)
+                           PART_STYLE, PART_TOOLS, PART_GRAMMAR)
 
 BOOK = Book(title=TITLE, subtitle=SUBTITLE, front=FRONT, parts=PARTS,
             back=BACK)
+
+#: The paperback, for Amazon KDP: Book One alone, from the same manuscript, under the
+#: name the Amazon listing carries. Its references to Book Two chapters read
+#: "N of the Complete Edition" (:func:`wedge_book.build.edition`).
+STEM_ONE = "the-40-hour-cabin-paperback"
+SUBTITLE_ONE = "2V Geodesic Dome Wedge Method"
+BOOK_ONE = Book(title=TITLE, subtitle=SUBTITLE_ONE, front=FRONT,
+                parts=tuple(p for p in PARTS if p.volume == VOLUME_ONE), back=BACK)
 
 
 def figure_keys() -> tuple[str, ...]:

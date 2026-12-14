@@ -226,6 +226,12 @@ class Part:
     promise: str
     """The line printed on the part page: what the reader is about to get."""
     chapters: tuple[Chapter, ...]
+    volume: str = ""
+    """The larger division this part opens or continues ("Book One: Build It").
+    Where it changes, the export prints a divider page and a contents heading;
+    empty means the book has no such divisions."""
+    volume_note: str = ""
+    """The sentence on that divider page: who the volume is for and where to stop."""
 
     @property
     def words(self) -> int:

@@ -18,20 +18,33 @@ from two_v_demo import book_export
 from . import outline, tokens
 
 
-def html(strict: bool = True) -> book_export.BuildReport:
+def edition(book_one: bool = False):
+    """(book, file stem, resolver) for the Complete Edition, or Book One alone.
+
+    Book One is the paperback: the same manuscript, its first volume only, with
+    references to Book Two chapters sent to the Complete Edition."""
+    if not book_one:
+        return outline.BOOK, outline.STEM, tokens.export_resolver()
+    holds = frozenset(c.key for c in outline.BOOK_ONE.chapters)
+    return outline.BOOK_ONE, outline.STEM_ONE, tokens.export_resolver(holds)
+
+
+def html(strict: bool = True, book_one: bool = False) -> book_export.BuildReport:
+    book, stem, resolver = edition(book_one)
     return book_export.export_html(
         root=outline.MANUSCRIPT_DIR, out_dir=outline.EXPORT_DIR,
-        book=outline.BOOK, strict=strict, stem=outline.STEM,
-        figure_dir=outline.FIGURE_DIR, tokens=tokens.export_resolver())
+        book=book, strict=strict, stem=stem,
+        figure_dir=outline.FIGURE_DIR, tokens=resolver)
 
 
 def pdf(strict: bool = True,
-        backend: str = "auto") -> book_export.BuildReport:
+        backend: str = "auto", book_one: bool = False) -> book_export.BuildReport:
+    book, stem, resolver = edition(book_one)
     return book_export.export_pdf(
         root=outline.MANUSCRIPT_DIR, out_dir=outline.EXPORT_DIR,
-        book=outline.BOOK, strict=strict, backend=backend,
-        stem=outline.STEM, figure_dir=outline.FIGURE_DIR,
-        tokens=tokens.export_resolver())
+        book=book, strict=strict, backend=backend,
+        stem=stem, figure_dir=outline.FIGURE_DIR,
+        tokens=resolver)
 
 
 def document(strict: bool = True) -> tuple[str, book_export.BuildReport]:
@@ -79,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--html", action="store_true")
     parser.add_argument("--backend", default="auto")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--book-one", action="store_true",
+                        help="Book One alone: the paperback for Amazon KDP")
     args = parser.parse_args(argv)
 
     outline.validate_outline()
@@ -91,11 +106,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.html or not args.pdf:
-        report = html()
+        report = html(book_one=args.book_one)
         print(f"  html  {report.path}  "
               f"({report.figures_found} figures)")
     if args.pdf:
-        report = pdf(backend=args.backend)
+        report = pdf(backend=args.backend, book_one=args.book_one)
         print(f"  pdf   {report.path}  via {report.backend}")
     return 0
 
