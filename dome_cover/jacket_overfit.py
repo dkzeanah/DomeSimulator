@@ -85,7 +85,7 @@ def scale(layers_in: float) -> float:
     return (frame_radius() + layers_in) / frame_radius()
 
 
-def outline(sec: str, start: int, count: int, edge: float) -> dict:
+def outline(sec: str, start: int, count: int, edge: float, lap_in: float | None = None) -> dict:
     """A piece as it is marked out: its outside edges in order round it (hub to hub), the folds
     inside it, and the cut line -- every outside edge pushed out by its own tab, a 1 in hem, or the
     hem and the shingle lap together on a downhill edge -- one cut corner for each hub."""
@@ -121,7 +121,7 @@ def outline(sec: str, start: int, count: int, edge: float) -> dict:
     for i in range(n):
         a, b = loop[i], loop[(i + 1) % n]
         low = float(V[a][2]) < top_z - 1e-6 and float(V[b][2]) < top_z - 1e-6
-        w = J.C["hem_in"] + (C["lap_in"] if low else 0.0)
+        w = J.C["hem_in"] + ((C["lap_in"] if lap_in is None else lap_in) if low else 0.0)
         d = P[(i + 1) % n] - P[i]; nrm = np.array([d[1], -d[0]]) / np.linalg.norm(d)
         tab.append(w); lines.append((P[i] + nrm * w, d))
     corners, at_hub = [], []

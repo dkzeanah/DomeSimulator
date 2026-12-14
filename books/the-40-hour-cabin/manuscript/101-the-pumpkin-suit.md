@@ -142,6 +142,17 @@ single roll.
 * **Fold lines are not cut lines.** Inside a piece, the edges between its triangles
   lie over struts. They are marked, never cut.
 
+**The original cut, inside the roll.** Cut for the bare frame with nothing sewn on, every
+piece has to lie within the 72 inches. Six of the seven still carry the full
+{{tt_jc.lap}}-inch lap. Cap piece A cannot: the widest lap it can carry and stay inside
+the roll is {{tt_jc.cap_a_lap}} inches (a {{tt_jc.cap_a_tab}}-inch tab), so the cap's lap
+over the middle band is short along A's three edges. That is the price of cutting
+without strips, and the reason for the grown cut above. In this version each piece sits
+centred in its own section of the roll, with {{tt_jc.margin}} inch of cloth at each end:
+cap A in {{tt_jc.cap_a_len}} inches, each middle section in {{tt_jc.mid_len}}, cap B in
+{{tt_jc.cap_b_len}}, leaving {{tt_jc.left}} inches of roll. Its drawings come from
+`py -3.12 -m dome_cover.jacket_cut72 --draw`.
+
 **Sewing the strips.** Lay the strip on the outside, over the blank's top edge, by
 two inches, so on the dome the upper cloth laps over the lower like the shingle laps.
 Flat-fell it: both raw edges turned under, two rows of stitches. Join a piece's strips end to

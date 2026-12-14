@@ -2189,6 +2189,7 @@ def _build() -> tuple[Token, ...]:
         *_as_built_tokens(),
         *_jacket_tokens(),
         *_jacket_overfit_tokens(),
+        *_jacket_cut72_tokens(),
 
         # -- build choices ---------------------------------------------
         Token("jig.head_overfit_in", "stock deliberately left long",
@@ -3527,6 +3528,14 @@ def _as_built_tokens() -> list[Token]:
     from . import lesson_cloth_ground as film
     return [Token(f"ab.{key}", "as built (cloth, coat, ground): " + key,
                   lambda key=key: value(key)) for key in film.G]
+
+
+def _jacket_cut72_tokens() -> list[Token]:
+    """The owner's original jacket cut, within the 72 in roll (``dome_cover.jacket_cut72``)."""
+    from dome_cover.jacket_cut72 import token_values
+    vals = token_values()
+    return [Token(name, "the owner's original cut within the roll: " + name.split(".", 1)[1], lambda name=name: vals[name])
+            for name in vals]
 
 
 def _jacket_overfit_tokens() -> list[Token]:
