@@ -242,6 +242,30 @@ SPECS: dict[str, TeaserSpec] = {
         hook=Beat("open", "Every dome in these films starts with one number: {{dm.phi}}.",
                   "It starts with one number: {{dm.phi}}.", "DOME FROM SCRATCH"),
         beats=(Beat("pipeline"), Beat("coordinates"), Beat("project"), Beat("frame"))),
+    # The owner's jacket: the Arctic story is the hook, the roll's width the turn, pattern B the answer.
+    "cabin_pumpkin_suit": TeaserSpec(
+        hook=Beat("lookout",
+                  "Arctic lookout, hours outside the skin of the ship. One way to stay warm: seven layers of cloth, "
+                  "and one waterproof suit over all of them.",
+                  "Seven layers. One suit over them.", "THE PUMPKIN SUIT", window=(0.3, 0.9)),
+        beats=(
+            Beat("layers",
+                 "The dome gets the same: insulation as the layers, one jacket over everything.",
+                 "Insulation underneath. One jacket over all.", window=(0.4, 0.95)),
+            Beat("width",
+                 "The cap is {{jk.cap_w}} inches across. The roll is {{jk.roll_w}}. So it is sewn, like a sail.",
+                 "{{jk.cap_w}} inches of cap. A {{jk.roll_w}}-inch roll.", "THE ROLL SAYS NO", window=(0.3, 0.9)),
+            Beat("fit",
+                 "Bottom first, cap last. Every edge points downhill.",
+                 "Bottom first. Cap last. Downhill.", window=(0.2, 0.9)),
+            Beat("challenge",
+                 "{{jk.b_pieces}} pieces from one roll. Cut a better jacket.",
+                 "{{jk.b_pieces}} pieces. Beat it.", "BEAT IT", window=(0.2, 0.8)),
+        ),
+        cta="Every number is worked on screen in the full film, linked below.",
+        cta_words="Every number, worked on screen.",
+        outreach="Think you can cut it better from one roll? Prove it. Please do.",
+        outreach_words="Beat it. Please do."),
     # The owner's as-built film: one roll of duck cloth, the coat, the foundation ring.
     # The hook is the coincidence the whole cut rests on; the hazard beat says the
     # unflattering number (naphtha in an electric sprayer) with the safe way beside it.

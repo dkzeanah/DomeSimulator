@@ -1,0 +1,2 @@
+landscape: C:\Users\Don\Desktop\DomeSimulator\deliverables\0635-web-the-pumpkin-suit\web-the-pumpkin-suit.mp4
+portrait:  C:\Users\Don\Desktop\DomeSimulator\deliverables\0635-web-the-pumpkin-suit\web-the-pumpkin-suit-vertical.mp4

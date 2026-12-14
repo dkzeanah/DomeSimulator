@@ -2187,6 +2187,7 @@ def _build() -> tuple[Token, ...]:
         *_methodology_tokens(),
         *_ten_thousand_tokens(),
         *_as_built_tokens(),
+        *_jacket_tokens(),
 
         # -- build choices ---------------------------------------------
         Token("jig.head_overfit_in", "stock deliberately left long",
@@ -3525,6 +3526,15 @@ def _as_built_tokens() -> list[Token]:
     from . import lesson_cloth_ground as film
     return [Token(f"ab.{key}", "as built (cloth, coat, ground): " + key,
                   lambda key=key: value(key)) for key in film.G]
+
+
+def _jacket_tokens() -> list[Token]:
+    """The owner's cloth jacket (``dome_cover.jacket``): the patterns cut from the one roll, read from
+    its stored solution so a book build does not re-solve them."""
+    from dome_cover.jacket import token_values
+    vals = token_values()
+    return [Token(name, "the cloth jacket: " + name.split(".", 1)[1], lambda name=name: vals[name])
+            for name in vals]
 
 
 def _methodology_tokens() -> list[Token]:

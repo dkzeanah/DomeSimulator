@@ -1,9 +1,12 @@
 # The library
 
-632 outputs of 417 concepts, 36.22 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+635 outputs of 420 concepts, 36.76 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
+| 0636 | [web-the-pumpkin-suit-teaser](0636-web-the-pumpkin-suit-teaser/web-the-pumpkin-suit-teaser.mp4) | v1 | 2026-12-14 | video | 51.8 MB |
+| 0635 | [web-the-pumpkin-suit](0635-web-the-pumpkin-suit/web-the-pumpkin-suit.mp4) | v1 | 2026-12-14 | video | 485.8 MB |
+| 0634 | [duck-cloth-jacket-patterns](0634-duck-cloth-jacket-patterns/pattern-A.svg) | v1 | 2026-12-14 | image | 0.0 MB |
 | 0633 | [web-one-roll-one-door-one-ring-teaser](0633-web-one-roll-one-door-one-ring-teaser/web-one-roll-one-door-one-ring-teaser.mp4) | v1 | 2026-12-14 | video | 62.8 MB |
 | 0632 | [web-one-roll-one-door-one-ring](0632-web-one-roll-one-door-one-ring/web-one-roll-one-door-one-ring.mp4) | v1 | 2026-12-14 | video | 800.3 MB |
 | 0631 | [duck-cloth-roll-cut-hexagon](0631-duck-cloth-roll-cut-hexagon/README.txt) | v1 | 2026-12-14 | image | 0.0 MB |

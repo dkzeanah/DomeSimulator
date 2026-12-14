@@ -1,0 +1,39 @@
+{
+  "engine": "web (sketch_claude/lesson_web.py)",
+  "lesson": "teaser_cabin_pumpkin_suit",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+8%",
+    "pitch": "-2Hz"
+  },
+  "speech_delay": 0.55,
+  "tail_padding": 0.85,
+  "chapter_durations": [
+    9.5649,
+    6.4184,
+    7.7381,
+    4.5739,
+    4.032,
+    5.2297,
+    5.0
+  ],
+  "chapter_starts": [
+    0.0,
+    9.5649,
+    15.9833,
+    23.7214,
+    28.2953,
+    32.3273,
+    37.557
+  ],
+  "speech_durations": [
+    8.1649,
+    5.0184,
+    6.3381,
+    3.1739,
+    2.632,
+    3.8297,
+    3.1866
+  ],
+  "total_duration": 42.557
+}

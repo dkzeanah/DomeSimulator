@@ -15,6 +15,7 @@ from .lesson_cabin_linseed_oil import CABIN_LINSEED_OIL_LESSON
 from .lesson_cabin_irori import CABIN_IRORI_LESSON
 from .lesson_ten_thousand_days import CABIN_TEN_THOUSAND_DAYS_LESSON
 from .lesson_cloth_ground import CABIN_CLOTH_AND_GROUND_LESSON
+from .lesson_pumpkin_suit import CABIN_PUMPKIN_SUIT_LESSON
 from .lesson_cabin_panel_method import CABIN_PANEL_METHOD_LESSON
 from .lesson_cabin_shop import CABIN_SHOP_LESSON
 from .lesson_seam_climate import CABIN_SEAM_CLIMATE_LESSON
@@ -89,6 +90,7 @@ LESSONS: dict[str, Lesson] = {
                    CABIN_LINSEED_OIL_LESSON, CABIN_IRORI_LESSON,
                    CABIN_TEN_THOUSAND_DAYS_LESSON,
                    CABIN_CLOTH_AND_GROUND_LESSON,
+                   CABIN_PUMPKIN_SUIT_LESSON,
                    CABIN_SEAM_CLIMATE_LESSON, CABIN_PANEL_METHOD_LESSON,
                    CABIN_SHOP_LESSON, CABIN_CELL_WALL_LESSON,
                    SKY_WEB_LESSON, EVERY_PIECE_LESSON, CABIN_STYLES_LESSON,

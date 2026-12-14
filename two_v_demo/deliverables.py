@@ -312,6 +312,12 @@ DELIVERABLES: tuple[Deliverable, ...] = (
                 "coverage and the unsafe naphtha-in-an-electric-sprayer with the safe ways beside it, coats "
                 "that stack, and a foundation ring of the same wedges that the door makes necessary.",
                 compose=True),
+    Deliverable("cabin_pumpkin_suit", "the-pumpkin-suit.mp4",
+                "The owner's Arctic lookout -- seven layers of cloth and one waterproof suit over them -- and the "
+                "dome's version: one removable jacket of duck over the frame and whatever insulation comes later. "
+                "The cap cannot be one piece from a six-foot roll; four ways to cut the roll compared, the one "
+                "that helps least included; fitted bottom up, rolled with silicone, cut for the dome it will wear.",
+                compose=True),
     Deliverable("cabin_wedge_explained", "the-wedge-dome-explained.mp4",
                 "The whole method in the Cabin World, and the channel in every "
                 "seam: what fits (water, wire), what does not (a round duct), "

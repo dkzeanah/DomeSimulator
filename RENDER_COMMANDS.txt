@@ -22,7 +22,7 @@
 # render; `py -3.12 -m film show <lesson>` says what a make will do without rendering anything.
 
 #==================================================================================================
-# 1. The films, as they shipped (51)
+# 1. The films, as they shipped (52)
 # Each also makes its phone cut, its release folder (thumbnails, captions, descriptions) and its teaser.
 #==================================================================================================
 # sketch_gpt_pilot: Nearly Level: S01E01 / Shelf Esteem; about 66 s; made before: 0584 (2026-10-19)
@@ -101,6 +101,8 @@ py -3.12 -m film make cabin_irori
 py -3.12 -m film make cabin_ten_thousand_days
 # cabin_cloth_and_ground: One Roll, One Door, One Ring: Skinning and Seating the Wedge Dome; about 11 min; made before: 0632 (2026-12-14), 0633 (2026-12-14)
 py -3.12 -m film make cabin_cloth_and_ground
+# cabin_pumpkin_suit: The Pumpkin Suit: One Removable Jacket for the Wedge Dome; about 6 min; made before: 0635 (2026-12-14), 0636 (2026-12-14)
+py -3.12 -m film make cabin_pumpkin_suit
 # cabin_wedge_explained: The Wedge Dome, Explained; about 9 min; made before: 0279 (2026-09-28), 0284 (2026-09-28), 0286 (2026-09-28)
 py -3.12 -m film make cabin_wedge_explained
 # cabin_seam_climate: Which Way the Seam Breathes; about 18 min; made before: 0327 (2026-09-30), 0332 (2026-09-30), 0423 (2026-10-03), 0426 (2026-10-03), 0432 (2026-10-04)

@@ -2678,6 +2678,28 @@ CH_GROUND = Chapter(
            "Swatch to hose test, and the bill.", words=220),
     ))
 
+CH_JACKET = Chapter(
+    number=101, ref="jacket", strand="story",
+    title="The Pumpkin Suit",
+    deck="On Arctic lookout there was one way to stay warm: seven layers of cloth "
+         "and one waterproof suit over all of them. The dome gets the same: a "
+         "removable jacket, cut in a few big shingled sections from one roll, "
+         "rolled with silicone, worn over whatever goes on underneath",
+    derives=("dome_cover.jacket.solve", "dome_cover.jacket.token_values",
+             "two_v_demo.skin_coat.jacket_plan"),
+    pages=(
+        _p("story", "Outside the skin of the ship",
+           "The owner's lookout watches, and the layers that made them possible.", words=520),
+        _p("text", "Why the cap cannot be one piece",
+           "The roll's width against the cap's, and what joins it instead.", words=320),
+        _p("worked", "Four ways to cut the roll",
+           "Skirt all round, most of the bottom, zero-waste, and the hybrid.", words=520),
+        _p("howto", "Fitting and rolling the jacket",
+           "Bottom first, cap last; taut on the dome; rolled, never sprayed.", words=420),
+        _p("text", "Cut it for the dome it will wear",
+           "Insulation makes a bigger dome; the door moves below the gutter.", words=300),
+    ))
+
 PART_AS_BUILT = Part(
     number=17, title="As Built: Cloth, Coat and Ground",
     epigraph="Bare minimums that grow, every part doing two jobs: the seam that "
@@ -2686,7 +2708,7 @@ PART_AS_BUILT = Part(
     promise="The owner's own skin and foundation, as bought: how one roll of duck "
             "covers the dome with a door left open, what the silicone covers and "
             "how to put it on safely, and a foundation of the same wedges.",
-    chapters=(CH_ROLL, CH_COAT, CH_GROUND))
+    chapters=(CH_ROLL, CH_COAT, CH_GROUND, CH_JACKET))
 
 
 PARTS: tuple[Part, ...] = (PART_RIGHT, PART_MATHS, PART_STICK, PART_PANEL,

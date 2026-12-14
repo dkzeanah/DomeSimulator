@@ -108,6 +108,10 @@ HASHTAG_BANK: dict[str, tuple[str, ...]] = {
         "#geodesicdome", "#domehome", "#canvas", "#waterproofing", "#siliconecoating",
         "#chainsawmilling", "#foundation", "#offgrid", "#buildyourowncabin", "#diy",
     ),
+    "cabin_pumpkin_suit": (
+        "#geodesicdome", "#domehome", "#canvas", "#sailmaking", "#waterproofing", "#layering",
+        "#arctic", "#offgrid", "#buildyourowncabin", "#diy",
+    ),
     "cabin_wedge_explained": (
         "#geodesicdome", "#domehome", "#timberframe", "#chainsawmilling",
         "#offgrid", "#3dprinting", "#dehumidifier", "#buildyourowncabin",

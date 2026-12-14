@@ -177,11 +177,23 @@ def equations_cloth_ground() -> dict[str, list[str]]:
     return lc.web_equations()
 
 
+def stage_pumpkin_suit() -> dict:
+    """The Pumpkin Suit: the owner's cloth jacket (static/stage_jacket.js)."""
+    from two_v_demo import lesson_pumpkin_suit as lp
+    return lp.web_stage()
+
+
+def equations_pumpkin_suit() -> dict[str, list[str]]:
+    from two_v_demo import lesson_pumpkin_suit as lp
+    return lp.web_equations()
+
+
 #: Lessons with a web stage of their own: (stage data, equations). Add a lesson here to give it one.
 #: A stage whose data names a ``module`` is drawn by that module's own Stage (and world).
 WEB_STAGES = {"2v": (stage_2v, equations_2v), "rings": (stage_rings, equations_rings),
               "cabin_ten_thousand_days": (stage_ten_thousand, equations_ten_thousand),
-              "cabin_cloth_and_ground": (stage_cloth_ground, equations_cloth_ground)}
+              "cabin_cloth_and_ground": (stage_cloth_ground, equations_cloth_ground),
+              "cabin_pumpkin_suit": (stage_pumpkin_suit, equations_pumpkin_suit)}
 
 
 def _meta(key: str) -> dict:
@@ -199,6 +211,9 @@ def _meta(key: str) -> dict:
         from two_v_demo import lesson_cloth_ground as lc
         return {"computedBy": "roll_tiling, skin_coat, wedge_foundation, nested_frame",
                 "sheetTitles": dict(lc.SHEET_TITLES)}
+    if key == "cabin_pumpkin_suit":
+        from two_v_demo import lesson_pumpkin_suit as lp
+        return {"computedBy": "dome_cover/jacket, skin_coat", "sheetTitles": dict(lp.SHEET_TITLES)}
     return {"computedBy": "two_v_demo/geometry.py", "sheetTitles": {}}
 
 

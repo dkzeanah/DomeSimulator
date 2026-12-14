@@ -140,6 +140,30 @@ def owner_plan(door: str = "hexagon") -> dict:
             "seam_ft": p["seam_ft"], "rows": rows, "mid": mid}
 
 
+def jacket_plan() -> dict:
+    """The owner's revised method (2026-12-14): the jacket (``dome_cover.jacket``, pattern B) is fitted
+    dry, pulled taut on the dome, and the coat is **rolled** on, no sprayer. Its seams are sewn, so no
+    tube goes into a bead under a strip: all 24 go into the coat, over every square foot of cloth in
+    the jacket, laps and hems included."""
+    from dome_cover import jacket as J
+    B = J.solve()["B"]
+    area_ft2 = B["cut_ft2"]
+    area_m2 = area_ft2 / FT2_PER_M2
+    tube_l = O["tube_floz"] * ML_PER_FLOZ / 1000
+    per_coat_l = area_m2 * C["solution_l_m2"]
+    per_gal = (O["per_gal_lo"] + O["per_gal_hi"]) / 2
+    batch_l = L_PER_GAL + per_gal * tube_l
+    share = per_gal * tube_l / batch_l
+    first = O["naphtha_gal"] * batch_l
+    all_gal = O["tubes"] / per_gal
+    return {"area_ft2": area_ft2, "covered_ft2": B["covered_ft2"], "per_coat_gal": per_coat_l / L_PER_GAL,
+            "per_gal": per_gal, "first_gal": first / L_PER_GAL, "first_coats": first / per_coat_l,
+            "g_m2_coat": per_coat_l * share * 1000 * O["silicone_g_ml"] / area_m2,
+            "all_gal": all_gal, "buy_more_gal": max(0.0, all_gal - O["naphtha_gal"]),
+            "all_coats": all_gal * batch_l / per_coat_l, "tubes": O["tubes"],
+            "method": "rolled on, no motor and no switch: safe with naphtha outdoors, the stove cold"}
+
+
 def spray_safety() -> dict:
     """Naphtha in an electric sprayer, against the safe ways to put the same coat on."""
     return {"naphtha_flash_c": C["flash_c"], "spirits_flash_c": O["spirits_flash_c"],
@@ -164,7 +188,7 @@ def recoat() -> dict:
 
 def facts() -> dict:
     return {"coat": coat(), "rain": rain(), "hem": hem(), "owner": owner_plan(), "safety": spray_safety(),
-            "recoat": recoat()}
+            "recoat": recoat(), "jacket": jacket_plan()}
 
 
 def validate_skin_coat() -> None:

@@ -1,0 +1,79 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-14T11:19:19",
+  "lesson": "teaser_cabin_pumpkin_suit",
+  "engine": "web",
+  "title": "The Pumpkin Suit: One Removable Jacket for the Wedge Dome: the teaser",
+  "chapters": [
+    {
+      "slug": "lookout",
+      "title": "THE PUMPKIN SUIT",
+      "narration": [
+        "Arctic lookout, hours outside the skin of the ship. One way to stay warm: seven layers of cloth, and one waterproof suit over all of them."
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 9.5649
+    },
+    {
+      "slug": "layers",
+      "title": "The dome wears the same",
+      "narration": [
+        "The dome gets the same: insulation as the layers, one jacket over everything."
+      ],
+      "equations": [],
+      "start": 9.5649,
+      "end": 15.9833
+    },
+    {
+      "slug": "width",
+      "title": "THE ROLL SAYS NO",
+      "narration": [
+        "The cap is 116 inches across. The roll is 72. So it is sewn, like a sail."
+      ],
+      "equations": [],
+      "start": 15.9833,
+      "end": 23.7214
+    },
+    {
+      "slug": "fit",
+      "title": "Bottom first, cap last",
+      "narration": [
+        "Bottom first, cap last. Every edge points downhill."
+      ],
+      "equations": [],
+      "start": 23.7214,
+      "end": 28.295299999999997
+    },
+    {
+      "slug": "challenge",
+      "title": "BEAT IT",
+      "narration": [
+        "10 pieces from one roll. Cut a better jacket."
+      ],
+      "equations": [],
+      "start": 28.2953,
+      "end": 32.3273
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "Every number is worked on screen in the full film, linked below."
+      ],
+      "equations": [],
+      "start": 32.3273,
+      "end": 37.557
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Think you can cut it better from one roll? Prove it. Please do."
+      ],
+      "equations": [],
+      "start": 37.557,
+      "end": 42.557
+    }
+  ]
+}
