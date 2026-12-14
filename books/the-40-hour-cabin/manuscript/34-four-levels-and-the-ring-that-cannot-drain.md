@@ -9,7 +9,7 @@ updated: 2026-09-30
 
 # 34. Four Levels, and the Ring That Cannot Drain
 
-The owner of this design describes the dome in levels. The first ring is the
+I describe the dome in levels. The first ring is the
 floor. Above it is the band of triangles that stands on the floor. Above that,
 the band that meets the pentagon round the crown. At the top, the cap. And the
 question that goes with it: should each level of seam do a different job?
@@ -62,7 +62,7 @@ water leaves.
 
 <!-- concept: cabin_seam_climate/rim -->
 
-The owner's first instinct was to put the condensing plates on the first ring,
+My first instinct was to put the condensing plates on the first ring,
 where the frame meets the floor. That instinct is right, and the reason is
 gravity.
 

@@ -79,7 +79,7 @@ per shape and trace the rest.
 
 Then the free knob. Lean the directions in steeply and the zome climbs into a
 spire; open them out and it settles into a saucer. On the same
-{{zx.strut_in}}-inch struts, the film's {{zx.pitch}} degrees stands
+{{zx.strut_in}}-inch struts, the {{zx.pitch}} degrees drawn here stands
 {{zx.height_ft}} feet above its rim; at {{zx.tall_pitch}} degrees,
 {{zx.tall_ft}}; at {{zx.wide_pitch}}, {{zx.wide_ft}}. **Nothing about the strut length or the part count changes** --
 only the panel angles do. You can shape the building to the site, the snow

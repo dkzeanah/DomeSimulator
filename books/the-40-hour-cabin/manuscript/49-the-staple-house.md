@@ -54,7 +54,7 @@ last one -- the one that gets you through the day while you save for the rest.
 <!-- concept: cabin_staple/hands -->
 <!-- concept: cabin_staple/interest -->
 
-The owner's word for what the staple leaves out is *papercuts*: the small
+My word for what the staple leaves out is *papercuts*: the small
 charges that are each too small to fight and that together are most of what
 you pay. They are easy to see once they are counted.
 
@@ -112,7 +112,7 @@ papercuts: an overhead line, a warranty line, a margin. It has
 ## Why a baseline regulates everything
 <!-- concept: cabin_staple/baseline -->
 
-The second half of the owner's paragraph is the bolder claim: that a staple
+The second half of my paragraph is the bolder claim: that a staple
 *regulates the whole machine*. It is the claim this book can least prove, so
 it is worth being exact about what it means.
 

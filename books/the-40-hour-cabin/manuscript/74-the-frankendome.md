@@ -74,7 +74,7 @@ members rather than a point where several converge. **Nothing has to meet
 accurately at a point, because nothing meets at a point at all.**
 
 And because nothing has to be accurate, the sticks do not have to match. In
-the film every strut is coloured by the section it was cut to -- full round,
+the model every strut is coloured by the section it was cut to -- full round,
 half, quarter, eighth, milled square, and salvaged steel only where wood would
 not serve -- and the whole frame came out of the one woodpile.
 
@@ -86,7 +86,7 @@ not serve -- and the whole frame came out of the one woodpile.
 <!-- concept: franken/settle -->
 <!-- concept: franken/skin -->
 
-Here is the honest picture. In the film, green points are where the geometry
+Here is the honest picture. In the model, green points are where the geometry
 says every hub belongs and red lines are where the sticks actually put them.
 Not one joint lands on the sphere. Some are out by a quarter of an inch, some
 by more, and every error is a different error because every stick is a

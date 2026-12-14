@@ -55,7 +55,7 @@ CONSTANTS: tuple[tuple[str, float, str, str, str], ...] = (
     ("th_rating_c", 27.0, "C", "assumption",
      "hot-face temperature the maxima are rated at; makers use 25 to 50 C, and the low end "
      "gives the module the benefit of the doubt"),
-    ("module_usd", 20.0, "USD", "owner", "what the owner paid for one"),
+    ("module_usd", 20.0, "USD", "owner", "what one cost, bought"),
     ("modules", 10.0, "-", "owner", "one at each of the dome's ten rim ports"),
     # -- what it is mounted on -------------------------------------------
     ("r_hot_sink", 0.20, "K/W", "assumption",
@@ -89,7 +89,7 @@ CONSTANTS: tuple[tuple[str, float, str, str, str], ...] = (
     ("window_ac_ceer", 11.0, "BTU/Wh", "estimate", "its efficiency, about the US minimum"),
     # -- what the book and two films assumed before this model -------------
     ("old_modules", 6.0, "-", "superseded",
-     "wedge_book.systems until 2026-10-04: six modules at the wettest seams"),
+     "the book's plan until 2026-10-04: six modules at the wettest seams"),
     ("old_watts_each", 60.0, "W", "superseded", "the draw it assumed per module"),
     ("old_litres_per_kwh", 0.35, "L/kWh", "superseded",
      "the yield it assumed; quoted by The Seam Does Four Jobs and The Wedge Dome Explained"),
@@ -320,7 +320,7 @@ def power_plan(key: str = "humid", volts: float = 12.0) -> PowerPlan:
 def constants_table() -> str:
     width = max(len(n) for n, *_ in CONSTANTS)
     rows = [f"{n:<{width}}  {v:>8g} {u:<5} {k:<10} {w}" for n, v, u, k, w in CONSTANTS]
-    rows += [f"{n:<{width}}  {_borrowed(n):>8g} {'':<5} {'borrowed':<10} declared in seed_model / park_model"
+    rows += [f"{n:<{width}}  {_borrowed(n):>8g} {'':<5} {'borrowed':<10} declared with the dome's own prices"
              for n in BORROWED]
     return "\n".join(rows)
 

@@ -42,9 +42,9 @@ KN_PER_LB = 0.0044482216
 
 # name, value, unit, kind, why -- what the owner weighed, owns, or plans.
 OWNER: tuple[tuple[str, float, str, str, str], ...] = (
-    ("strut_kg_lo", 15.0, "kg", "weighed", "the owner's lightest strut"),
-    ("strut_kg_hi", 22.0, "kg", "weighed", "the owner's heaviest strut; every load here uses it"),
-    ("winch_lb", 1500.0, "lb", "owned", "the owner's 12 V battery winch, as rated"),
+    ("strut_kg_lo", 15.0, "kg", "weighed", "the lightest strut, weighed"),
+    ("strut_kg_hi", 22.0, "kg", "weighed", "the heaviest strut, weighed; every load here uses it"),
+    ("winch_lb", 1500.0, "lb", "owned", "the 12 V battery winch on hand, as rated"),
     ("upgrade_lo", 4.0, "x", "planned", "the smaller planned winch, times the present one"),
     ("upgrade_hi", 8.0, "x", "planned", "the larger planned winch, times the present one"),
 )
@@ -124,7 +124,7 @@ def _table(rows) -> str:
 
 
 def constants_table() -> str:
-    return "WEIGHED OR OWNED BY THE OWNER\n" + _table(OWNER) + "\n\nDECLARED\n" + _table(CONSTANTS)
+    return "WEIGHED, OR ALREADY ON HAND\n" + _table(OWNER) + "\n\nDECLARED\n" + _table(CONSTANTS)
 
 
 # ----------------------------------------------------------------------

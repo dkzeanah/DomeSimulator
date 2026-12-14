@@ -117,7 +117,7 @@ on the next dry day. The desiccant keeps it from getting wet in the meantime.
 
 ## The stove's heat, never its air
 
-A wood stove is a large, free source of heat in winter, and the owner's
+A wood stove is a large, free source of heat in winter, and my
 thought was to have it drive the seam's air: pulling it in or pushing it out
 depending on which way it draws.
 

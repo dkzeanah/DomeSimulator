@@ -973,7 +973,7 @@ def steps_light() -> tuple[str, ...]:
         f"  rim = (1 - max(n . v, 0)) ^ {shader.rim_power} = "
         f"{_small(rim)}",
         "  rim brightens the silhouette, where the surface curves away",
-        "add them in the weights this film's shader really uses:",
+        "add them in the weights the renderer really uses:",
         f"  lit = colour x ({shader.ambient} + {shader.diffuse_gain} "
         "x diffuse)",
         f"        + cool tint x rim x {shader.rim_gain}",

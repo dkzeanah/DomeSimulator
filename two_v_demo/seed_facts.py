@@ -67,7 +67,7 @@ def steps_declared() -> tuple[str, ...]:
                 if note.startswith(("borrowed", "hull laminate"))]
     geometry = seed_model.seed_geometry()
     return (
-        "this film has two kinds of number in it.",
+        "there are two kinds of number here.",
         "",
         "MEASURED -- off the dome's own solved geometry:",
         f"   {geometry.member_count} members, {geometry.member_stock_ft:,.0f} "

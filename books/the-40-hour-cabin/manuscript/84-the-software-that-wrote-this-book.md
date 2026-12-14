@@ -149,3 +149,18 @@ That is what "the software comes with the book" means here. It is not a
 companion download. It is the thing the book is a printout of.
 
 ![Three things this says against itself.](plate-against-itself.png)
+
+## The commands, in one place
+
+Other chapters say what the software draws and send you here for how. Each line
+runs from the folder you unpacked, with Python 3.12. The first two cloth drawings
+take `--edge` with your measured strut edge, in inches; the jacket cuts are drawn
+for the 72-inch edge.
+
+| What you get | Command |
+|---|---|
+| The foundation, the dome and the zome in one 3-D world | `py -3.12 -m world3d` |
+| The cloth cut, rectangle by rectangle (add `--shrink`) | `py -3.12 -m dome_cover.roll_tiling --svg` |
+| Every jacket pattern on the roll | `py -3.12 -m dome_cover.jacket --svg` |
+| The jacket cut loose for the layers under it | `py -3.12 -m dome_cover.jacket_overfit --draw` |
+| The original jacket cut, inside the 72-inch roll | `py -3.12 -m dome_cover.jacket_cut72 --draw` |

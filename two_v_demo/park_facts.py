@@ -102,7 +102,7 @@ def steps_declared() -> tuple[str, ...]:
 
     total = len(park_model.EXTERNAL_CONSTANTS)
     steps = [
-        f"{total} numbers in this film were typed by a person.",
+        f"{total} numbers here were typed by a person.",
         "they live in one table, with a unit and a reason each:",
         f"   a serviced pad rents for {value('lease_base_usd_per_month')} a "
         f"month, plus "
@@ -119,8 +119,8 @@ def steps_declared() -> tuple[str, ...]:
         "everything else on screen is measured off the Dome Creator:",
         "which domes fit which pad, how much deck that is, how much",
         "shell can carry panels, what the frame and the skin cost.",
-        "none of the typed numbers are market research. they are the",
-        "owner's working assumptions, printed where you can replace them.",
+        "none of the typed numbers are market research. they are",
+        "working assumptions, printed where you can replace them.",
     ]
     return _conclude(
         steps,

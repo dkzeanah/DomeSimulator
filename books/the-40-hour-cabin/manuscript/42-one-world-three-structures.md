@@ -12,8 +12,7 @@ updated: 2026-10-14
 Everything in this book that can be built has a place in one 3-D world: the
 pentagonal foundation of the last chapter, the wedge dome standing on it, the
 wedge zome beside them, and each one's jig next to it. Open it from the
-launcher (the **Wedge Zome** tab, *Open the whole world*) or with
-`py -3.12 -m world3d`.
+launcher: the **Wedge Zome** tab, *Open the whole world*.
 
 Nothing in it is drawn by hand. The foundation is the floor solver's: every
 half trunk and star piece cut to the face it meets. The dome is the dome

@@ -27,8 +27,8 @@ before anybody arrived with a saw.
 
 ![Forty triangles, each on its own three cords.](plate-sky-floating.png)
 
-Every number in this chapter is worked out by `two_v_demo.sky_web`. It rests
-on two tables. The first is what the owner weighed or owns, and it is
+Every number in this chapter is worked out by the book's software. It rests
+on two tables. The first is what I weighed or own, and it is
 measured: struts of {{web.strut_lo}} to {{web.strut_hi}} kg, and a
 {{web.winch_lb}} lb, 12 V winch. The second is everything a person assumed or
 estimated, {{web.declared}} figures, each with a reason. Every load below uses
@@ -43,7 +43,7 @@ will not stand where these do.
 > comes from, got two things wrong. It drew a hand winch; the winch is a 12 V
 > battery winch rated {{web.winch_lb}} lb, {{web.winch_kn}} kN. And it weighed
 > the frame with the solver's estimate, {{web.solver_strut}} kg a strut and
-> {{web.solver_kg}} kg in all. The owner's struts, weighed, are
+> {{web.solver_kg}} kg in all. My struts, weighed, are
 > {{web.strut_lo}} to {{web.strut_hi}} kg: {{web.ratio_lo}} to {{web.ratio_hi}}
 > times as heavy. A triangle is three struts, so {{web.tri_lo}} to
 > {{web.tri_hi}} kg, and the frame {{web.frame_lo}} to {{web.frame_hi}} kg,
@@ -74,7 +74,7 @@ living tree, which can hide rot, should keep {{web.tree_want}}. The
 {{web.taut_pct}} percent web works it to {{web.tree1_taut}}: past breaking. So
 every anchor tree is guyed.
 
-The guy goes where the owner put it: back and down to **the base of the next
+The guy goes where I put it: back and down to **the base of the next
 tree out**, {{web.next_m}} m behind. Nothing to buy, nothing to dig, no
 concrete. The guy pulls {{web.guy_kn}} kN, {{web.guy_rope}} rope, and it pulls
 on that next tree at its root flare, where a tree is strongest and has no
@@ -169,8 +169,8 @@ lashings only hold the shape.
 
 Once the dome is joined, the pigtails come off the web and are gathered to the
 top, so the whole dome hangs from one point, and the shell can go over the
-cords and leave them behind, with one line out through the cap. This is the
-owner's idea, and it is a good one, with one thing to get right: **how the
+cords and leave them behind, with one line out through the cap. This is my
+idea, and it is a good one, with one thing to get right: **how the
 cords run.**
 
 Laid along the struts under the shell, a cord does not do what it seems to.
@@ -217,7 +217,7 @@ heavy ones round the dome.** Sorted, it hangs dead level.
 
 ## A silicone skin
 
-Sailcloth would cover it, at about ${{web.sail_m2}} a square metre. The owner's
+Sailcloth would cover it, at about ${{web.sail_m2}} a square metre. My
 covering is cheaper and simple. Dissolve 100% silicone sealant in naphtha,
 soak a cotton cloth in it, and let the naphtha evaporate. The silicone stays
 behind in the fibres: a waterproof, chemically quiet skin.
@@ -274,7 +274,7 @@ The trees ask some things back:
 ## Higher, if the trees allow
 
 A second web, higher up the same trees, is experimental. It depends on the
-trees, and it has to be planned before they are chosen; the owner's are not
+trees, and it has to be planned before they are chosen; mine are not
 set up for it. Strung at {{web.tie2_m}} m, the same pull is half again the
 lever: unguyed, the trunks would be worked to a margin of {{web.tree2}}, at
 the edge of breaking, and the guys pull {{web.guy2_kn}} kN.

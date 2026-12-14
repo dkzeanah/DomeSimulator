@@ -84,7 +84,7 @@ this more than a ventilation system.
 <!-- concept: cabin_seam_climate/weathers -->
 <!-- concept: cabin_seam_climate/choices -->
 
-To test it, here is the table the owner of this design drew up -- the weathers
+To test it, here is the table I drew up for this design -- the weathers
 that matter and what the seam should do in each -- plus one more: muggy outside
 with a wet frame. The temperatures and humidities are this book's estimates of
 typical conditions, not measurements from a site. Wet weathers carry a wood
@@ -94,7 +94,7 @@ The controller sees only the numbers, and works only from dew points:
 
     {{clim.weathers_table}}
 
-Every one of the {{clim.weathers}} gets the answer the owner's table gives, and
+Every one of the {{clim.weathers}} gets the answer my table gives, and
 the book's own checks fail if one ever does not.
 
 ## The loop and the purge

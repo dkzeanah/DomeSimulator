@@ -25,7 +25,7 @@ understand it, because it is the road most people take.
 a popular build, tried and true: a great many are standing. That makes it the
 fairest comparison for the wedge dome, and this chapter and the next set it
 beside it. Every length, angle and count is solved by this project's own
-geometry (`two_v_demo/panel_method.py`), for a dome of this book's own
+geometry, for a dome of this book's own
 choosing, and drawn by this project's own software.
 
 The reference dome, and the stock its sticks come from, are choices rather

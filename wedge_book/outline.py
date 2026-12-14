@@ -644,7 +644,7 @@ CH_COVERAGE = Chapter(
     number=27, ref="coverage", strand="explain",
     title="How Much Tree Closes a Dome",
       deck="Separate frame blanks from infill, count both wedges, and measure continuous "
-           "coverage: a conditional stock budget from the owner's paired-wedge idea",
+           "coverage: a conditional stock budget from my paired-wedge idea",
       derives=("infill.methodology", "two_v_demo.wedge_coverage_facts"),
     pages=(
         _p("opener", "How much tree closes a dome", "The frame is not the whole of the wood.", words=220),
@@ -1173,7 +1173,7 @@ CH_PRICED = Chapter(
 CH_STAPLE = Chapter(
     number=49, ref="staple", strand="explain",
     title="The Staple House",
-    deck="The owner's McDouble: cheap, fast, known, the same every time -- the first "
+    deck="My McDouble: cheap, fast, known, the same every time -- the first "
          "rung of housing built to be a staple instead of a project, and the papercuts "
          "it leaves out, counted on both bills",
     derives=("two_v_demo.staple_facts.steps_papercuts", "two_v_demo.staple_facts.steps_interest",
@@ -1427,7 +1427,7 @@ CH_SKYWEB = Chapter(
     title="Build It in the Air",
     deck="An X of wire rope between four living trees, a 12 V winch, and forty "
          "triangles hung on three cords each, then gathered to one point, "
-         "skinned, and left up -- with the owner's weighed struts, every load "
+         "skinned, and left up -- with my weighed struts, every load "
          "worked, and the numbers that argue back",
     derives=("two_v_demo.sky_web", "two_v_demo.cell_wall.frame_mass_kg"),
     pages=(
@@ -2662,7 +2662,7 @@ CH_GROUND = Chapter(
     number=100, ref="wedge_ring", strand="explain",
     title="One Ring Under It",
     deck="The door cuts the dome's base ring; a foundation ring of the same "
-         "wedges puts it back. The owner's spoke wheel, weighed honestly, and "
+         "wedges puts it back. My spoke wheel, weighed honestly, and "
          "the ring-first layout that keeps its spokes",
     derives=("two_v_demo.wedge_foundation.facts",),
     pages=(
@@ -2707,7 +2707,7 @@ PART_AS_BUILT = Part(
     epigraph="Bare minimums that grow, every part doing two jobs: the seam that "
              "holds the skin down, the ring that seats the dome and closes the "
              "door's cut.",
-    promise="The owner's own skin and foundation, as bought: how one roll of duck "
+    promise="My own skin and foundation, as bought: how one roll of duck "
             "covers the dome with a door left open, what the silicone covers and "
             "how to put it on safely, and a foundation of the same wedges.",
     chapters=(CH_ROLL, CH_COAT, CH_GROUND, CH_JACKET))

@@ -54,7 +54,7 @@ A {{cut.splits}}-way split log frame does not need electricity, but the
 condensing plates and the barrier fan of Chapter {{ch.seam_module}} do, and so
 does everybody who lives anywhere.
 
-The array is sized at 800 W and the bank at 10 kWh, which is the owner's
+The array is sized at 800 W and the bank at 10 kWh, which is my
 stated arrangement rather than a calculation from a load list. The metering
 is in the bill deliberately: a system you cannot read is a system you cannot
 size next time.

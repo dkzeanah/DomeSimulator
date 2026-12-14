@@ -9,7 +9,7 @@ updated: 2026-12-14
 
 # 101. The Pumpkin Suit
 
-The owner once sailed inside the Arctic Circle and stood lookout: hours at a time,
+I once sailed inside the Arctic Circle and stood lookout: hours at a time,
 outside the skin of the ship. There was only one way to stay warm out there. Seven
 layers of cloth, and over all of them one big waterproof suit, the pumpkin suit.
 
@@ -26,7 +26,7 @@ silicone, is the pumpkin suit: one removable, waterproof jacket over everything 
 
 ## Why the cap cannot be one piece
 
-The owner's first wish was the cap, the top five triangles, cut from a single piece
+My first wish was the cap, the top five triangles, cut from a single piece
 of cloth, lapping a few inches over the fifteen triangles of the middle band so the
 cap's edge sheds water over the seam.
 
@@ -43,7 +43,7 @@ triangles still joined to each other, folding over the struts, never loose trian
 
 All four cover the top twenty triangles for certain, with the cap lapping
 {{tt_jk.lap}} inches over the middle band and the middle band the same over the bottom
-twenty, above the owner's gutter at the zigzag. They differ in what the rest of the
+twenty, above my gutter at the zigzag. They differ in what the rest of the
 roll does for the bottom twenty.
 
 | | Pattern | Pieces | Covered | The bottom twenty |
@@ -61,7 +61,7 @@ it leaves {{tt_jk.b_spare}} inches of roll spare. A lap of {{tt_jk.lap_lo}} inch
 of {{tt_jk.lap}} buys one more bottom triangle ({{tt_jk.b_lo_bottom}}); {{tt_jk.lap_hi}}
 inches costs nothing more ({{tt_jk.b_hi_bottom}}).
 
-Here is the number that does not help the owner's way of cutting. Pattern C, the
+Here is the number that does not help my way of cutting. Pattern C, the
 zero-waste cut of Chapter {{ch.one_roll}} taped into the same sections, puts the most
 cloth on the dome, {{tt_jk.c_ft2}} square feet. Big connected pieces waste the
 triangles' corners at the ends of every run; C wastes nothing, and pays for it in
@@ -69,13 +69,13 @@ triangles' corners at the ends of every run; C wastes nothing, and pays for it i
 worst of both: {{tt_jk.a_pieces}} narrow pieces for the least cover.
 
 To cover all forty this way takes about {{tt_jk.finish_yd}} more yards of the same
-six-foot duck, about {{tt_jk.finish_usd}} at the owner's price, and the jacket would be
+six-foot duck, about {{tt_jk.finish_usd}} at my price, and the jacket would be
 {{tt_jk.finish_pieces}} pieces. Until then, the open run of the bottom is where the
 door goes.
 
-## The owner's cut, cut loose for seven layers
+## My cut, cut loose for seven layers
 
-The owner chose a cut of their own: the top twenty triangles in seven pieces, laid
+I chose a cut of my own: the top twenty triangles in seven pieces, laid
 down the roll in this order, with the rest of the roll kept for strips.
 
 | On the roll | Triangles | Long x high, cut | Strip on its top edge |
@@ -91,7 +91,7 @@ layer added later, so it is cut for the outermost surface it will ever lie on, a
 cut loose. A layer under the jacket pushes every face outward from the dome's centre,
 and every edge grows with it. Every piece then comes out wider than the
 {{tt_jk.roll_w}}-inch roll, so each gets a strip sewn along its top edge. The strips
-are cut the owner's way: across the remaining cloth, each a roll-width long, joined
+are cut my way: across the remaining cloth, each a roll-width long, joined
 end to end until a strip is as long as its piece. And every piece also grows longer,
 eating the remaining cloth those strips come from. How thick the layers can be is
 where the two meet.
@@ -150,8 +150,7 @@ over the middle band is short along A's three edges. That is the price of cuttin
 without strips, and the reason for the grown cut above. In this version each piece sits
 centred in its own section of the roll, with {{tt_jc.margin}} inch of cloth at each end:
 cap A in {{tt_jc.cap_a_len}} inches, each middle section in {{tt_jc.mid_len}}, cap B in
-{{tt_jc.cap_b_len}}, leaving {{tt_jc.left}} inches of roll. Its drawings come from
-`py -3.12 -m dome_cover.jacket_cut72 --draw`.
+{{tt_jc.cap_b_len}}, leaving {{tt_jc.left}} inches of roll. The software draws it full size; Chapter {{ch.tooling}} gives the command.
 
 **Sewing the strips.** Lay the strip on the outside, over the blank's top edge, by
 two inches, so on the dome the upper cloth laps over the lower like the shingle laps.
@@ -169,12 +168,12 @@ get under it and flog it. As each layer goes on underneath, let the lacing out.
 
 This jacket stops at the gutter: the bottom twenty stay uncovered below it for now.
 It is {{tt_jo.coat_ft2}} square feet of cloth with its laps, hems and strips, so one
-rolled coat takes about {{tt_jo.coat_gal}} gallons, and the owner's five gallons make
+rolled coat takes about {{tt_jo.coat_gal}} gallons, and my five gallons make
 about {{tt_jo.coats}} coats.
 
-The dimensioned drawing, every edge at its grown length, comes from
-`py -3.12 -m dome_cover.jacket_overfit --draw`: the whole roll, with every section's
-end line measured from the roll's start, and one full-page sheet for each piece.
+The software draws it dimensioned, every edge at its grown length: the whole roll,
+with every section's end line measured from the roll's start, and one full-page sheet
+for each piece. Chapter {{ch.tooling}} gives the command.
 
 ## Fitting and rolling the jacket
 
@@ -189,7 +188,7 @@ end line measured from the roll's start, and one full-page sheet for each piece.
    naphtha is safe outdoors with the stove cold (Chapter {{ch.silicone_coat}}).
 
 The jacket is {{tt_jk.coat_ft2}} square feet of cloth with its laps and hems. One coat
-takes about {{tt_jk.coat_gal}} gallons of solution, so the owner's five gallons of
+takes about {{tt_jk.coat_gal}} gallons of solution, so my five gallons of
 naphtha, carrying {{tt_jk.tubes_used}} tubes, make about {{tt_jk.coats}} coats of
 {{tt_jk.coat_g}} grams a square metre. The rest of the tubes are later coats: they
 stack. Carrying all twenty-four would take {{tt_jk.all_gal}} gallons, about
@@ -211,5 +210,5 @@ of Chapter {{ch.one_roll}} took three triangles of the middle band. Now the door
 in the bottom twenty, under the gutter, and its head is the zigzag: {{tt_jk.zig_lo}} to
 {{tt_jk.zig_hi}} inches above the base ring, before the ring and pad lift it.
 
-The drawings of every pattern on the roll come from
-`py -3.12 -m dome_cover.jacket --svg`; give it `--edge` with the measured edge.
+The software draws every pattern on the roll for your measured edge; Chapter
+{{ch.tooling}} gives the command.

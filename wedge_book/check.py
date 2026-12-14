@@ -54,6 +54,7 @@ CHECKS: tuple[tuple[str, str, str], ...] = (
     ("systems", "wedge_book.systems", "validate_systems"),
     ("tooling", "wedge_book.tooling", "validate_tooling"),
     ("tokens", "wedge_book.tokens", "validate_tokens"),
+    ("leaks", "wedge_book.leaks", "validate_leaks"),
     ("assembly", "wedge_book.build", "validate_build"),
     ("alternatives", "wedge_book.alternatives", "validate_alternatives"),
     ("figures", "wedge_book.figures", "validate_figures"),

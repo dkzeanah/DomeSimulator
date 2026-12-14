@@ -20,7 +20,7 @@ The **inner skin** is the mouth of the V, touching the room. Put a
 thermoelectric plate on each and you can set the temperature of both
 independently.
 
-That arrangement is the owner's, and it is a good one. This chapter is about
+That arrangement is mine, and it is a good one. This chapter is about
 what it takes to make it work: the plates, the metal channel that carries
 their cold, and the metals that must not touch.
 
@@ -50,12 +50,12 @@ is right in winter and wrong in summer.
 
 ## Fifteen to twenty degrees colder
 
-The owner's question was this: if the framing wood is at the dew point, but the
+My question was this: if the framing wood is at the dew point, but the
 aluminium or copper channel is fifteen to twenty degrees below that, will the
 water go to the metal and leave the wood alone?
 
 Take a room at {{clim.room_t}} degrees and {{clim.room_rh}} percent. Its dew point
-is {{clim.room_dp}}. The middle of the owner's range, {{clim.owner_below}}
+is {{clim.room_dp}}. The middle of my range, {{clim.owner_below}}
 degrees under that, puts the plate at {{clim.owner_plate}}.
 
 **The plate freezes.** Below zero, water comes out of the air as frost rather

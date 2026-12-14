@@ -37,7 +37,7 @@ you bank the fire for the night and find it alive in the morning. Food was
 buried in it to roast, a flask of sake warmed in it, and fish on skewers stood
 up in it round the coals.
 
-The pit in the film is {{iro.hearth_side_m}} metres across inside, with a
+The pit drawn here is {{iro.hearth_side_m}} metres across inside, with a
 {{iro.frame_w_m}} metre border: a size chosen for a three-metre dome, not a
 traditional standard. Irori were sized to the house and the region.
 
@@ -87,8 +87,8 @@ The two sides went to the head's wife (the *kakaza*) and to guests (the
 *kyakuza*). The *kijiri*, nearest the entry and the firewood, was the lowest
 seat, often the children's. Names and customs varied from region to region.
 
-A round room with a centre is already arranged for this. In the film the entry
-side is the one facing the camera; the Cabin World's dome has no door cut yet,
+A round room with a centre is already arranged for this. In the pictures the entry
+side is the one facing you; the Cabin World's dome has no door cut yet,
 so that is a staging choice, not a plan.
 
 ![Four seats, the lowest by the entry.](plate-irori-seats.png)
@@ -195,7 +195,7 @@ dome's one designed penetration, the same exit this book gives a wood stove.
 
 The pit itself needs a word, because the Cabin World's floor stands on piers
 with air beneath it. The pit cannot be dug into the ground; it becomes a box
-framed into the floor, hanging between the joists. The film's is
+framed into the floor, hanging between the joists. The one drawn here is
 {{iro.pit_depth_m}} metres deep, which leaves room under the pad. It must be
 noncombustible, separated from the framing, and hold the ash bed that keeps the
 heat off the floor. How it is lined, how far it stands off the joists and how it

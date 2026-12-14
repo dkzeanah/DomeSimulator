@@ -9,13 +9,13 @@ updated: 2026-12-14
 
 # 98. One Roll, One Door
 
-The owner bought one roll of twelve-ounce cotton duck: six feet wide, thirty yards
+I bought one roll of twelve-ounce cotton duck: six feet wide, thirty yards
 long, {{tt_ab.roll_ft2}} square feet, {{tt_ab.cloth}}. The dome it has to cover has forty
 triangles and {{tt_ab.dome_ft2}} square feet of faces before a single seam is counted.
-Cut the best way there is, the roll comes up {{tt_ab.short_in}} inches short. The owner
+Cut the best way there is, the roll comes up {{tt_ab.short_in}} inches short. I
 guessed right.
 
-But the owner also wants a big bay door, and a door is cloth you do not need. Leave
+But I also want a big bay door, and a door is cloth you do not need. Leave
 one hexagon of triangles open and the roll covers everything else, with enough left
 over to tape every seam. This chapter is that cut, the seam it makes, and the one
 measurement to take before the scissors come out.
@@ -88,6 +88,6 @@ Measure along a long strut, over the frame, where the cloth will actually lie:
 Wet a swatch first, too. Duck that shrinks more than {{tt_ab.shrink_limit}} percent does
 it on the dome, the first wet day, and pulls every seam open by that much.
 
-The drawing of the cut, rectangle by rectangle, comes from
-`py -3.12 -m dome_cover.roll_tiling --svg`; give it `--edge` with your measured edge
-and `--shrink` with your swatch, and it says whether the roll still fits.
+The software draws the cut rectangle by rectangle. Give it your measured edge and
+your swatch's shrinkage, and it says whether the roll still fits. Chapter {{ch.tooling}}
+gives the command.

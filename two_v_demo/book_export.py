@@ -280,8 +280,12 @@ figure.illustration-slot .slot-box { border: 1px dashed var(--rule);
   color: var(--muted); padding: 1rem; }
 
 @media print {
-  body { background: #fff; font-size: 11pt; }
-  .wrap { max-width: none; padding: 0; }
+  body { background: #fff; font-size: 11.5pt; }
+  /* A readable line is 65-80 characters; the full letter width gave 120. */
+  .wrap { max-width: 6.3in; margin: 0 auto; padding: 0; }
+  /* A worked table or listing wider than the column wraps instead of running
+     off the page edge. */
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
   nav.toc a { color: #000; }
   h1, h2, h3 { page-break-after: avoid; }
   figure, img, table { page-break-inside: avoid; }

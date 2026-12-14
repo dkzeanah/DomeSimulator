@@ -137,7 +137,7 @@ Those are envelope-depth and contact figures, not face-coverage pitches.
 The two triangles retain their wood area throughout. A near-bowtie needs
 its fixing, bridging and sealing worked out; the table cannot declare it
 a panel that carries a load. Nor does this opposed-point experiment solve
-the owner's two-points-inward proposal. The installed orientation and the
+my two-points-inward proposal. The installed orientation and the
 continuous face must be checked together before choosing an infill pitch.
 
 ## Reserve raw trunk, then add the infill

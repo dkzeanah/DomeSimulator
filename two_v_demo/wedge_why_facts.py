@@ -879,7 +879,7 @@ def _conclude(steps: list[str], conclusion: str) -> tuple[str, ...]:
 def steps_assumptions() -> tuple[str, ...]:
     """Screen 1 -- what was measured, and what is only estimated."""
     steps = [
-        "geometry, board feet and angles in this film are computed. The rest",
+        "geometry, board feet and angles here are computed. The rest",
         "splits into two piles, and the difference matters:",
         "MEASURED ON SITE -- timed, weighed or read off a price rack:",
     ]

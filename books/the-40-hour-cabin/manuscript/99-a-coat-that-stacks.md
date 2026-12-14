@@ -9,11 +9,11 @@ updated: 2026-12-14
 
 # 99. A Coat That Stacks
 
-The owner's coat is silicone dissolved in naphtha and sprayed onto the duck: the
+My coat is silicone dissolved in naphtha and sprayed onto the duck: the
 solvent carries the silicone into the fibres and evaporates, and the silicone cures in
 place. It is an impregnation, not a film. Every fibre repels water, but the cloth is
-still cloth -- it folds, breathes a little and never glues itself to the frame. The
-owner bought {{tt_ab.coat}} of it: five gallons of naphtha, twenty-four tubes of
+still cloth -- it folds, breathes a little and never glues itself to the frame. I
+bought {{tt_ab.coat}} of it: five gallons of naphtha, twenty-four tubes of
 silicone, and a cordless electric sprayer.
 
 Three questions, then. Is it enough? Is that sprayer the right tool? And can more be
@@ -21,7 +21,7 @@ put on later?
 
 ## What the tubes cover
 
-The owner's batch is two to three tubes in each gallon of naphtha. Take the middle,
+My batch is two to three tubes in each gallon of naphtha. Take the middle,
 {{tt_ab.per_gal}} tubes a gallon:
 
 * five gallons carry {{tt_ab.first_tubes}} tubes and make {{tt_ab.first_gal}} gallons of

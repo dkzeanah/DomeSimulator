@@ -1059,7 +1059,8 @@ def tokens() -> dict[str, Token]:
     return _table()
 
 
-def resolve(text: str, strict: bool = True, *, table: dict[str, Token] | None = None) -> str:
+def resolve(text: str, strict: bool = True, *, table: dict[str, Token] | None = None,
+            words: bool = False) -> str:
     """Fill every ``{{group.name}}`` in ``text``.
 
     ``strict`` raises on an unknown token, which is what an export wants. The
@@ -1080,6 +1081,8 @@ def resolve(text: str, strict: bool = True, *, table: dict[str, Token] | None = 
                     f"namespace has {sorted(near)[:8]}")
             return match.group(0)
         value = found.value()
+        if words:
+            value = plain_names(value)
         if "\n" in value:
             # A multi-line value in an indented block (a code block, a
             # worked table) keeps the block's indentation on every line.
@@ -1092,10 +1095,56 @@ def resolve(text: str, strict: bool = True, *, table: dict[str, Token] | None = 
     return TOKEN.sub(swap, text)
 
 
+#: How the pieces of a code name read in the book. A declared-inputs table keeps the
+#: code's name for each figure on screen, which a film viewer can match to the source;
+#: on the page the same row starts with the words instead.
+NAME_WORDS = {
+    "usd": "USD", "dp": "dew point", "rh": "humidity", "mc": "moisture", "t": "temperature",
+    "kj": "kJ", "kwh": "kWh", "kw": "kW", "kn": "kN", "mpa": "MPa", "gpa": "GPa",
+    "dbh": "trunk diameter", "gsm": "g/m2", "psf": "lb/ft2", "psi": "psi", "pa": "Pa",
+    "c": "C", "k": "K", "l": "L", "w": "W", "eff": "efficiency", "lo": "low", "hi": "high",
+    "dod": "depth of discharge", "ac": "AC", "ceer": "CEER", "petg": "PETG", "pfd": "PFD",
+    "rmr": "RMR", "met": "MET", "mor": "bending strength", "e": "stiffness", "cd": "drag",
+    "n": "count",
+}
+CODE_NAME_ROW = re.compile(r"^(\s*)([a-z][a-z0-9]*(?:_[a-z0-9]+)+)(?=\s{2,}|\s*$)", re.M)
+
+
+def plain_name(name: str) -> str:
+    """``truck_usd_per_mile`` -> ``Truck USD per mile``."""
+    words = " ".join(NAME_WORDS.get(part, part) for part in name.split("_"))
+    return words[:1].upper() + words[1:]
+
+
+def plain_names(value: str) -> str:
+    """A multi-line value with its rows' code names turned into words; other text unchanged."""
+    if "\n" not in value:
+        return value
+    lines = value.split("\n")
+    rows = {i: m for i, line in enumerate(lines) if (m := CODE_NAME_ROW.match(line))}
+    if not rows:
+        return value
+    # Every row's value moves right by the same amount, so a right-aligned column stays so.
+    head = {i: m.group(1) + plain_name(m.group(2)) for i, m in rows.items()}
+    start = {i: len(lines[i]) - len(lines[i][m.end():].lstrip()) for i, m in rows.items()}
+    shift = max([len(head[i]) + 2 - start[i] for i in rows if lines[i][rows[i].end():].strip()] + [0])
+    for i, m in rows.items():
+        rest = lines[i][m.end():].lstrip()
+        lines[i] = head[i].ljust(start[i] + shift) + rest if rest else head[i]
+    return "\n".join(lines)
+
+
 def export_resolver():
-    """Fresh values per export, reusing its token catalogue across chapters."""
-    from functools import partial
-    return partial(resolve, table=tokens())
+    """Fresh values per export, reusing its token catalogue across chapters.
+
+    The book's export reads each table row's figure in words (:func:`plain_names`),
+    not by the code name the films and the checks use."""
+    table = tokens()
+
+    def book_resolve(text: str, strict: bool = True) -> str:
+        return resolve(text, strict, table=table, words=True)
+
+    return book_resolve
 
 
 def unknown_tokens(text: str) -> tuple[str, ...]:
@@ -1947,7 +1996,7 @@ def _clock_tokens(add) -> None:
 
     stages = systems.build_stages()
     week = systems.declared("working_week_hours")
-    BASIS = {"measured": "the owner's measured rate", "estimate": "this book's estimate",
+    BASIS = {"measured": "my measured rate", "estimate": "this book's estimate",
              "allowance": "the owner's own allowance"}
 
     def bar(s) -> str:
@@ -2305,8 +2354,8 @@ def _web_tokens(add) -> None:
     legs = f["harness"]["rows"]
     add("web.constants", "the sky web's two tables: weighed or owned, and declared", sw.constants_table)
     add("web.declared", "how many figures the sky web declares", n(len(sw.CONSTANTS)))
-    add("web.strut_lo", "the owner's lightest strut, kg", n(O["strut_kg_lo"]))
-    add("web.strut_hi", "the owner's heaviest strut, kg", n(O["strut_kg_hi"]))
+    add("web.strut_lo", "my lightest strut, kg", n(O["strut_kg_lo"]))
+    add("web.strut_hi", "my heaviest strut, kg", n(O["strut_kg_hi"]))
     add("web.solver_strut", "the solver's estimate of a strut, kg", n(w8["solver_strut_kg"], 1))
     add("web.solver_kg", "the solver's estimate of the frame, kg", n(w8["solver_kg"]))
     add("web.ratio_lo", "owner's lightest strut over the solver's", n(w8["ratio_lo"], 1))

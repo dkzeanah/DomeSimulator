@@ -14,8 +14,8 @@ out of nothing; something has to close each triangle. This chapter counts what
 it takes to close all of them with more wedges -- the same wedges the frame is
 made of, laid in pairs -- and what that means in trees.
 
-The arithmetic began in the owner's conversation with ChatGPT. The shared
-`infill.methodology` now recomputes the geometry and labels the estimates.
+The arithmetic began in my conversation with ChatGPT. The book's
+software now recomputes the geometry and labels the estimates.
 Agreement with a rounded answer checks arithmetic; it does not validate an
 installed facing, a structural joint, or a weather seal.
 
@@ -44,7 +44,7 @@ tool's actual solved opening and must be labelled accordingly.
 
 ## Pairs, points in: a coverage hypothesis
 
-The owner's proposal closes triangles with inward-pointing paired wedges.
+My proposal closes triangles with inward-pointing paired wedges.
 Before budgeting that arrangement, measure its continuous installed face
 pitch. Both pieces count: wedge footage equals twice the open area divided
 by pair pitch, with inches converted to feet.

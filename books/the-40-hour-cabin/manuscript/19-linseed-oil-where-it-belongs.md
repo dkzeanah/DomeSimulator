@@ -102,7 +102,7 @@ never close an uncured finish inside a panel or an air passage people breathe.
 
 Measure wood, not floor area. The solver's stock schedule is
 {{lin.stock_ft}} feet of member, and each flat radial face is {{lin.depth_in}}
-inches deep. The film works an allowance from declared planning inputs, marked
+inches deep. The book works an allowance from declared planning inputs, marked
 by kind:
 
     {{lin.constants_table}}

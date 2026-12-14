@@ -11,7 +11,7 @@ updated: 2026-10-04
 
 <!-- concept: cabin_seam_climate/rescore -->
 
-The owner bought one thermoelectric module, a TEC1-12706, for
+I bought one thermoelectric module, a TEC1-12706, for
 ${{ring.module_usd}}. The listing calls it a {{ring.listed_w}}-watt cooler with
 a {{ring.dt_max}}-degree maximum temperature difference, running at 12 volts.
 The proposal: put {{ring.modules}} of them round the dome, one at each rim

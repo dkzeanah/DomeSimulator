@@ -23,9 +23,9 @@ foundation is what makes the door safe.
 (The model is clear green pine with snow on, and its joints are not checked: Chapter
 {{ch.rating}} says what a computed margin is and is not.)
 
-## The owner's spoke wheel
+## My spoke wheel
 
-The owner's foundation is a wheel: {{tt_ab.spoke_ft}}-foot wedges round a centre like
+My foundation is a wheel: {{tt_ab.spoke_ft}}-foot wedges round a centre like
 spokes, alternately point up and point down so they rest on each other, with one to
 four bands of shorter pieces cut to fit between them. Here is what the geometry says.
 
@@ -39,7 +39,7 @@ four bands of shorter pieces cut to fit between them. Here is what the geometry 
 
 ## Point up, and the blocks lock
 
-Here the owner's alternating idea meets a better one. Between a point-up spoke and a
+Here my alternating idea meets a better one. Between a point-up spoke and a
 point-down one, the gap is a parallelogram. Its two faces are parallel, so a block in
 it can slide straight out along them.
 
@@ -52,7 +52,7 @@ and the pair is a solid rectangular beam. That is the ring.
 
 ## Ring first, spokes second
 
-So here is the foundation the numbers point to, and it keeps the owner's spokes.
+So here is the foundation the numbers point to, and it keeps my spokes.
 
 1. **Piers.** Ten, one under each base hub, on gravel.
 2. **The ring.** Ten sides of paired wedges, {{tt_ab.side_in}} inches each, carried
