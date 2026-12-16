@@ -9,7 +9,7 @@
     "facts": "py -3.12 scripts/export_facts.py",
     "facts:check": "py -3.12 scripts/export_facts.py --check",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p functions/tsconfig.json --noEmit",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "db:local": "wrangler d1 migrations apply zeanahlab --local",
     "db:remote": "wrangler d1 migrations apply zeanahlab --remote",
     "books:local": "py -3.12 scripts/upload_books.py --local",

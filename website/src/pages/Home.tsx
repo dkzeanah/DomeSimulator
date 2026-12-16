@@ -91,7 +91,7 @@ function Hero({ focus }: { focus: Focus }) {
 }
 
 export default function Home() {
-  useMeta("Zeanah Lab", `Build a ${facts.dome.acrossFt}-foot geodesic dome cabin from split logs in ${cabin.numbers.frameHours} hours of frame work. The 40 Hour Cabin, a free sample, every cost computed, and the pad network.`, "/");
+  useMeta("Zeanah Lab | Build a geodesic dome cabin from split logs", `Build a ${facts.dome.acrossFt}-foot geodesic dome cabin from split logs in ${cabin.numbers.frameHours} hours of frame work. The 40 Hour Cabin, a free sample, every cost computed, and the pad network.`, "/");
   const stats = useStats();
   const focus = useFocus();
   return (

@@ -85,7 +85,32 @@ function useHouse(owner: string | undefined, me: { username: string } | null | u
   return { house: owner ? house : null, missing };
 }
 
+const PORTAL_BLURB = "A world of dome know-how: walk the hilltop, learn from teachers, fight what destroys buildings, and step through a gateway into each tool.";
+
+/** The Portal is a 3-D world drawn on a canvas, so the build-time prerender (no browser, no canvas)
+ *  draws its outline instead: the page's own title, what the place is, and a link to every space.
+ *  The browser then draws the world fresh (src/seo/pages.ts marks these pages not to hydrate). */
 export default function Portal({ island = false }: { island?: boolean }) {
+  return typeof document === "undefined" ? <PortalOutline island={island} /> : <PortalWorld island={island} />;
+}
+
+function PortalOutline({ island }: { island: boolean }) {
+  const { space: key } = useParams();
+  const space = spaceByKey(key);
+  useMeta(island ? "Wedge Island -- Portal" : space ? `${space.name} -- Portal` : "Portal", space ? space.blurb : PORTAL_BLURB, island ? "/portal/island" : key ? `/portal/${key}` : "/portal");
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10 grid gap-4">
+      <p className="text-xs uppercase tracking-[0.2em] accent font-semibold">Portal</p>
+      <h1 className="text-4xl font-bold">{island ? "Wedge Island" : space ? space.name : "The Portal"}</h1>
+      <p className="muted">{space ? space.blurb : PORTAL_BLURB}</p>
+      <ul className="grid sm:grid-cols-2 gap-2">
+        {SPACES.map((s) => <li key={s.key}><Link className="underline" to={`/portal/${s.key}`}>{s.name}</Link>: {s.blurb}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+function PortalWorld({ island = false }: { island?: boolean }) {
   const { space: key, owner } = useParams();
   const [params] = useSearchParams();
   const space = spaceByKey(key);
@@ -129,7 +154,7 @@ export default function Portal({ island = false }: { island?: boolean }) {
     if (!key && !owner && !island && saveLoaded && fresh && !(history.state?.usr as { from?: string } | null)?.from) go("/portal/island", { replace: true });
   }, [key, owner, island, saveLoaded, fresh]); // eslint-disable-line react-hooks/exhaustive-deps
   const building = Boolean(house?.yours && params.has("build"));
-  useMeta(island ? "Wedge Island -- Portal" : house ? `${house.title} -- Portal` : space ? `${space.name} -- Portal` : "Portal", space ? space.blurb : "A world of dome know-how: walk the hilltop, learn from teachers, fight what destroys buildings, and step through a gateway into each tool.", key ? `/portal/${key}` : "/portal");
+  useMeta(island ? "Wedge Island -- Portal" : house ? `${house.title} -- Portal` : space ? `${space.name} -- Portal` : "Portal", space ? space.blurb : PORTAL_BLURB, island ? "/portal/island" : owner ? `/portal/house/${owner}` : key ? `/portal/${key}` : "/portal");
 
   useEffect(() => {
     if (!canvas.current || !labels.current) return;

@@ -6,28 +6,39 @@ import { isRealStaff, isStaff, setViewAs, useSession, type ViewMode } from "../l
 import { Toast } from "./ui";
 import { TOOL_GROUPS } from "../lib/toolsMenu";
 
-const NAV = [
-  ["/portal", "Portal"],
-  ["/start", "Free Pages"],
-  ["/book", "The Book"],
-  ["/build", "The Build"],
-  ["/network", "Pads"],
-  ["/back", "Back It"],
-  ["/kit", "Kit"],
-  ["/episodes", "Episodes"],
-  ["/media", "Media"],
+// The top menu: Learn, Tools (a menu of its own), Films, Book, Community. Everything else is one
+// click inside those (src/pages/Learn.tsx, Community.tsx) or in the footer.
+const BEFORE_TOOLS = [["/learn", "Learn"]] as const;
+const AFTER_TOOLS = [
+  ["/films", "Films"],
+  ["/book", "Book"],
+  ["/community", "Community"],
 ] as const;
+/** A menu item is lit on its own page and on the pages it holds. */
+const UNDER: Record<string, string[]> = {
+  "/films": ["/films", "/episodes", "/media"],
+  "/book": ["/book", "/start", "/sample"],
+  "/community": ["/community", "/build", "/network", "/back", "/kit", "/recyclers", "/domes", "/kids", "/card"],
+};
+const lit = (to: string, path: string) => (UNDER[to] ?? [to]).some((p) => path === p || path.startsWith(`${p}/`));
 
 // The staging site runs the very build that "Promote to live" publishes, so it can only tell
 // itself apart by its address: anything but the live domains (and this computer) says so.
 const LIVE_HOSTS = ["www.zeanahlab.com", "zeanahlab.com", "localhost", "127.0.0.1"];
-const STAGING = typeof window !== "undefined" && !LIVE_HOSTS.includes(window.location.hostname);
+// Read after the page is drawn, so a prerendered page (drawn with no address at all) and the
+// browser's first draw agree.
+function useStaging() {
+  const [staging, setStaging] = useState(false);
+  useEffect(() => setStaging(!LIVE_HOSTS.includes(window.location.hostname)), []);
+  return staging;
+}
 
 export default function Layout() {
   const { me, viewAs, setMe, notify } = useSession();
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   const go = useNavigate();
+  const STAGING = useStaging();
   const signOut = async () => {
     setOpen(false);
     await api("/logout", { body: {} }).catch(() => undefined);
@@ -52,10 +63,13 @@ export default function Layout() {
             <span className="display text-xl">Zeanah Lab</span>
           </Link>
           <nav className="hidden md:flex items-center gap-5 text-sm">
-            {NAV.map(([to, label]) => (
-              <NavLink key={to} to={to} className={({ isActive }) => (isActive ? "accent" : "muted hover:text-[var(--ink)]")}>{label}</NavLink>
+            {BEFORE_TOOLS.map(([to, label]) => (
+              <Link key={to} to={to} className={lit(to, loc.pathname) ? "accent" : "muted hover:text-[var(--ink)]"}>{label}</Link>
             ))}
             <ToolsMenu staff={isStaff(me)} />
+            {AFTER_TOOLS.map(([to, label]) => (
+              <Link key={to} to={to} className={lit(to, loc.pathname) ? "accent" : "muted hover:text-[var(--ink)]"}>{label}</Link>
+            ))}
             {me && isStaff(me) && <NavLink to="/admin/studio" className={({ isActive }) => (isActive || loc.pathname.startsWith("/admin") ? "accent" : "muted hover:text-[var(--ink)]")}>Admin</NavLink>}
             {me && <NavLink to="/mylinks" className={({ isActive }) => (isActive ? "accent" : "muted hover:text-[var(--ink)]")}>My Links</NavLink>}
             <NavLink to="/account" className="btn-ghost !py-1.5">{me ? me.displayName : "Sign in"}</NavLink>
@@ -65,9 +79,7 @@ export default function Layout() {
         </div>
         {open && (
           <nav className="md:hidden border-t px-4 py-3 grid gap-3" style={{ borderColor: "var(--line)" }}>
-            {[...NAV, ...(me ? [["/mylinks", "My Links"] as const] : []), ...(me && isStaff(me) ? [["/admin/studio", "Admin"] as const] : []), ["/account", me ? me.displayName : "Sign in"] as const].map(([to, label]) => (
-              <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>
-            ))}
+            {BEFORE_TOOLS.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>)}
             <details className="grid gap-2">
               <summary className="cursor-pointer">Tools</summary>
               <div className="grid gap-2 pl-3 pt-2">
@@ -82,6 +94,9 @@ export default function Layout() {
                 ))}
               </div>
             </details>
+            {[...AFTER_TOOLS, ...(me ? [["/mylinks", "My Links"] as const] : []), ...(me && isStaff(me) ? [["/admin/studio", "Admin"] as const] : []), ["/account", me ? me.displayName : "Sign in"] as const].map(([to, label]) => (
+              <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>
+            ))}
             {me && <button type="button" className="text-left" onClick={signOut}>Sign out</button>}
           </nav>
         )}
@@ -93,13 +108,17 @@ export default function Layout() {
         <div className="mx-auto max-w-6xl px-4 py-8 text-sm muted grid gap-2 sm:flex sm:justify-between">
           <p>Every number on this site is computed by the project's own open code, or counted from real records.</p>
           <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link to="/card">Contact</Link>
-            <Link to="/software">Software</Link>
-            <Link to="/kids">Kids' book</Link>
+            <Link to="/start">Free pages</Link>
+            <Link to="/episodes">Episodes</Link>
+            <Link to="/portal">Portal</Link>
+            <Link to="/network">Pads</Link>
+            <Link to="/back">Back it</Link>
             <Link to="/domes">Dome classes</Link>
-            <Link to="/recyclers">Recyclers</Link>
-            <Link to="/privacy">Privacy</Link>
+            <Link to="/kids">Kids' book</Link>
+            <Link to="/software">Software</Link>
             <Link to="/kit">Press &amp; letters</Link>
+            <Link to="/card">Contact</Link>
+            <Link to="/privacy">Privacy</Link>
             <a href="https://github.com/dkzeanah/DomeSimulator">The code</a>
           </p>
         </div>

@@ -52,10 +52,22 @@ function load(): Record<StepKey, boolean> {
   }
 }
 
+let markReady: () => void = () => undefined;
+const pageReady = new Promise<void>((resolve) => { markReady = resolve; });
+
+/** Put inside the page's Suspense (src/App.tsx): its effect runs once the first page is on
+ *  screen and React's -- hydrated from the prerender, or drawn fresh. */
+export function PageReady() {
+  useEffect(() => markReady(), []);
+  return null;
+}
+
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Me | null>(null);
   const [viewAs, setViewAsState] = useState<Session["viewAs"]>(null);
-  const [steps, setSteps] = useState(load);
+  // the quest's ticks are kept in this browser: read after the first draw, so a prerendered page
+  // (drawn with no browser storage) and the browser's first draw agree
+  const [steps, setSteps] = useState<Record<StepKey, boolean>>({ read: false, sample: false, account: false, network: false });
   const [toast, setToast] = useState<Session["toast"]>(null);
 
   const notify = useCallback((title: string, body: string) => {
@@ -81,7 +93,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setViewAsState(r.viewAs ?? null);
   }, []);
 
-  useEffect(() => { void refresh(); }, [refresh]);
+  // Who is signed in, and this browser's quest ticks, are read once the page on screen is React's:
+  // a prerendered page is taken over (hydrated) only when its code has loaded, and a change to
+  // the session before then would make React throw the drawing away and draw it again.
+  useEffect(() => {
+    void pageReady.then(() => {
+      setSteps((s) => ({ ...load(), ...Object.fromEntries(Object.entries(s).filter(([, v]) => v)) }));
+      void refresh();
+    });
+  }, [refresh]);
 
   // An account that already did a step ticks it, on any device.
   useEffect(() => {

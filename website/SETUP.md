@@ -244,6 +244,11 @@ a workers.dev subdomain: open **Workers & Pages** in the dashboard once and it i
 - **The list:** Admin page → *Download CSV*.
 - **Change the database:** add a new numbered file in `migrations/`; never edit one that has
   already run.
+- **A new public page:** add its route in `src/App.tsx`, call `useMeta` in it, and list its
+  address in `src/seo/pages.ts`. `npm run build` then writes it as its own HTML file (its
+  title, description and text already in the page, for search engines and link previews) and
+  puts it in `sitemap.xml`; a page that fails to render, or has no title of its own, stops the
+  build. Films, dome classes and Portal spaces are listed from their data, so they need nothing.
 
 ## The studio (Admin -> Studio, `/admin/studio`)
 

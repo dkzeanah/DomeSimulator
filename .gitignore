@@ -111,6 +111,7 @@ wedge_zome/settings.json
 website/private/
 website/node_modules/
 website/dist/
+website/dist-ssr/
 website/.wrangler/
 website/.dev.vars
 

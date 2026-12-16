@@ -10,27 +10,13 @@
 
 import { useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import data from "../generated/episodes.json";
+import { FILMS as EPISODES, filmHome as home, filmPath, isEpisode, mediaSrc as src, type Film as Episode } from "../lib/films";
 import { useMeta } from "../lib/meta";
 
-interface Part { key: string; bytes?: number }
-interface Episode {
-  slug: string; series: string; title: string; description: string; chapters: { t: number; title: string }[];
-  made: string; duration: number; width: number; height: number; episode: string | null;
-  video: Part; vertical: Part | null; captions: Part | null; thumb: Part;
-}
-
-const EPISODES = (data as { episodes: Episode[] }).episodes;
-const src = (p: Part) => `/api/media/${p.key}`;
 const clock = (s: number) => {
   const m = Math.floor(s / 60), r = Math.floor(s % 60);
   return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${m}:${String(r).padStart(2, "0")}`;
 };
-// The dome's own mini-series: the only series /episodes lists. A new series goes here.
-const MINI_SERIES = new Set(["Level With Me"]);
-const isEpisode = (e: Episode) => MINI_SERIES.has(e.series);
-const home = (e: Episode) => (isEpisode(e) ? "/episodes" : "/films");
-
 const ABOUT: Record<string, string> = {
   "Cabin World": "The films remade in one place: a hilltop at sunset, the solver's dome on its pad.",
   "Films": "The method, one idea at a time. Every number on screen is computed by the model that drew it.",
@@ -150,7 +136,7 @@ export function EpisodePage() {
   const e = EPISODES.find((x) => x.slug === slug);
   const video = useRef<HTMLVideoElement>(null);
   const [phone, setPhone] = useState(false);
-  useMeta(e?.title || "Episode not found", e?.description.split("\n")[0] || "A film from the dome project.", `/episodes/${slug}`);
+  useMeta(e?.title || "Episode not found", e?.description.split("\n")[0] || "A film from the dome project.", e ? filmPath(e) : `/films/${slug}`, e ? src(e.thumb) : undefined);
   if (!e) {
     return (
       <div className="mx-auto max-w-xl px-4 py-10">
@@ -182,7 +168,7 @@ export function EpisodePage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-3xl">
           <h1 className="text-3xl sm:text-4xl font-bold">{e.title}</h1>
-          <p className="muted text-sm mt-1">{clock(e.duration)} -- {new Date(e.made).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}</p>
+          <p className="muted text-sm mt-1">{clock(e.duration)} -- {new Date(e.made).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</p>
         </div>
         {e.vertical && (
           <button className="btn-ghost" onClick={() => setPhone(!phone)}>{phone ? "Watch the wide cut" : "Watch the phone cut"}</button>
