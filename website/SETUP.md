@@ -249,6 +249,11 @@ a workers.dev subdomain: open **Workers & Pages** in the dashboard once and it i
   title, description and text already in the page, for search engines and link previews) and
   puts it in `sitemap.xml`; a page that fails to render, or has no title of its own, stops the
   build. Films, dome classes and Portal spaces are listed from their data, so they need nothing.
+- **The free calculators (`/tools/...`):** their tables are `src/generated/tools/*.json`, written
+  from the solvers by `scripts/tools_export.py` (`npm run facts` writes them too). After changing
+  a solver, run `npm run facts:tools` (alone: it takes seconds) and commit the tables;
+  `py -3.12 scripts/tools_export.py --check` says whether they are current. Each page is in
+  `src/pages/tools/`, built from `src/components/toolkit.tsx`, and names its function on screen.
 
 ## The studio (Admin -> Studio, `/admin/studio`)
 

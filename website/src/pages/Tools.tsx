@@ -175,7 +175,7 @@ export function MyLinksPage() {
 
 /** Every tool, grouped as the nav's Tools menu groups them, each marked open or locked for this account. */
 export function ToolsPage() {
-  useMeta("Tools", "Every dome tool on the site: Dome Sketch, the wedge calculator, the Wedge Builder, the Portal and more.", "/tools");
+  useMeta("Free geodesic dome calculators and tools", "Free geodesic dome and zome calculators: strut lengths, chord factors, cut angles, dome against box, cost. Plus Dome Sketch, the wedge calculator, the Wedge Builder and the Portal.", "/tools");
   const { tools, me } = useTools();
   const access = new Map((tools || []).map((t) => [t.key, t.access]));
   const staff = isStaff(me);
@@ -184,7 +184,7 @@ export function ToolsPage() {
       <div>
         <p className="text-xs uppercase tracking-[0.2em] accent font-semibold">Tools</p>
         <h1 className="text-4xl sm:text-5xl font-bold mt-1">Every tool</h1>
-        <p className="mt-2 muted max-w-3xl">Each runs on the project's own solvers. {me ? "Locked ones say how to open them." : "Sign in to see which ones are yours."}</p>
+        <p className="mt-2 muted max-w-3xl">Each runs on the project's own solvers, the same code the films and the book use. The calculators are free and need no account. {me ? "Locked tools say how to open them." : "Sign in to see which of the rest are yours."}</p>
       </div>
       {TOOL_GROUPS.filter((g) => !g.staff || staff).map((g) => (
         <section key={g.title} className="grid gap-3">

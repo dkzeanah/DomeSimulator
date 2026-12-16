@@ -29,6 +29,8 @@ export const PUBLIC_PAGES: PublicPage[] = [
   // the library: learn, tools, films
   page("/learn", 0.9, "weekly"),
   page("/tools", 0.9, "weekly"),
+  ...["geodesic-dome-calculator", "chord-factors", "dome-cut-angles", "dome-vs-box", "dome-cost-calculator", "zome-calculator"]
+    .map((t) => page(`/tools/${t}`, 0.9)),
   page("/calculator", 0.8),
   page("/domes", 0.8),
   ...classes.classes.map((c) => page(`/domes/${c.longIn}`, 0.5)),

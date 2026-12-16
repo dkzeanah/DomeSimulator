@@ -52,6 +52,12 @@ const AdminStudio = lazy(() => import("./pages/AdminStudio"));
 const AdminProjects = lazy(() => import("./pages/AdminProjects"));
 const Learn = lazy(() => import("./pages/Learn"));
 const Community = lazy(() => import("./pages/Community"));
+const GeodesicCalculator = lazy(() => import("./pages/tools/Geodesic"));
+const ChordFactors = lazy(() => import("./pages/tools/ChordFactors"));
+const CutAngles = lazy(() => import("./pages/tools/CutAngles"));
+const DomeVsBox = lazy(() => import("./pages/tools/DomeVsBox"));
+const DomeCost = lazy(() => import("./pages/tools/Cost"));
+const ZomeCalculator = lazy(() => import("./pages/tools/Zome"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
@@ -90,6 +96,12 @@ export default function App() {
             <Route path="software" element={<SoftwarePage />} />
             <Route path="mylinks" element={<MyLinksPage />} />
             <Route path="tools" element={<ToolsPage />} />
+            <Route path="tools/geodesic-dome-calculator" element={<GeodesicCalculator />} />
+            <Route path="tools/chord-factors" element={<ChordFactors />} />
+            <Route path="tools/dome-cut-angles" element={<CutAngles />} />
+            <Route path="tools/dome-vs-box" element={<DomeVsBox />} />
+            <Route path="tools/dome-cost-calculator" element={<DomeCost />} />
+            <Route path="tools/zome-calculator" element={<ZomeCalculator />} />
             <Route path="admin/tools" element={<AdminTools />} />
             <Route path="episodes/:slug" element={<EpisodePage />} />
             <Route path="films/:slug" element={<EpisodePage />} />

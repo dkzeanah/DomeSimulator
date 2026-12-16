@@ -28,6 +28,7 @@ import seed_model  # noqa: E402
 import creator_export  # noqa: E402  (website/scripts/creator_export.py: the Dome Creator's tables)
 import portal_tools_export  # noqa: E402  (the 3D Wedge Method and 3D Zome spaces' tables and meshes)
 import portal_spaces_export  # noqa: E402  (the Panel Creator, Cell Wall and Masterclass spaces)
+import tools_export  # noqa: E402  (the free calculators at /tools: geodesic, zome, dome against box, cost)
 
 OUT = SITE / "src" / "generated" / "facts.json"
 CLASSES_OUT = SITE / "src" / "generated" / "dome-classes.json"
@@ -163,6 +164,7 @@ def main() -> int:
     outputs[WEDGE_BUILDER_OUT] = json.dumps(wedge_builder(), indent=2, ensure_ascii=False) + "\n"
     from two_v_demo import wedge_geometry
     outputs[MILLING_OUT] = json.dumps(wedge_geometry.milling_table(), separators=(",", ":")) + "\n"
+    outputs.update(tools_export.outputs())
     if a.check:
         stale = [p for p, text in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
         stale += [p for p, blob in blobs.items() if not p.exists() or p.read_bytes() != blob]

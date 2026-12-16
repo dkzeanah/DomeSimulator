@@ -10,10 +10,21 @@ const STUDIO = "http://127.0.0.1:8767";
 
 export const TOOL_GROUPS: ToolGroup[] = [
   {
+    title: "Free calculators",
+    items: [
+      { key: "geodesic", label: "Geodesic dome calculator", to: "/tools/geodesic-dome-calculator", blurb: "1V to 6V: every strut, hub and panel for your floor." },
+      { key: "chordfactors", label: "Chord factors", to: "/tools/chord-factors", blurb: "Every frequency's strut factors on one printable sheet." },
+      { key: "cutangles", label: "Cut angles", to: "/tools/dome-cut-angles", blurb: "Hub bends, panel corners, hubless compound cuts." },
+      { key: "domebox", label: "Dome or box?", to: "/tools/dome-vs-box", blurb: "Same floor, two shapes: how much less skin a dome needs." },
+      { key: "domecost", label: "Dome cost", to: "/tools/dome-cost-calculator", blurb: "A dome cabin's materials, line by line, at your prices." },
+      { key: "zome", label: "Zome calculator", to: "/tools/zome-calculator", blurb: "One strut length: directions, pitch, panels, floor." },
+      { key: "calculator", label: "Wedge calculator", to: "/calculator", blurb: "What each split keeps of a log, at your kerf." },
+    ],
+  },
+  {
     title: "Design and build",
     items: [
       { key: "domesketch", label: "Dome Sketch", to: "/sketch", blurb: "Design a framed-panel dome in 3-D and get its build pack." },
-      { key: "calculator", label: "Wedge calculator", to: "/calculator", blurb: "What each split keeps of a log, at your kerf." },
       { key: "wedgebuilder", label: "Wedge Builder", to: "/software#wedge-builder", blurb: "A cut list for your own wedge dome and logs." },
       { key: "portal", label: "The Portal", to: "/portal", blurb: "Every tool as a place in one 3-D world, and a game of dome know-how." },
     ],

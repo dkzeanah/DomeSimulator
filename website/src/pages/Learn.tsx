@@ -16,20 +16,20 @@ const TOPICS: Topic[] = [
     intro: "How a sphere is cut into triangles, what frequency buys and costs, why hubs are optional, and how one strut length fixes the whole dome.",
     films: ["the-wedge-dome-explained", "cabin-2v-geodesic-masterclass", "the-panel-method-3v-dome", "hex-dome-masterclass",
       "sketch-claude-level-with-me-s01e03-frequency", "hubless-compound-cut", "every-dome-in-the-world"],
-    links: [["/domes", "Dome classes: enter one strut"], ["/sketch", "Dome Sketch"], ["/portal/wedge-method", "3D Wedge Method"]],
+    links: [["/tools/geodesic-dome-calculator", "Geodesic dome calculator"], ["/tools/chord-factors", "Chord factors"], ["/tools/dome-cut-angles", "Cut angles"], ["/tools/dome-vs-box", "Dome or box?"], ["/domes", "Dome classes: enter one strut"], ["/sketch", "Dome Sketch"], ["/portal/wedge-method", "3D Wedge Method"]],
   },
   {
     id: "zomes", title: "Zomes",
     intro: "The zome is not a piece of a sphere: rings of diamonds that climb to a point, built ring by ring.",
     films: ["zome-construction-masterclass"],
-    links: [["/portal/zome", "3D Zome"]],
+    links: [["/tools/zome-calculator", "Zome calculator"], ["/portal/zome", "3D Zome"]],
   },
   {
     id: "tiny-homes", title: "Tiny homes and small houses",
     intro: "A small house that comes apart, moves and grows: the stem-cell dome, its utility core, and what a bare shell really holds.",
     films: ["cabin-stem-cell-hero-cut", "cabin-stem-cell-utility-core-build", "cabin-dome-house-lookbook", "the-staple-house",
       "dome_case_bare_shell", "dome_case_more_room", "dome_case_utility_core"],
-    links: [["/build", "The stem-cell dome, inspected"], ["/portal/dome-creator", "Dome Creator"]],
+    links: [["/tools/dome-cost-calculator", "Dome cost calculator"], ["/build", "The stem-cell dome, inspected"], ["/portal/dome-creator", "Dome Creator"]],
   },
   {
     id: "homesteading", title: "Homesteading and off-grid living",
