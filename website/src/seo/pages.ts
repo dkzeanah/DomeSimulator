@@ -8,6 +8,7 @@
 
 import classes from "../generated/dome-classes.json";
 import { FILMS, filmPath } from "../lib/films";
+import { BOOK, readPath } from "../lib/book";
 import { SPACES } from "../world/spaces";
 
 export interface PublicPage {
@@ -44,6 +45,8 @@ export const PUBLIC_PAGES: PublicPage[] = [
   page("/media", 0.5, "weekly"),
   // the book
   page("/book", 0.9),
+  page("/book/read", 0.8),
+  ...BOOK.chapters.map((c) => page(readPath(c), c.free ? 0.7 : 0.6)),
   page("/start", 0.8),
   page("/sample", 0.8),
   page("/kids", 0.6),

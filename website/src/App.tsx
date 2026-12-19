@@ -10,6 +10,8 @@ import Home from "./pages/Home";
 
 const Book = lazy(() => import("./pages/Book"));
 const Sample = lazy(() => import("./pages/Sample"));
+const BookContents = lazy(() => import("./pages/BookRead").then((m) => ({ default: m.BookContents })));
+const BookChapter = lazy(() => import("./pages/BookRead").then((m) => ({ default: m.BookChapter })));
 const Start = lazy(() => import("./pages/Start"));
 const Build = lazy(() => import("./pages/Build"));
 const Network = lazy(() => import("./pages/Network"));
@@ -73,6 +75,8 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="book" element={<Book />} />
+            <Route path="book/read" element={<BookContents />} />
+            <Route path="book/read/:slug" element={<BookChapter />} />
             <Route path="sample" element={<Sample />} />
             <Route path="start" element={<Start />} />
             <Route path="build" element={<Build />} />

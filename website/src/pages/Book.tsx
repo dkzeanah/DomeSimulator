@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useMeta } from "../lib/meta";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { BOOK } from "../lib/book";
 import Shelf from "../components/Shelf";
 import { Panel, Stat } from "../components/ui";
 import { usd } from "../lib/api";
@@ -22,6 +23,10 @@ export default function Book() {
           <p className="text-xs uppercase tracking-[0.2em] accent font-semibold">{cabin.subtitle}</p>
           <h1 className="text-4xl sm:text-5xl font-bold mt-1">{cabin.title}</h1>
           <p className="mt-3 max-w-2xl">{book.blurb}</p>
+          <p className="mt-3">
+            <Link className="underline accent font-semibold" to="/book/read">Read it online</Link>
+            <span className="muted">: the opening of all {BOOK.chapters.length} chapters free, {BOOK.chapters.filter((c) => c.free).length} of them whole.</span>
+          </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
             <Stat value={cabin.pages ?? "-"} label="pages" />
             <Stat value={cabin.chapters} label="chapters" />
@@ -44,7 +49,7 @@ export default function Book() {
               </div>
             ))}
           </dl>
-          <h3 className="text-2xl font-semibold mt-8 mb-2">Contents</h3>
+          <h3 className="text-2xl font-semibold mt-8 mb-2"><Link className="hover:underline" to="/book/read">Contents</Link></h3>
           <ol className="grid sm:grid-cols-2 gap-2 text-sm">
             {cabin.parts.map((p) => (
               <li key={p.number} className="panel-2 p-3">

@@ -22,7 +22,8 @@
     "test:creator": "node scripts/test_creator.mjs",
     "test:tools": "node scripts/test_portal_tools.mjs",
     "test:spaces": "node scripts/test_portal_spaces.mjs",
-    "facts:tools": "py -3.12 scripts/tools_export.py"
+    "facts:tools": "py -3.12 scripts/tools_export.py",
+    "facts:book": "py -3.12 scripts/book_web_export.py"
   },
   "dependencies": {
     "react": "^19.1.0",

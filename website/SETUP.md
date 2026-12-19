@@ -249,6 +249,12 @@ a workers.dev subdomain: open **Workers & Pages** in the dashboard once and it i
   title, description and text already in the page, for search engines and link previews) and
   puts it in `sitemap.xml`; a page that fails to render, or has no title of its own, stops the
   build. Films, dome classes and Portal spaces are listed from their data, so they need nothing.
+- **The book, read online (`/book/read/...`):** every written chapter of The 40 Hour Cabin is its
+  own page, written by `npm run facts:book` (`scripts/book_web_export.py`: the printed edition's
+  token resolver and leak check; figures to `public/book/fig/`). Each page holds the whole chapter
+  for search engines; a visitor sees its opening (the sample chapters whole), and an account that
+  bought the book sees all of it. The locked part is marked as paywalled content
+  (`isAccessibleForFree`, `.book-locked`), not hidden text. Re-run it after the manuscript changes.
 - **A film on YouTube:** the film pages play each film's YouTube copy, listed in `youtube.json`
   (the media bucket holds no film files: `R2_FILMS` in `src/lib/films.ts`). Upload a finished
   film folder with `py -3.12 website/scripts/youtube_upload.py deliverables/<folder> --privacy public`

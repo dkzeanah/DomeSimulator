@@ -110,3 +110,28 @@ h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: 0.01em;
 .story-vignette { background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(8,6,20,0.2) 80%, rgba(4,3,12,0.5) 100%);
   mix-blend-mode: multiply; }
 .story-vignette::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(255,228,190,0.10), rgba(255,228,190,0) 60%); }
+
+/* The book, read on the site (src/pages/BookRead.tsx). The locked part of a chapter is in the page
+   for search engines (marked as paywalled content) and hidden from a reader who has not bought it. */
+.book-prose { font-size: 1.075rem; line-height: 1.75; }
+.book-prose p, .book-prose ul, .book-prose ol, .book-prose table, .book-prose figure, .book-prose aside, .book-prose pre, .book-prose blockquote { margin: 0 0 1.1em; }
+.book-prose h2 { font-family: var(--font-display); font-size: 1.85rem; font-weight: 600; margin: 1.6em 0 0.5em; line-height: 1.2; }
+.book-prose h3 { font-size: 1.2rem; font-weight: 600; margin: 1.4em 0 0.4em; }
+.book-prose ul { list-style: disc; padding-left: 1.4em; }
+.book-prose ol { list-style: decimal; padding-left: 1.4em; }
+.book-prose a { text-decoration: underline; text-underline-offset: 2px; color: var(--accent); }
+.book-prose strong { font-weight: 650; }
+.book-prose figure img { width: 100%; height: auto; border-radius: 10px; background: var(--panel-2); }
+.book-prose figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4em; font-style: italic; }
+.book-prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9rem; line-height: 1.45; }
+.book-prose th, .book-prose td { border: 1px solid var(--line); padding: 0.4em 0.6em; text-align: left; vertical-align: top; }
+.book-prose th { background: var(--panel-2); }
+.book-prose pre { overflow-x: auto; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 0.8em 1em; font-size: 0.85rem; line-height: 1.5; }
+.book-prose code { font-size: 0.9em; }
+.book-prose blockquote { border-left: 3px solid var(--accent); padding-left: 1em; color: var(--muted); }
+.book-prose aside.box { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 0.9em 1.1em; }
+.book-prose aside.box p:last-child { margin-bottom: 0; }
+.book-prose .box-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; color: var(--accent); margin-bottom: 0.4em; }
+.book-prose[data-locked] .book-locked { display: none; }
+.book-prose[data-locked] > div:first-child { position: relative; }
+.book-prose[data-locked] > div:first-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5rem; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
