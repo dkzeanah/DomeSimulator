@@ -249,6 +249,12 @@ a workers.dev subdomain: open **Workers & Pages** in the dashboard once and it i
   title, description and text already in the page, for search engines and link previews) and
   puts it in `sitemap.xml`; a page that fails to render, or has no title of its own, stops the
   build. Films, dome classes and Portal spaces are listed from their data, so they need nothing.
+- **A film on YouTube:** the film pages play each film's YouTube copy, listed in `youtube.json`
+  (the media bucket holds no film files: `R2_FILMS` in `src/lib/films.ts`). Upload a finished
+  film folder with `py -3.12 website/scripts/youtube_upload.py deliverables/<folder> --privacy public`
+  (`--dry-run` first; setup at the top of that file), or record one uploaded by hand with
+  `... youtube_upload.py record <slug> <link>`. Commit and push `youtube.json`; a film the site did
+  not list yet gets its own page from its release copy.
 - **The free calculators (`/tools/...`):** their tables are `src/generated/tools/*.json`, written
   from the solvers by `scripts/tools_export.py` (`npm run facts` writes them too). After changing
   a solver, run `npm run facts:tools` (alone: it takes seconds) and commit the tables;

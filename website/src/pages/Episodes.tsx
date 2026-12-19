@@ -1,4 +1,5 @@
-// Episodes and Films: every finished film, played from this site (R2), grouped by series.
+// Episodes and Films: every finished film, grouped by series, each played from its YouTube copy
+// (website/youtube.json) or, once the media store holds them, from this site (R2).
 //
 // The list is src/generated/episodes.json (scripts/export_episodes.py), written from the
 // project's own library: each film's newest finished cut, with the title, description and
@@ -8,15 +9,21 @@
 // chapter links and the phone cut where there is one; either address finds any film, so old
 // links keep working.
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FILMS as EPISODES, filmHome as home, filmPath, isEpisode, mediaSrc as src, type Film as Episode } from "../lib/films";
-import { useMeta } from "../lib/meta";
+import {
+  FILMS as EPISODES, filmHome as home, filmPath, filmThumb, isEpisode, mediaSrc as src, playable, R2_FILMS, youtubeUrl,
+  type Film as Episode,
+} from "../lib/films";
+import { ORIGIN, useJsonLd, useMeta } from "../lib/meta";
+import { FilmStill as Still } from "../components/FilmStill";
 
 const clock = (s: number) => {
   const m = Math.floor(s / 60), r = Math.floor(s % 60);
   return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${m}:${String(r).padStart(2, "0")}`;
 };
+const iso = (s: number) => `PT${Math.floor(s / 60)}M${Math.round(s % 60)}S`;
+
 const ABOUT: Record<string, string> = {
   "Cabin World": "The films remade in one place: a hilltop at sunset, the solver's dome on its pad.",
   "Films": "The method, one idea at a time. Every number on screen is computed by the model that drew it.",
@@ -32,7 +39,7 @@ function Card({ e }: { e: Episode }) {
   return (
     <Link to={`${home(e)}/${e.slug}`} className="panel overflow-hidden group block">
       <div className="relative aspect-video bg-black">
-        <img src={src(e.thumb)} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:opacity-90" />
+        <Still e={e} />
         <span className="absolute bottom-2 right-2 text-xs font-semibold px-1.5 py-0.5 rounded" style={{ background: "rgba(0,0,0,.75)", color: "#fff" }}>
           {clock(e.duration)}
         </span>
@@ -56,6 +63,11 @@ function bySeries(list: Episode[]) {
 }
 
 const anchor = (name: string) => name.toLowerCase().replace(/\W+/g, "-");
+/** How many play now; the rest are being re-rendered for YouTube. */
+const nowPlaying = (list: Episode[]) => {
+  const n = list.filter(playable).length;
+  return n === list.length ? "" : `${n || "None"} of them ${n === 1 ? "plays" : "play"} here now; the rest are being re-rendered for YouTube and appear as they are posted.`;
+};
 const hoursOf = (list: Episode[]) => list.reduce((t, e) => t + e.duration, 0) / 3600;
 
 function SeriesNav({ series }: { series: [string, Episode[]][] }) {
@@ -97,7 +109,7 @@ export function EpisodeList() {
         <p className="text-xs uppercase tracking-[0.2em] accent font-semibold">Episodes</p>
         <h1 className="text-4xl sm:text-5xl font-bold mt-1">{one ?? "The dome's own series"}</h1>
         {one && ABOUT[one] && <p className="mt-3 max-w-3xl">{ABOUT[one]}</p>}
-        <p className="mt-2 muted max-w-2xl">{list.length} episodes, {hoursOf(list).toFixed(1)} hours, free to watch.</p>
+        <p className="mt-2 muted max-w-2xl">{list.length} episodes, {hoursOf(list).toFixed(1)} hours, free to watch. {nowPlaying(list)}</p>
         {!one && <SeriesNav series={series} />}
       </div>
       <SeriesSections series={series} lead={!!one} />
@@ -122,6 +134,7 @@ export function FilmList() {
         <h1 className="text-4xl sm:text-5xl font-bold mt-1">Every film, free to watch</h1>
         <p className="mt-2 muted max-w-2xl">
           {list.length} films, {hoursOf(list).toFixed(1)} hours: how to build a dome from split logs, and the numbers behind every step.
+          {" "}{nowPlaying(list)}
           The dome's own series, Level With Me, is on <Link className="underline" to="/episodes">Episodes</Link>.
         </p>
         <SeriesNav series={series} />
@@ -131,12 +144,66 @@ export function FilmList() {
   );
 }
 
+/** A still until it is clicked, then YouTube's player (youtube-nocookie: no YouTube cookies until
+ *  someone chooses to watch). A chapter link starts it at that chapter. */
+function YouTubePlayer({ e, start, on, play }: { e: Episode; start: number; on: boolean; play: () => void }) {
+  return (
+    <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
+      {on ? (
+        <iframe key={start} className="absolute inset-0 w-full h-full" title={e.title}
+          src={`https://www.youtube-nocookie.com/embed/${e.youtube}?autoplay=1&rel=0&start=${start}`}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+      ) : (
+        <button className="absolute inset-0 w-full h-full group" onClick={play} aria-label={`Play: ${e.title}`}>
+          <img src={filmThumb(e)!} alt="" className="w-full h-full object-cover" />
+          <span className="absolute inset-0 grid place-items-center">
+            <span className="rounded-full w-16 h-16 grid place-items-center group-hover:scale-110 transition" style={{ background: "rgba(0,0,0,0.65)" }}>
+              <svg viewBox="0 0 24 24" className="w-8 h-8 ml-1" fill="#fff" aria-hidden><path d="M8 5v14l11-7z" /></svg>
+            </span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** VideoObject for search: the film, its YouTube copy and its chapters as key moments. */
+function videoLd(e: Episode) {
+  if (!playable(e)) return null;
+  const page = ORIGIN + filmPath(e);
+  const pic = filmThumb(e)!;
+  const ends = e.chapters.map((c, i) => e.chapters[i + 1]?.t ?? Math.floor(e.duration));
+  return {
+    "@context": "https://schema.org", "@type": "VideoObject", name: e.title,
+    description: e.description.split("\n")[0] || e.title,
+    thumbnailUrl: [pic.startsWith("http") ? pic : ORIGIN + pic],
+    ...(e.made ? { uploadDate: e.made } : {}),
+    ...(e.duration ? { duration: iso(e.duration) } : {}),
+    url: page, inLanguage: "en",
+    ...(e.youtube ? { embedUrl: `https://www.youtube.com/embed/${e.youtube}`, sameAs: youtubeUrl(e) } : { contentUrl: ORIGIN + src(e.video!) }),
+    publisher: { "@type": "Organization", name: "Zeanah Lab", url: ORIGIN },
+    ...(e.chapters.length > 1 ? {
+      hasPart: e.chapters.map((c, i) => ({ "@type": "Clip", name: c.title, startOffset: c.t, endOffset: ends[i], url: `${page}?t=${c.t}` })),
+    } : {}),
+  };
+}
+
 export function EpisodePage() {
   const { slug } = useParams();
   const e = EPISODES.find((x) => x.slug === slug);
   const video = useRef<HTMLVideoElement>(null);
   const [phone, setPhone] = useState(false);
-  useMeta(e?.title || "Episode not found", e?.description.split("\n")[0] || "A film from the dome project.", e ? filmPath(e) : `/films/${slug}`, e ? src(e.thumb) : undefined);
+  const [start, setStart] = useState(0);
+  const [on, setOn] = useState(false);
+  useMeta(e?.title || "Episode not found", e?.description.split("\n")[0] || "A film from the dome project.", e ? filmPath(e) : `/films/${slug}`, (e && filmThumb(e)) || undefined);
+  const ld = useMemo(() => (e ? videoLd(e) : null), [e]);
+  useJsonLd("video", ld);
+  // a chapter's address (?t=seconds, as search results link a key moment) starts the film there;
+  // read after the page is drawn, so the prerendered page and the browser's first draw agree
+  useEffect(() => {
+    const t = Number(new URLSearchParams(window.location.search).get("t"));
+    if (e?.youtube && Number.isFinite(t) && t > 0) { setStart(Math.floor(t)); setOn(true); }
+  }, [e]);
   if (!e) {
     return (
       <div className="mx-auto max-w-xl px-4 py-10">
@@ -149,6 +216,11 @@ export function EpisodePage() {
   const prev = same[at - 1], next = same[at + 1];
   const part = phone && e.vertical ? e.vertical : e.video;
   const seek = (t: number) => {
+    if (e.youtube) {
+      setStart(t); setOn(true);
+      document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     if (!video.current) return;
     video.current.currentTime = t;
     void video.current.play();
@@ -157,22 +229,34 @@ export function EpisodePage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 grid gap-6">
       <p className="text-sm"><Link className="underline" to={home(e)}>{isEpisode(e) ? "Episodes" : "Films"}</Link> / {e.series}{e.episode ? ` / ${e.episode}` : ""}</p>
-      <div className={phone ? "mx-auto w-full max-w-sm" : ""}>
-        <video key={part.key} ref={video} controls preload="metadata" playsInline poster={src(e.thumb)}
-          className={`w-full bg-black rounded-lg ${phone ? "aspect-[9/16]" : "aspect-video"}`}>
-          <source src={src(part)} type="video/mp4" />
-          {e.captions && <track kind="captions" src={src(e.captions)} srcLang="en" label="English" />}
-          Your browser cannot play this video.
-        </video>
-      </div>
+      {e.youtube ? (
+        <YouTubePlayer e={e} start={start} on={on} play={() => setOn(true)} />
+      ) : R2_FILMS && part ? (
+        <div className={phone ? "mx-auto w-full max-w-sm" : ""}>
+          <video key={part.key} ref={video} controls preload="metadata" playsInline poster={e.thumb ? src(e.thumb) : undefined}
+            className={`w-full bg-black rounded-lg ${phone ? "aspect-[9/16]" : "aspect-video"}`}>
+            <source src={src(part)} type="video/mp4" />
+            {e.captions && <track kind="captions" src={src(e.captions)} srcLang="en" label="English" />}
+            Your browser cannot play this video.
+          </video>
+        </div>
+      ) : (
+        <div className="rounded-lg grid place-items-center px-6 py-14 text-center" style={{ background: "linear-gradient(135deg, var(--panel-2), var(--bg))", border: "1px solid var(--line)" }}>
+          <div className="max-w-md">
+            <p className="text-xs uppercase tracking-[0.18em] accent font-semibold">Coming to YouTube</p>
+            <p className="mt-2">This film is being re-rendered for YouTube. Its summary and chapters are below, and the {e.series === "Level With Me" ? "other episodes" : "other films"} are a click away.</p>
+          </div>
+        </div>
+      )}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-3xl">
           <h1 className="text-3xl sm:text-4xl font-bold">{e.title}</h1>
-          <p className="muted text-sm mt-1">{clock(e.duration)} -- {new Date(e.made).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</p>
+          <p className="muted text-sm mt-1">{e.duration ? `${clock(e.duration)} -- ` : ""}{new Date(e.made).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</p>
         </div>
-        {e.vertical && (
+        {R2_FILMS && !e.youtube && e.vertical && (
           <button className="btn-ghost" onClick={() => setPhone(!phone)}>{phone ? "Watch the wide cut" : "Watch the phone cut"}</button>
         )}
+        {e.youtube && <a className="btn-ghost" href={youtubeUrl(e)!} target="_blank" rel="noopener">Watch on YouTube</a>}
       </div>
       {e.description && <div className="max-w-3xl whitespace-pre-line">{e.description}</div>}
       {e.chapters.length > 0 && !phone && (
@@ -180,9 +264,15 @@ export function EpisodePage() {
           <h2 className="font-semibold mb-2">Chapters</h2>
           <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
             {e.chapters.map((c) => (
-              <li key={c.t}><button className="underline-offset-2 hover:underline text-left" onClick={() => seek(c.t)}>
-                <span className="accent font-mono mr-2">{clock(c.t)}</span>{c.title}
-              </button></li>
+              <li key={c.t}>
+                {playable(e) ? (
+                  <a href={`?t=${c.t}`} className="underline-offset-2 hover:underline" onClick={(ev) => { ev.preventDefault(); seek(c.t); }}>
+                    <span className="accent font-mono mr-2">{clock(c.t)}</span>{c.title}
+                  </a>
+                ) : (
+                  <span><span className="accent font-mono mr-2">{clock(c.t)}</span>{c.title}</span>
+                )}
+              </li>
             ))}
           </ol>
         </section>

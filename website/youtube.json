@@ -1,0 +1,30 @@
+{
+ "_about": "Each film's YouTube copy, by its library slug. Written by website/scripts/youtube_upload.py; the film pages play these. A film not in episodes.json also carries its own title and copy.",
+ "dome_case_bare_shell": {
+  "id": "yENbgHmBxns"
+ },
+ "dome_case_benchmark": {
+  "id": "uzvL1At1Oec"
+ },
+ "dome_case_energy": {
+  "id": "m8owjwM-2IE"
+ },
+ "dome_case_manufacturing": {
+  "id": "PXRYj9ZJ6Jc"
+ },
+ "dome_case_market_fit": {
+  "id": "19-BZndr4do"
+ },
+ "dome_case_more_room": {
+  "id": "S0QQ8k3zFxo"
+ },
+ "dome_case_resilience": {
+  "id": "t92jsOqGk_U"
+ },
+ "dome_case_utility_core": {
+  "id": "hqqhQ3EN3sQ"
+ },
+ "dome_housing_case": {
+  "id": "P3IWHDupDfY"
+ }
+}

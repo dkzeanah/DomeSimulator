@@ -5,7 +5,8 @@
 
 import { Link } from "react-router-dom";
 import { cabin } from "../lib/facts";
-import { FILMS, filmPath, mediaSrc, type Film } from "../lib/films";
+import { FILMS, filmPath, type Film } from "../lib/films";
+import { FilmStill } from "../components/FilmStill";
 import { useMeta } from "../lib/meta";
 
 interface Topic { id: string; title: string; intro: string; films: string[]; links: [to: string, label: string][] }
@@ -66,7 +67,7 @@ function FilmCard({ f }: { f: Film }) {
   return (
     <Link to={filmPath(f)} className="panel overflow-hidden group block">
       <div className="relative aspect-video bg-black">
-        <img src={mediaSrc(f.thumb)} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:opacity-90" />
+        <FilmStill e={f} />
       </div>
       <p className="p-3 text-sm font-semibold leading-snug">{f.title}</p>
     </Link>
