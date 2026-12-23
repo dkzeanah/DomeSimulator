@@ -1,0 +1,209 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial Black,84,&H00FFFFFF&,&H00FFFFFF&,&H00000000&,&H90000000&,0,0,0,0,100,100,0,0,1,7,3,5,60,60,0,1
+Style: Head,Arial Black,70,&H00FFFFFF&,&H00FFFFFF&,&H00000000&,&H90000000&,0,0,0,0,100,100,1,0,1,6,2,8,50,50,150,1
+Style: Tag,Segoe UI Black,40,&H0057C8F2&,&H0057C8F2&,&H00000000&,&H90000000&,0,0,0,0,100,100,2,0,1,4,0,8,50,50,500,1
+Style: Big,Arial Black,118,&H00FFFFFF&,&H00FFFFFF&,&H00000000&,&H90000000&,0,0,0,0,100,100,0,0,1,9,4,5,50,50,0,1
+Style: Foot,Segoe UI Black,40,&H00FFFFFF&,&H00FFFFFF&,&H00000000&,&H90000000&,0,0,0,0,100,100,1,0,1,4,0,2,50,50,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.15,0:00:03.60,Big,,0,0,0,,{\pos(540,420)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I MADE A\NCARTOON
+Dialogue: 1,0:00:00.60,0:00:03.60,Big,,0,0,0,,{\pos(540,1430)\c&H0057C8F2&}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}WITH AI
+Dialogue: 1,0:02:49.20,0:02:59.00,Big,,0,0,0,,{\pos(540,330)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}LEVEL\NWITH ME
+Dialogue: 1,0:02:49.60,0:02:59.00,Head,,0,0,0,,{\an5\pos(540,1390)\c&H0057C8F2&}FULL SEASON ON YOUTUBE
+Dialogue: 1,0:02:50.00,0:02:59.00,Foot,,0,0,0,,{\an5\pos(540,1490)}zeanahlab.com/level-with-me
+Dialogue: 1,0:02:50.40,0:02:59.00,Foot,,0,0,0,,{\an5\pos(540,1560)}How I made it: zeanahlab.com/ai/levelwithme
+Dialogue: 0,0:00:03.60,0:02:49.20,Head,,0,0,0,,HOW I MADE A CARTOON\N{\c&H0057C8F2&}WITH AI
+Dialogue: 0,0:00:03.60,0:00:07.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 1  ·  HALF THE FOLD
+Dialogue: 0,0:00:07.20,0:00:10.80,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 1  ·  HALF THE FOLD
+Dialogue: 0,0:00:10.80,0:00:14.40,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 1  ·  HALF THE FOLD
+Dialogue: 0,0:00:14.40,0:00:18.00,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 1  ·  HALF THE FOLD
+Dialogue: 0,0:00:18.00,0:00:21.60,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 1  ·  HALF THE FOLD
+Dialogue: 0,0:00:21.60,0:00:25.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 1  ·  HALF THE FOLD
+Dialogue: 0,0:00:25.20,0:00:28.80,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 2  ·  LOAD PATH
+Dialogue: 0,0:00:28.80,0:00:32.40,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 2  ·  LOAD PATH
+Dialogue: 0,0:00:32.40,0:00:36.00,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 2  ·  LOAD PATH
+Dialogue: 0,0:00:36.00,0:00:39.60,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 2  ·  LOAD PATH
+Dialogue: 0,0:00:39.60,0:00:43.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 2  ·  LOAD PATH
+Dialogue: 0,0:00:43.20,0:00:46.80,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 3  ·  FREQUENCY
+Dialogue: 0,0:00:46.80,0:00:50.40,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 3  ·  FREQUENCY
+Dialogue: 0,0:00:50.40,0:00:54.00,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 3  ·  FREQUENCY
+Dialogue: 0,0:00:54.00,0:00:57.60,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 3  ·  FREQUENCY
+Dialogue: 0,0:00:57.60,0:01:01.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 4  ·  PLAY HOUSE
+Dialogue: 0,0:01:01.20,0:01:04.80,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 4  ·  PLAY HOUSE
+Dialogue: 0,0:01:04.80,0:01:08.40,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 4  ·  PLAY HOUSE
+Dialogue: 0,0:01:08.40,0:01:12.00,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 5  ·  DEBUGGING
+Dialogue: 0,0:01:12.00,0:01:15.60,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 5  ·  DEBUGGING
+Dialogue: 0,0:01:15.60,0:01:19.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 6  ·  TENSION AND COMPRESSION
+Dialogue: 0,0:01:19.20,0:01:22.80,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 6  ·  TENSION AND COMPRESSION
+Dialogue: 0,0:01:22.80,0:01:26.40,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 6  ·  TENSION AND COMPRESSION
+Dialogue: 0,0:01:26.40,0:01:30.00,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 6  ·  TENSION AND COMPRESSION
+Dialogue: 0,0:01:30.00,0:01:33.60,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 7  ·  THE HUB THAT ISN'T THERE
+Dialogue: 0,0:01:33.60,0:01:37.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 7  ·  THE HUB THAT ISN'T THERE
+Dialogue: 0,0:01:37.20,0:01:40.80,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 7  ·  THE HUB THAT ISN'T THERE
+Dialogue: 0,0:01:40.80,0:01:44.40,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 7  ·  THE HUB THAT ISN'T THERE
+Dialogue: 0,0:01:44.40,0:01:48.00,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 7  ·  THE HUB THAT ISN'T THERE
+Dialogue: 0,0:01:48.00,0:01:51.60,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 8  ·  PINWHEEL
+Dialogue: 0,0:01:51.60,0:01:55.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 8  ·  PINWHEEL
+Dialogue: 0,0:01:55.20,0:01:58.80,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 8  ·  PINWHEEL
+Dialogue: 0,0:01:58.80,0:02:02.40,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 8  ·  PINWHEEL
+Dialogue: 0,0:02:02.40,0:02:06.00,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 8  ·  PINWHEEL
+Dialogue: 0,0:02:06.00,0:02:09.60,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 9  ·  THE LAST PANEL
+Dialogue: 0,0:02:09.60,0:02:13.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 9  ·  THE LAST PANEL
+Dialogue: 0,0:02:13.20,0:02:16.80,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 9  ·  THE LAST PANEL
+Dialogue: 0,0:02:16.80,0:02:20.40,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 9  ·  THE LAST PANEL
+Dialogue: 0,0:02:20.40,0:02:24.00,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 10  ·  THE STORM
+Dialogue: 0,0:02:24.00,0:02:27.60,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 10  ·  THE STORM
+Dialogue: 0,0:02:27.60,0:02:31.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 10  ·  THE STORM
+Dialogue: 0,0:02:31.20,0:02:34.80,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 10  ·  THE STORM
+Dialogue: 0,0:02:34.80,0:02:38.40,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 10  ·  THE STORM
+Dialogue: 0,0:02:38.40,0:02:42.00,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 4  ·  PLAY HOUSE
+Dialogue: 0,0:02:42.00,0:02:45.60,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 6  ·  TENSION AND COMPRESSION
+Dialogue: 0,0:02:45.60,0:02:49.20,Tag,,0,0,0,,LEVEL WITH ME  ·  EP 2  ·  LOAD PATH
+Dialogue: 0,0:00:03.60,0:02:49.20,Foot,,0,0,0,,Level With Me  ·  full season on YouTube
+Dialogue: 2,0:00:00.50,0:00:02.06,Cap,,0,0,0,,{\pos(540,1640)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I MADE A CARTOON.
+Dialogue: 2,0:00:02.06,0:00:03.31,Cap,,0,0,0,,{\pos(540,1640)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TEN EPISODES.
+Dialogue: 2,0:00:03.31,0:00:04.87,Cap,,0,0,0,,{\pos(540,1640)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND I DIDN'T DRAW
+Dialogue: 2,0:00:04.87,0:00:06.28,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}A SINGLE FRAME.
+Dialogue: 2,0:00:07.03,0:00:08.95,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}EVERYTHING YOU'RE WATCHING WAS
+Dialogue: 2,0:00:08.95,0:00:09.94,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DRAWN BY CODE.
+Dialogue: 2,0:00:09.94,0:00:11.15,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CODE THAT {\c&H0057C8F2&}AI{\c&H00FFFFFF&} WROTE
+Dialogue: 2,0:00:11.15,0:00:11.73,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}FOR ME.
+Dialogue: 2,0:00:12.49,0:00:13.50,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I BUILD DOMES.
+Dialogue: 2,0:00:13.50,0:00:14.74,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND YOU DON'T NEED
+Dialogue: 2,0:00:14.74,0:00:15.98,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TO BE A PROGRAMMER
+Dialogue: 2,0:00:15.98,0:00:16.68,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}FOR THIS.
+Dialogue: 2,0:00:16.68,0:00:17.75,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SO HERE'S HOW I
+Dialogue: 2,0:00:17.75,0:00:18.34,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DID IT,
+Dialogue: 2,0:00:18.34,0:00:19.52,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IN PLAIN ENGLISH.
+Dialogue: 2,0:00:22.38,0:00:23.97,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IT'S CALLED LEVEL WITH
+Dialogue: 2,0:00:23.97,0:00:24.35,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ME.
+Dialogue: 2,0:00:24.35,0:00:25.75,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}A FAMILY THAT NEVER
+Dialogue: 2,0:00:25.75,0:00:26.39,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AGREES,
+Dialogue: 2,0:00:26.39,0:00:27.34,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}A DAD WITH A
+Dialogue: 2,0:00:27.34,0:00:28.93,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}HOME IMPROVEMENT SHOW,
+Dialogue: 2,0:00:28.93,0:00:30.33,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND A GEODESIC DOME
+Dialogue: 2,0:00:30.33,0:00:31.47,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}GOING UP IN THE
+Dialogue: 2,0:00:31.47,0:00:32.23,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}BACKYARD.
+Dialogue: 2,0:00:32.99,0:00:34.23,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IT'S INSPIRED BY HOME
+Dialogue: 2,0:00:34.23,0:00:35.01,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IMPROVEMENT,
+Dialogue: 2,0:00:35.01,0:00:36.20,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE NINETIES SITCOM.
+Dialogue: 2,0:00:36.20,0:00:37.44,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IT'S BASICALLY A KIDS
+Dialogue: 2,0:00:37.44,0:00:37.85,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SHOW.
+Dialogue: 2,0:00:37.85,0:00:39.24,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND EVERY EPISODE SNEAKS
+Dialogue: 2,0:00:39.24,0:00:40.23,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IN A LITTLE DOME
+Dialogue: 2,0:00:40.23,0:00:40.85,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}BUILDING.
+Dialogue: 2,0:00:43.71,0:00:44.35,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}STEP ONE.
+Dialogue: 2,0:00:44.35,0:00:45.52,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I DESCRIBED IT LIKE
+Dialogue: 2,0:00:45.52,0:00:46.53,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I WAS TALKING TO
+Dialogue: 2,0:00:46.53,0:00:47.17,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}A FRIEND.
+Dialogue: 2,0:00:47.17,0:00:47.92,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE FAMILY,
+Dialogue: 2,0:00:47.92,0:00:48.77,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE BACKYARD,
+Dialogue: 2,0:00:48.77,0:00:49.46,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE JOKES,
+Dialogue: 2,0:00:49.46,0:00:50.53,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND WHAT THE DOME
+Dialogue: 2,0:00:50.53,0:00:51.59,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SHOULD LOOK LIKE.
+Dialogue: 2,0:00:52.35,0:00:53.09,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}STEP TWO.
+Dialogue: 2,0:00:53.09,0:00:54.39,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE {\c&H0057C8F2&}AI{\c&H00FFFFFF&} DIDN'T MAKE
+Dialogue: 2,0:00:54.39,0:00:55.07,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}A VIDEO.
+Dialogue: 2,0:00:55.07,0:00:56.37,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IT WROTE A PROGRAM
+Dialogue: 2,0:00:56.37,0:00:57.66,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THAT MAKES VIDEOS.
+Dialogue: 2,0:00:57.66,0:00:58.53,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CHARACTERS,
+Dialogue: 2,0:00:58.53,0:00:59.21,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CAMERAS,
+Dialogue: 2,0:00:59.21,0:00:59.83,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}LIGHTS,
+Dialogue: 2,0:00:59.83,0:01:01.25,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND THE DOME ITSELF,
+Dialogue: 2,0:01:01.25,0:01:02.67,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ALL BUILT FROM CODE.
+Dialogue: 2,0:01:03.43,0:01:04.68,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THAT'S THE TRICK.
+Dialogue: 2,0:01:04.68,0:01:05.62,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}A VIDEO IS A
+Dialogue: 2,0:01:05.62,0:01:06.75,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ONE TIME THING.
+Dialogue: 2,0:01:06.75,0:01:08.32,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}A PROGRAM IS SOMETHING
+Dialogue: 2,0:01:08.32,0:01:09.08,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}YOU KEEP.
+Dialogue: 2,0:01:09.08,0:01:10.65,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}RUN IT AGAIN TOMORROW,
+Dialogue: 2,0:01:10.65,0:01:11.84,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CHANGE ONE LINE,
+Dialogue: 2,0:01:11.84,0:01:12.84,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND YOU GET A
+Dialogue: 2,0:01:12.84,0:01:13.79,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}NEW EPISODE.
+Dialogue: 2,0:01:16.65,0:01:17.52,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}STEP THREE.
+Dialogue: 2,0:01:17.52,0:01:18.02,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}LOOK,
+Dialogue: 2,0:01:18.02,0:01:18.84,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THEN TALK.
+Dialogue: 2,0:01:18.84,0:01:20.09,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IT SHOWS ME STILL
+Dialogue: 2,0:01:20.09,0:01:22.34,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}PICTURES BEFORE ANYTHING RENDERS.
+Dialogue: 2,0:01:22.34,0:01:23.71,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IF THE CAMERA'S TOO
+Dialogue: 2,0:01:23.71,0:01:24.28,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CLOSE,
+Dialogue: 2,0:01:24.28,0:01:25.34,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}OR THE DOME IS
+Dialogue: 2,0:01:25.34,0:01:26.53,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}LOST IN THE FOG,
+Dialogue: 2,0:01:26.53,0:01:27.59,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I JUST SAY SO.
+Dialogue: 2,0:01:27.59,0:01:28.71,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IN PLAIN WORDS.
+Dialogue: 2,0:01:28.71,0:01:29.90,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND IT FIXES THE
+Dialogue: 2,0:01:29.90,0:01:30.40,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CODE.
+Dialogue: 2,0:01:31.16,0:01:31.95,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}STEP FOUR.
+Dialogue: 2,0:01:31.95,0:01:33.42,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}WRITE YOUR RULES DOWN
+Dialogue: 2,0:01:33.42,0:01:33.91,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ONCE.
+Dialogue: 2,0:01:33.91,0:01:34.89,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I KEEP A LIST
+Dialogue: 2,0:01:34.89,0:01:36.11,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}OF HOW EVERY FILM
+Dialogue: 2,0:01:36.11,0:01:37.03,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SHOULD WORK.
+Dialogue: 2,0:01:37.03,0:01:38.68,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE CAMERA ALWAYS MOVES.
+Dialogue: 2,0:01:38.68,0:01:40.21,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}EVERY NUMBER ON SCREEN
+Dialogue: 2,0:01:40.21,0:01:41.61,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}COMES FROM THE MATH.
+Dialogue: 2,0:01:41.61,0:01:42.71,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE {\c&H0057C8F2&}AI{\c&H00FFFFFF&} READS IT
+Dialogue: 2,0:01:42.71,0:01:43.57,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}EVERY TIME,
+Dialogue: 2,0:01:43.57,0:01:44.79,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SO I NEVER REPEAT
+Dialogue: 2,0:01:44.79,0:01:45.40,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}MYSELF.
+Dialogue: 2,0:01:46.16,0:01:48.32,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE VOICES ARE SYNTHESIZED.
+Dialogue: 2,0:01:48.32,0:01:50.33,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE MUSIC IS SYNTHESIZED.
+Dialogue: 2,0:01:50.33,0:01:51.62,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND THE DOME ON
+Dialogue: 2,0:01:51.62,0:01:53.21,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SCREEN IS SOLVED BY
+Dialogue: 2,0:01:53.21,0:01:54.93,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE SAME DOME PROGRAM
+Dialogue: 2,0:01:54.93,0:01:56.08,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I USE TO PLAN
+Dialogue: 2,0:01:56.08,0:01:57.16,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}REAL BUILDS.
+Dialogue: 2,0:02:00.02,0:02:01.04,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SO IF YOU'VE NEVER
+Dialogue: 2,0:02:01.04,0:02:01.71,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TOUCHED {\c&H0057C8F2&}AI{\c&H00FFFFFF&},
+Dialogue: 2,0:02:01.71,0:02:02.82,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}HERE'S WHAT I'D TELL
+Dialogue: 2,0:02:02.82,0:02:03.16,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}YOU.
+Dialogue: 2,0:02:03.92,0:02:04.80,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}START SMALL.
+Dialogue: 2,0:02:04.80,0:02:06.15,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ASK FOR ONE PICTURE,
+Dialogue: 2,0:02:06.15,0:02:07.38,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}NOT A WHOLE MOVIE.
+Dialogue: 2,0:02:08.13,0:02:09.02,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}BE SPECIFIC.
+Dialogue: 2,0:02:09.02,0:02:10.21,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SAY WHAT'S WRONG,
+Dialogue: 2,0:02:10.21,0:02:11.45,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}NOT JUST THAT IT'S
+Dialogue: 2,0:02:11.45,0:02:11.98,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}WRONG.
+Dialogue: 2,0:02:12.74,0:02:13.93,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ASK IT TO EXPLAIN
+Dialogue: 2,0:02:13.93,0:02:15.89,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ANYTHING YOU DON'T UNDERSTAND.
+Dialogue: 2,0:02:15.89,0:02:17.20,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IT NEVER GETS TIRED
+Dialogue: 2,0:02:17.20,0:02:17.85,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}OF THAT.
+Dialogue: 2,0:02:18.61,0:02:19.89,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND ASK FOR THINGS
+Dialogue: 2,0:02:19.89,0:02:20.86,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}YOU CAN KEEP.
+Dialogue: 2,0:02:20.86,0:02:21.41,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}FILES,
+Dialogue: 2,0:02:21.41,0:02:22.15,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}PROGRAMS,
+Dialogue: 2,0:02:22.15,0:02:23.37,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}A COMMAND YOU CAN
+Dialogue: 2,0:02:23.37,0:02:24.16,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}RUN AGAIN.
+Dialogue: 2,0:02:24.16,0:02:25.50,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THAT'S HOW {\c&H0057C8F2&}AI{\c&H00FFFFFF&} TURNS
+Dialogue: 2,0:02:25.50,0:02:27.09,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}INTO SOMETHING REAL AND
+Dialogue: 2,0:02:27.09,0:02:27.70,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}USABLE,
+Dialogue: 2,0:02:27.70,0:02:28.92,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}INSTEAD OF A CHAT
+Dialogue: 2,0:02:28.92,0:02:30.07,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THAT DISAPPEARS.
+Dialogue: 2,0:02:32.94,0:02:33.30,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ME?
+Dialogue: 2,0:02:33.30,0:02:34.46,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I JUST WANT MORE
+Dialogue: 2,0:02:34.46,0:02:36.48,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}PEOPLE THINKING ABOUT GEODESIC
+Dialogue: 2,0:02:36.48,0:02:37.03,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DOMES.
+Dialogue: 2,0:02:37.03,0:02:37.64,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}STRONG,
+Dialogue: 2,0:02:37.64,0:02:38.19,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}LIGHT,
+Dialogue: 2,0:02:38.19,0:02:39.59,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND HONESTLY KIND OF
+Dialogue: 2,0:02:39.59,0:02:40.02,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}FUN.
+Dialogue: 2,0:02:40.78,0:02:41.78,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TEN EPISODES,
+Dialogue: 2,0:02:41.78,0:02:43.03,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ABOUT {\c&H0057C8F2&}48{\c&H00FFFFFF&} MINUTES.
+Dialogue: 2,0:02:43.03,0:02:44.28,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IF YOU GET BORED,
+Dialogue: 2,0:02:44.28,0:02:45.29,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}GIVE IT A GO.
+Dialogue: 2,0:02:46.04,0:02:47.34,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}LEVEL WITH ME.
+Dialogue: 2,0:02:47.34,0:02:49.01,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}THE WHOLE SEASON IS
+Dialogue: 2,0:02:49.01,0:02:50.08,Cap,,0,0,0,,{\pos(540,1400)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ON YOUTUBE.
+Dialogue: 2,0:02:50.08,0:02:51.37,Cap,,0,0,0,,{\pos(540,1640)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AND HOW I MADE
+Dialogue: 2,0:02:51.37,0:02:51.83,Cap,,0,0,0,,{\pos(540,1640)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IT,
+Dialogue: 2,0:02:51.83,0:02:53.50,Cap,,0,0,0,,{\pos(540,1640)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}WITH AN EASY PROMPT
+Dialogue: 2,0:02:53.50,0:02:55.10,Cap,,0,0,0,,{\pos(540,1640)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TO BUILD YOUR OWN,
+Dialogue: 2,0:02:55.10,0:02:57.00,Cap,,0,0,0,,{\pos(540,1640)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}IS AT ZEANAHLAB.COM/{\c&H0057C8F2&}AI{\c&H00FFFFFF&}

@@ -204,7 +204,7 @@ py -3.12 presenter_studio.py export accessibility
 py -3.12 -m wedge_book.cold_open
 # brush_reel: The brush reel: every drawable element for ten frames, its music and the outro; made before: 0621 (2026-11-28), 0624 (2026-11-28), 0625 (2026-11-28)
 py -3.12 -m brushset reel
-# level_with_me_ai_reel: Level With Me, the AI reel: 2:59 of the season for Instagram, in the owner's voice (needs local_voice_studio); made before: 0666 (2026-12-23), 0668 (2026-12-23)
+# level_with_me_ai_reel: Level With Me, the AI reel: 2:59 of the season for Instagram, in the owner's voice (needs local_voice_studio); made before: 0666 (2026-12-23), 0668 (2026-12-23), 0670 (2026-12-23)
 py -3.12 -m sketch_claude.reel_ai make
 
 #==================================================================================================
@@ -282,7 +282,7 @@ py -3.12 -m film make cabin_hype5
 py -3.12 -m film make cabin_kick
 
 #==================================================================================================
-# 7. Written, never rendered yet (5)
+# 7. Written, never rendered yet (6)
 #==================================================================================================
 # byod_deepseek: Bring Your Own Dome; about 26 min; not rendered yet
 py -3.12 -m film make byod_deepseek
@@ -292,6 +292,8 @@ py -3.12 -m film make byod_snarky
 py -3.12 -m film make byod_polished
 # cabin_wedge_grammar: The Wedge as a Structural Member; about 4 min; not rendered yet
 py -3.12 -m film make cabin_wedge_grammar
+# smart_dome: The Programmable Dome; about 3 min; not rendered yet
+py -3.12 -m film make smart_dome
 # concept_example_molecular_sieve_fridge: The fridge with no compressor; about 3 min; not rendered yet
 py -3.12 -m film make concept_example_molecular_sieve_fridge
 
