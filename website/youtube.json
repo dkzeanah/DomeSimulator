@@ -3,6 +3,14 @@
  "2v-masterclass": {
   "id": "vPg5CMZYSZc"
  },
+ "airflow_dome": {
+  "id": "ccs_Bmk-0J0",
+  "title": "Airflow dome: one sealed tube, one leaf blower, ten inlets",
+  "description": "A dome that holds heat brilliantly also holds moisture, carbon dioxide, and stale air. Punching fan holes through a watertight shell defeats the point. The answer is already part of the architecture: a sealed tube rings the base circumference, every bay gets a louvered grille into that tube, and one ordinary leaf blower clamped to a single port turns the whole ring into an exhaust main. The physics is a jet pump: the fast jet entrains several times its own volume, the ring runs at negative pressure, and every leak in the envelope flows inward. Reverse the intent, not the fan, and the same ring becomes a whole home central vacuum.\n\nIn this film:\n- A two V geodesic dome on a beach beside a desert lake\n- Only two strut lengths, long and short, repeating around the shell\n- Ten small mouths around the room, all feeding one ring\n- One leaf blower, one port, one continuous current of fresh air\n- The same ring as a suction main, with green debris riding to a canister",
+  "chapters": [],
+  "duration": 179.0,
+  "series": "Films"
+ },
  "assembly-line-energy-masterclass": {
   "id": "ffGtK1xEt9E"
  },
@@ -38,6 +46,14 @@
  },
  "dome-kickstarter": {
   "id": "yL4FgsskrVY"
+ },
+ "dome_accessibility": {
+  "id": "6ZaeK5JrH3s",
+  "title": "Dome accessibility: a single level home that meets you halfway",
+  "description": "For someone who uses a wheelchair, an ordinary house can be the hardest part of the day. A single level dome answers almost every one of those problems with its shape. The shell carries its own load, so there are no interior bearing walls and the whole floor is one open room. In this film: a ramp built to one in twelve and a door leaf that clears about thirty-seven inches; a floor more than twenty-seven feet across, where the turning space is the entire home; a single rigid frame that can hold a hoist or a grab bar almost anywhere; and the real costs, from awkward wall cabinets to focused sound, that come with the curve.",
+  "chapters": [],
+  "duration": 269.0,
+  "series": "Films"
  },
  "dome_case_bare_shell": {
   "id": "yENbgHmBxns"

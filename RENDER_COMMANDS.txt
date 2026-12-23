@@ -190,7 +190,7 @@ py -3.12 presenter_studio.py export case_financing
 py -3.12 presenter_studio.py export case_utility_core
 # case_market_fit: Argument 10 of 10: where this actually wins (honest market fit); made before: 0013 (2026-08-01)
 py -3.12 presenter_studio.py export case_market_fit
-# accessibility: A home that meets you halfway: the dome as a barrier-free house; not rendered yet
+# accessibility: A home that meets you halfway: the dome as a barrier-free house; made before: 0664 (2026-12-23)
 py -3.12 presenter_studio.py export accessibility
 
 #==================================================================================================

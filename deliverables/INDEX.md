@@ -1,10 +1,10 @@
 # The library
 
-663 outputs of 437 concepts, 37.35 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+663 outputs of 437 concepts, 37.43 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
-| 0664 | [dome_accessibility](0664-dome_accessibility) | v1 | 2026-12-23 | folder | 0.0 MB |
+| 0664 | [dome_accessibility](0664-dome_accessibility/dome_accessibility.mp4) | v1 | 2026-12-23 | video | 75.1 MB |
 | 0663 | [web-the-40-hour-cabin-styled-teaser](0663-web-the-40-hour-cabin-styled-teaser/web-the-40-hour-cabin-styled-teaser.mp4) | v1 | 2026-12-23 | video | 35.4 MB |
 | 0662 | [web-the-40-hour-cabin-styled](0662-web-the-40-hour-cabin-styled/web-the-40-hour-cabin-styled.mp4) | v1 | 2026-12-23 | video | 222.1 MB |
 | 0661 | [airflow_dome](0661-airflow_dome/airflow_dome.mp4) | v1 | 2026-12-23 | video | 39.4 MB |
