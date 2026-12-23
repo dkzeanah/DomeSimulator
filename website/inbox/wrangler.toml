@@ -1,0 +1,23 @@
+name = "zeanahlab-inbox"
+main = "index.ts"
+compatibility_date = "2026-12-09"
+workers_dev = false
+
+[vars]
+FORWARD_TO = "dkzeanah@gmail.com"
+MAILBOX_ADDRESSES = "admin@zeanahlab.com,owner@zeanahlab.com,donovan@zeanahlab.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zeanahlab"
+database_id = "234c083c-f869-4093-80f0-101e803d84da"
+
+[[r2_buckets]]
+binding = "PRIVATE"
+bucket_name = "zeanahlab-private"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true

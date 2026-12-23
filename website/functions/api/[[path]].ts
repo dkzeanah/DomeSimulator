@@ -14,6 +14,10 @@ import "../_lib/game_routes";    // the Portal world: saves and public chat
 import "../_lib/stories";        // bedtime stories (/kids) and the Story Studio
 import "../_lib/cutlists";       // the Wedge Builder: cut lists queued here, rendered on the owner's machine
 import "../_lib/episodes";       // /episodes: the films, streamed from R2 with ranges
+import "../_lib/mailbox_routes";
+import "../_lib/marketing";
+import "../_lib/book_routes";
+import "../_lib/campaign_routes";
 import "../_lib/tools";          // Dome Sketch, build packs, My Links, staging and live
 
 export const onRequest: PagesFunction<Env> = async (context) => {
@@ -27,7 +31,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     // A state-changing request must come from this site's own pages.
     // Routes that other machines call are proved by a signature or token instead of the
     // origin: Stripe's webhook, the one-click unsubscribe a mail app POSTs, the mail program.
-    const machine = path === "/stripe/webhook" || path.startsWith("/u/") || path.startsWith("/mailer/") || path.startsWith("/agent/") || path === "/ops/clock";
+    const machine = path === "/stripe/webhook" || path === "/mail/resend-webhook" || path.startsWith("/book-builder/") || path.startsWith("/u/") || path.startsWith("/mailer/") || path.startsWith("/agent/") || path === "/ops/clock";
     if (!["GET", "HEAD"].includes(request.method) && !machine) {
       const origin = request.headers.get("Origin");
       if (origin && origin !== url.origin) throw new HttpError(403, "Requests must come from this site.");

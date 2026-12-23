@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1610" viewBox="0 0 500 660">
+<rect width="100%" height="100%" fill="white"/>
+<text x="5" y="10" font-size="6">Assembly map: P = cut piece; F = dome face. Lines within a face are additional sewn joins.</text>
+<g transform="translate(8,25)"><text x="0" y="-4" font-size="5">F01</text>
+<polygon points="0.000000,0.000000 65.583967,-0.000000 23.650619,61.171112" fill="#eae3c8" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P02</text>
+</g>
+<g transform="translate(108,25)"><text x="0" y="-4" font-size="5">F02</text>
+<polygon points="0.000000,-0.000000 65.583967,0.000000 41.933348,61.171112" fill="#c8e5ea" stroke="#333" stroke-width=".2"/>
+<text x="37.362666" y="30.585556" font-size="2.7" text-anchor="middle">P05</text>
+</g>
+<g transform="translate(208,25)"><text x="0" y="-4" font-size="5">F03</text>
+<polygon points="0.000000,0.000000 74.164079,-0.000000 37.082039,54.094169" fill="#eae3c8" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="27.047084" font-size="2.7" text-anchor="middle">P02</text>
+</g>
+<g transform="translate(308,25)"><text x="0" y="-4" font-size="5">F04</text>
+<polygon points="0.000000,-0.000000 74.164079,0.000000 37.082039,64.227976" fill="#eae3c8" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="32.113988" font-size="2.7" text-anchor="middle">P02</text>
+</g>
+<g transform="translate(408,25)"><text x="0" y="-4" font-size="5">F05</text>
+<polygon points="0.000000,0.000000 65.583967,-0.000000 23.650619,61.171112" fill="#eac8d9" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P08</text>
+</g>
+<g transform="translate(8,115)"><text x="0" y="-4" font-size="5">F06</text>
+<polygon points="0.000000,0.000000 65.583967,0.000000 41.933348,61.171112" fill="#eac8d9" stroke="#333" stroke-width=".2"/>
+<text x="37.362666" y="30.585556" font-size="2.7" text-anchor="middle">P08</text>
+</g>
+<g transform="translate(108,115)"><text x="0" y="-4" font-size="5">F07</text>
+<polygon points="0.000000,0.000000 74.164079,-0.000000 37.082039,54.094169" fill="#eac8c8" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="27.047084" font-size="2.7" text-anchor="middle">P01</text>
+</g>
+<g transform="translate(208,115)"><text x="0" y="-4" font-size="5">F08</text>
+<polygon points="0.000000,0.000000 74.164079,0.000000 37.082039,64.227976" fill="#eac8d9" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="32.113988" font-size="2.7" text-anchor="middle">P08</text>
+</g>
+<g transform="translate(308,115)"><text x="0" y="-4" font-size="5">F09</text>
+<polygon points="0.000000,0.000000 65.583967,-0.000000 23.650619,61.171112" fill="#eac8d9" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P08</text>
+</g>
+<g transform="translate(408,115)"><text x="0" y="-4" font-size="5">F10</text>
+<polygon points="0.000000,0.000000 65.583967,-0.000000 41.933348,61.171112" fill="#eac8c8" stroke="#333" stroke-width=".2"/>
+<text x="37.362666" y="30.585556" font-size="2.7" text-anchor="middle">P01</text>
+</g>
+<g transform="translate(8,205)"><text x="0" y="-4" font-size="5">F11</text>
+<polygon points="-0.000000,0.000000 74.164079,-0.000000 37.082039,54.094169" fill="#c8caea" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="27.047084" font-size="2.7" text-anchor="middle">P06</text>
+</g>
+<g transform="translate(108,205)"><text x="0" y="-4" font-size="5">F12</text>
+<polygon points="0.000000,0.000000 74.164079,0.000000 37.082039,64.227976" fill="#c8caea" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="32.113988" font-size="2.7" text-anchor="middle">P06</text>
+</g>
+<g transform="translate(208,205)"><text x="0" y="-4" font-size="5">F13</text>
+<polygon points="0.000000,0.000000 65.583967,0.000000 23.650619,61.171112" fill="#e0c8ea" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P07</text>
+</g>
+<g transform="translate(308,205)"><text x="0" y="-4" font-size="5">F14</text>
+<polygon points="0.000000,0.000000 65.583967,-0.000000 41.933348,61.171112" fill="#d6eac8" stroke="#333" stroke-width=".2"/>
+<text x="37.362666" y="30.585556" font-size="2.7" text-anchor="middle">P03</text>
+</g>
+<g transform="translate(408,205)"><text x="0" y="-4" font-size="5">F15</text>
+<polygon points="0.000000,0.000000 74.164079,-0.000000 37.082039,54.094169" fill="#d6eac8" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="27.047084" font-size="2.7" text-anchor="middle">P03</text>
+</g>
+<g transform="translate(8,295)"><text x="0" y="-4" font-size="5">F16</text>
+<polygon points="0.000000,-0.000000 74.164079,0.000000 37.082039,64.227976" fill="#d6eac8" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="32.113988" font-size="2.7" text-anchor="middle">P03</text>
+</g>
+<g transform="translate(108,295)"><text x="0" y="-4" font-size="5">F17</text>
+<polygon points="0.000000,0.000000 65.583967,-0.000000 23.650619,61.171112" fill="#e0c8ea" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P07</text>
+</g>
+<g transform="translate(208,295)"><text x="0" y="-4" font-size="5">F18</text>
+<polygon points="0.000000,0.000000 65.583967,-0.000000 41.933348,61.171112" fill="#c8ead4" stroke="#333" stroke-width=".2"/>
+<text x="37.362666" y="30.585556" font-size="2.7" text-anchor="middle">P04</text>
+</g>
+<g transform="translate(308,295)"><text x="0" y="-4" font-size="5">F19</text>
+<polygon points="0.000000,0.000000 74.164079,0.000000 37.082039,54.094169" fill="#e0c8ea" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="27.047084" font-size="2.7" text-anchor="middle">P07</text>
+</g>
+<g transform="translate(408,295)"><text x="0" y="-4" font-size="5">F20</text>
+<polygon points="0.000000,0.000000 74.164079,0.000000 37.082039,64.227976" fill="#e0c8ea" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="32.113988" font-size="2.7" text-anchor="middle">P07</text>
+</g>
+<g transform="translate(8,385)"><text x="0" y="-4" font-size="5">F21</text>
+<polygon points="0.000000,0.000000 65.583967,0.000000 23.650619,61.171112" fill="#c8e5ea" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P05</text>
+</g>
+<g transform="translate(108,385)"><text x="0" y="-4" font-size="5">F22</text>
+<polygon points="-0.000000,0.000000 74.164079,-0.000000 37.082039,54.094169" fill="#eae3c8" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="27.047084" font-size="2.7" text-anchor="middle">P02</text>
+</g>
+<g transform="translate(208,385)"><text x="0" y="-4" font-size="5">F24</text>
+<polygon points="0.000000,0.000000 65.583967,0.000000 23.650619,61.171112" fill="#c8e5ea" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P05</text>
+</g>
+<g transform="translate(308,385)"><text x="0" y="-4" font-size="5">F25</text>
+<polygon points="23.650619,61.171112 43.584579,32.092049 41.662258,30.543036 21.488429,55.578716" fill="#ead1c8" stroke="#333" stroke-width=".2"/>
+<text x="33.242831" y="43.835382" font-size="2.7" text-anchor="middle">P09</text>
+<polygon points="49.255961,23.818806 60.209571,7.840008 54.496096,7.840014 45.872774,0.000000 30.062648,0.000000" fill="#e8eac8" stroke="#333" stroke-width=".2"/>
+<text x="48.775415" y="15.829410" font-size="2.7" text-anchor="middle">P10</text>
+<polygon points="54.496096,7.840014 59.758081,7.840008 56.006983,-0.000000 45.872774,0.000000" fill="#cdeac8" stroke="#333" stroke-width=".2"/>
+<text x="54.033482" y="3.920004" font-size="2.7" text-anchor="middle">P11</text>
+<polygon points="28.201695,21.303648 28.557325,22.046939 28.853955,21.665148 41.130317,31.203174 41.662258,30.543036 43.584579,32.092049 49.255961,23.818806 30.062648,0.000000 18.008901,0.000000" fill="#c8dcea" stroke="#333" stroke-width=".2"/>
+<text x="30.875620" y="10.651824" font-size="2.7" text-anchor="middle">P13</text>
+<polygon points="59.758081,7.840008 60.209571,7.840008 65.321783,0.382466 65.059591,0.000000 56.006983,-0.000000" fill="#e9c8ea" stroke="#333" stroke-width=".2"/>
+<text x="60.369853" y="4.111237" font-size="2.7" text-anchor="middle">P15</text>
+<polygon points="28.109996,47.361365 28.559333,22.046502 28.558697,22.045173 28.557325,22.046939 28.201695,21.303648 18.008901,0.000000 8.908147,-0.000000 20.375714,52.700738 21.488429,55.578716" fill="#eac8d0" stroke="#333" stroke-width=".2"/>
+<text x="22.397178" y="34.704152" font-size="2.7" text-anchor="middle">P16</text>
+<polygon points="20.375714,52.700738 8.908147,-0.000000 -0.000000,0.000000 7.773378,20.105443" fill="#dfeac8" stroke="#333" stroke-width=".2"/>
+<text x="15.451964" y="36.403090" font-size="2.7" text-anchor="middle">P18</text>
+<polygon points="28.853955,21.665148 28.558697,22.045173 28.559333,22.046502 28.109996,47.361365 35.652855,38.000693 36.634300,27.710028" fill="#eac8e2" stroke="#333" stroke-width=".2"/>
+<text x="32.255527" y="32.855360" font-size="2.7" text-anchor="middle">P23</text>
+<polygon points="41.130317,31.203174 36.634300,27.710028 35.652855,38.000693" fill="#c8ead4" stroke="#333" stroke-width=".2"/>
+<text x="37.184295" y="34.601933" font-size="2.7" text-anchor="middle">P27</text>
+<polygon points="65.321783,0.382466 65.583967,-0.000000 65.059591,0.000000" fill="#c8e5ea" stroke="#333" stroke-width=".2"/>
+<text x="65.321781" y="0.191233" font-size="2.7" text-anchor="middle">P28</text>
+</g>
+<g transform="translate(408,385)"><text x="0" y="-4" font-size="5">F26</text>
+<polygon points="37.082039,54.094169 70.328790,5.594804 62.167259,0.000000 0.000000,-0.000000" fill="#ead1c8" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="29.844486" font-size="2.7" text-anchor="middle">P09</text>
+<polygon points="68.726254,0.000000 62.167259,0.000000 70.328790,5.594804 71.212306,4.305957" fill="#e8eac8" stroke="#333" stroke-width=".2"/>
+<text x="67.638620" y="2.152979" font-size="2.7" text-anchor="middle">P10</text>
+<polygon points="74.162398,0.002452 74.164079,0.000000 74.162060,0.000000" fill="#c8eadd" stroke="#333" stroke-width=".2"/>
+<text x="74.162733" y="0.001226" font-size="2.7" text-anchor="middle">P12</text>
+<polygon points="68.888070,0.280272 68.889320,0.279674 68.781185,-0.000000 68.726254,0.000000" fill="#e9c8ea" stroke="#333" stroke-width=".2"/>
+<text x="68.821121" y="0.139837" font-size="2.7" text-anchor="middle">P15</text>
+<polygon points="68.889320,0.279674 68.888070,0.280272 71.212306,4.305957 74.162398,0.002452 74.162060,0.000000 68.781185,-0.000000" fill="#d7c8ea" stroke="#333" stroke-width=".2"/>
+<text x="71.321158" y="2.293115" font-size="2.7" text-anchor="middle">P22</text>
+</g>
+<g transform="translate(8,475)"><text x="0" y="-4" font-size="5">F27</text>
+<polygon points="19.454258,33.695764 37.082039,64.227976 68.165669,10.389551" fill="#ead1c8" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="48.961870" font-size="2.7" text-anchor="middle">P09</text>
+<polygon points="6.778492,4.709366 6.778491,4.002766 6.776261,4.002260 4.752627,8.231791 14.439004,25.009088 60.213372,14.194366 68.165669,10.389551 71.445166,4.709294" fill="#e8eac8" stroke="#333" stroke-width=".2"/>
+<text x="24.321625" y="19.601727" font-size="2.7" text-anchor="middle">P10</text>
+<polygon points="74.159927,0.000000 74.159810,0.000422 74.163069,0.001748 74.164079,0.000000" fill="#c8eadd" stroke="#333" stroke-width=".2"/>
+<text x="74.162446" y="0.001085" font-size="2.7" text-anchor="middle">P12</text>
+<polygon points="60.213372,14.194366 14.439004,25.009088 19.454258,33.695764" fill="#c8dcea" stroke="#333" stroke-width=".2"/>
+<text x="43.118922" y="19.601727" font-size="2.7" text-anchor="middle">P13</text>
+<polygon points="6.776261,4.002260 6.778491,4.002766 6.778492,4.709366 71.445166,4.709294 71.472632,4.661723 41.570851,0.000000 2.807216,0.000000 0.231852,0.401579 4.752627,8.231791" fill="#e9c8ea" stroke="#333" stroke-width=".2"/>
+<text x="38.068872" y="4.332244" font-size="2.7" text-anchor="middle">P15</text>
+<polygon points="71.472632,4.661723 74.163069,0.001748 74.159810,0.000422 74.159927,0.000000 41.570851,0.000000" fill="#d7c8ea" stroke="#333" stroke-width=".2"/>
+<text x="64.672600" y="2.331735" font-size="2.7" text-anchor="middle">P22</text>
+<polygon points="-0.000000,-0.000000 0.231852,0.401579 2.807216,0.000000 0.832976,-0.000000" fill="#c8e5ea" stroke="#333" stroke-width=".2"/>
+<text x="0.817730" y="0.200789" font-size="2.7" text-anchor="middle">P28</text>
+</g>
+<g transform="translate(108,475)"><text x="0" y="-4" font-size="5">F28</text>
+<polygon points="10.841068,28.039866 16.542450,42.786198 33.084846,-0.000000 28.562588,0.000000 27.029850,0.000000" fill="#e8eac8" stroke="#333" stroke-width=".2"/>
+<text x="23.299895" y="14.019933" font-size="2.7" text-anchor="middle">P10</text>
+<polygon points="53.420473,16.973905 35.403742,-0.000000 33.084846,-0.000000 16.542450,42.786198 20.197007,52.238521" fill="#cdeac8" stroke="#333" stroke-width=".2"/>
+<text x="31.396845" y="29.880052" font-size="2.7" text-anchor="middle">P11</text>
+<polygon points="6.494296,16.797162 10.841068,28.039866 27.029850,0.000000 22.319295,0.000000" fill="#c8dcea" stroke="#333" stroke-width=".2"/>
+<text x="18.293868" y="8.398581" font-size="2.7" text-anchor="middle">P13</text>
+<polygon points="53.424303,16.971855 53.421662,16.969727 53.419017,16.972534 53.420473,16.973905 20.197007,52.238521 23.461521,60.682019" fill="#e9c8ea" stroke="#333" stroke-width=".2"/>
+<text x="39.072453" y="34.606213" font-size="2.7" text-anchor="middle">P15</text>
+<polygon points="3.212419,8.308757 6.494296,16.797162 22.319295,0.000000 15.806567,0.000000" fill="#eac8d0" stroke="#333" stroke-width=".2"/>
+<text x="7.673108" y="12.552959" font-size="2.7" text-anchor="middle">P16</text>
+<polygon points="-0.000000,-0.000000 3.212419,8.308757 15.806567,0.000000 6.931022,-0.000000" fill="#dfeac8" stroke="#333" stroke-width=".2"/>
+<text x="5.557851" y="4.154378" font-size="2.7" text-anchor="middle">P18</text>
+<polygon points="42.064764,6.275476 60.312755,7.689485 65.583967,0.000000 57.557824,0.000000 35.403742,-0.000000" fill="#c8eacb" stroke="#333" stroke-width=".2"/>
+<text x="51.083636" y="3.137738" font-size="2.7" text-anchor="middle">P19</text>
+<polygon points="42.064764,6.275476 48.101397,11.962703 56.089654,13.850020 60.312755,7.689485" fill="#eac8c8" stroke="#333" stroke-width=".2"/>
+<text x="52.340806" y="9.826094" font-size="2.7" text-anchor="middle">P24</text>
+<polygon points="50.936092,12.632432 49.937420,13.692455 52.687298,16.283167 54.421713,16.283162 56.089654,13.850020" fill="#d6eac8" stroke="#333" stroke-width=".2"/>
+<text x="53.325831" y="15.066591" font-size="2.7" text-anchor="middle">P26</text>
+<polygon points="52.687298,16.283167 53.419017,16.972534 53.421662,16.969727 53.424303,16.971855 23.461521,60.682019 23.650619,61.171112 54.421713,16.283162" fill="#c8e5ea" stroke="#333" stroke-width=".2"/>
+<text x="38.705100" y="38.827276" font-size="2.7" text-anchor="middle">P28</text>
+<polygon points="50.936092,12.632432 48.101397,11.962703 49.937420,13.692455" fill="#c8caea" stroke="#333" stroke-width=".2"/>
+<text x="49.905801" y="13.162443" font-size="2.7" text-anchor="middle">P29</text>
+</g>
+<g transform="translate(208,475)"><text x="0" y="-4" font-size="5">F29</text>
+<polygon points="-0.000000,-0.000000 65.583967,0.000000 23.650619,61.171112" fill="#eac8c8" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P01</text>
+</g>
+<g transform="translate(308,475)"><text x="0" y="-4" font-size="5">F30</text>
+<polygon points="-0.000000,0.000000 74.164079,0.000000 37.082039,54.094169" fill="#c8caea" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="27.047084" font-size="2.7" text-anchor="middle">P06</text>
+</g>
+<g transform="translate(408,475)"><text x="0" y="-4" font-size="5">F32</text>
+<polygon points="58.800807,5.120349 58.800807,0.000000 -0.000000,-0.000000 1.979683,5.120349 1.979683,5.120349" fill="#ead1c8" stroke="#333" stroke-width=".2"/>
+<text x="29.895324" y="2.560174" font-size="2.7" text-anchor="middle">P09</text>
+<polygon points="58.800807,3.265411 58.801036,3.265463 60.363409,0.000000 58.800807,0.000000" fill="#e8eac8" stroke="#333" stroke-width=".2"/>
+<text x="59.191521" y="1.632705" font-size="2.7" text-anchor="middle">P10</text>
+<polygon points="23.022445,38.692411 23.009353,38.678011 18.981697,49.095185 23.650619,61.171112 33.377744,46.981474 65.583967,-0.000000 65.580994,-0.000000" fill="#c8eadd" stroke="#333" stroke-width=".2"/>
+<text x="48.318271" y="19.339006" font-size="2.7" text-anchor="middle">P12</text>
+<polygon points="10.632505,27.500428 55.351152,5.120509 55.351114,5.120348 43.889113,5.120349 5.487554,14.193276" fill="#cec8ea" stroke="#333" stroke-width=".2"/>
+<text x="15.993720" y="20.846852" font-size="2.7" text-anchor="middle">P14</text>
+<polygon points="23.008580,38.680011 23.009353,38.678011 23.010700,38.679492 23.331065,38.411826 61.099400,4.074473 61.098882,4.073717 12.954953,28.167575 12.343719,28.983791" fill="#eadac8" stroke="#333" stroke-width=".2"/>
+<text x="42.437661" y="16.121024" font-size="2.7" text-anchor="middle">P17</text>
+<polygon points="23.008580,38.680011 12.343719,28.983791 12.686468,28.526099 10.634740,27.499310 10.632505,27.500428 18.981697,49.095185" fill="#c8eae6" stroke="#333" stroke-width=".2"/>
+<text x="15.378298" y="33.831901" font-size="2.7" text-anchor="middle">P20</text>
+<polygon points="5.487554,14.193276 43.889113,5.120349 1.979683,5.120349" fill="#c8d3ea" stroke="#333" stroke-width=".2"/>
+<text x="14.210976" y="9.656812" font-size="2.7" text-anchor="middle">P21</text>
+<polygon points="58.801036,3.265463 58.800807,3.265411 58.800807,3.753510 59.645095,4.801272 61.098882,4.073717 61.099400,4.074473 65.580994,-0.000000 60.363409,0.000000" fill="#d7c8ea" stroke="#333" stroke-width=".2"/>
+<text x="61.683692" y="1.632705" font-size="2.7" text-anchor="middle">P22</text>
+<polygon points="10.634740,27.499310 12.686468,28.526099 12.954953,28.167575 59.645095,4.801272 58.800807,3.753510 58.800807,5.120349 55.351114,5.120348 55.351152,5.120509" fill="#eae3c8" stroke="#333" stroke-width=".2"/>
+<text x="34.820840" y="16.309910" font-size="2.7" text-anchor="middle">P25</text>
+<polygon points="23.010700,38.679492 23.022445,38.692411 23.331065,38.411826" fill="#e0c8ea" stroke="#333" stroke-width=".2"/>
+<text x="23.177371" y="38.545659" font-size="2.7" text-anchor="middle">P30</text>
+</g>
+<g transform="translate(8,565)"><text x="0" y="-4" font-size="5">F36</text>
+<polygon points="0.000000,0.000000 65.583967,0.000000 23.650619,61.171112" fill="#c8caea" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P06</text>
+</g>
+<g transform="translate(108,565)"><text x="0" y="-4" font-size="5">F37</text>
+<polygon points="0.000000,0.000000 65.583967,0.000000 23.650619,61.171112" fill="#c8ead4" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P04</text>
+</g>
+<g transform="translate(208,565)"><text x="0" y="-4" font-size="5">F38</text>
+<polygon points="-0.000000,0.000000 74.164079,0.000000 37.082039,54.094169" fill="#e0c8ea" stroke="#333" stroke-width=".2"/>
+<text x="37.082039" y="27.047084" font-size="2.7" text-anchor="middle">P07</text>
+</g>
+<g transform="translate(308,565)"><text x="0" y="-4" font-size="5">F40</text>
+<polygon points="0.000000,0.000000 65.583967,0.000000 23.650619,61.171112" fill="#c8ead4" stroke="#333" stroke-width=".2"/>
+<text x="28.221301" y="30.585556" font-size="2.7" text-anchor="middle">P04</text>
+</g>
+</svg>

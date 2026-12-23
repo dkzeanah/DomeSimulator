@@ -50,8 +50,8 @@ def find_page(doc, opening: str | None) -> int | None:
     return None
 
 
-def main() -> int:
-    pdf = medialib.latest("the-40-hour-cabin-sample", ".pdf")
+def main(pdf: Path | None = None) -> int:
+    pdf = pdf or medialib.latest("the-40-hour-cabin-sample", ".pdf")
     if pdf is None:
         print("no sample PDF in the library")
         return 1
@@ -75,4 +75,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pdf', type=Path, help='An existing sample downloaded from the book store, when the local library is unavailable')
+    raise SystemExit(main(parser.parse_args().pdf))

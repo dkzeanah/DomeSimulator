@@ -31,6 +31,9 @@ from infill import solids as so
 
 from . import pieces as pc
 from .pieces import Piece
+from .cover import CoverOptions
+
+COVER = CoverOptions(covered_faces=34,seam_allowance_in=.25,hem_allowance_in=1,grouping='large')
 
 ZOME_AT = np.array([640.0, 0.0, 0.0])
 FOUNDATION_JIG_AT = np.array([0.0, -600.0, 0.0])
@@ -65,6 +68,8 @@ LAYERS: tuple[tuple[str, str, str, bool], ...] = (
     ("foundation_jig", "Foundation: layout jig", "foundation", True),
     ("dome", "Dome: wedge members", "dome", True),
     ("dome_skin", "Dome: skin", "dome", False),
+    ("dome_cover", "Cover: grow-room cloth study", "dome", True),
+    ("cloth_pattern", "Cloth: flat cutting pattern + roll bounds", "cloth", True),
     ("dome_jig", "Dome: panel jig", "dome", True),
     ("zome", "Zome: wedge sticks", "zome", True),
     ("zome_skin", "Zome: skin", "zome", False),
@@ -146,7 +151,7 @@ def foundation_jig() -> list[Piece]:
         a0, a1 = corners[i], corners[(i + 2) % n]
         b0, b1 = corners[(i + 1) % n], corners[(i + 4) % n]
         d1, d2 = a1 - a0, b1 - b0
-        t = np.cross(b0[:2] - a0[:2], d2[:2]) / np.cross(d1[:2], d2[:2])
+        t = np.cross(b0-a0,d2)[2] / np.cross(d1,d2)[2]
         stars.append(a0 + d1 * t)
     out = []
     for k, p in enumerate(corners + stars):
@@ -196,6 +201,25 @@ def dome_skin() -> list[Piece]:
         sol = pc.from_rings(list(tri), list(tri + face.normal * 0.25), "skin")
         out.append(Piece(f"DS{k + 1:02d}", "dome_skin", f"skin panel {k + 1}", sol, SKIN, "skin"))
     return out
+
+
+def cover_plan():
+    from .cover import plan
+    return plan(COVER)
+
+
+@lru_cache(maxsize=12)
+def _cover_pieces(options):
+    from .cover import plan,world_pieces
+    return world_pieces(plan(options),foundation_top())
+
+
+def dome_cover():
+    return [copy.copy(p) for p in _cover_pieces(COVER)[0]]
+
+
+def cloth_pattern():
+    return [copy.copy(p) for p in _cover_pieces(COVER)[1]]
 
 
 def dome_jig() -> list[Piece]:
@@ -329,6 +353,7 @@ def person(at=(200.0, -300.0)) -> list[Piece]:
 
 BUILDERS = {"foundation": foundation, "foundation_deck": foundation_deck, "foundation_jig": foundation_jig,
             "dome": dome, "dome_skin": dome_skin, "dome_jig": dome_jig,
+            "dome_cover": dome_cover,"cloth_pattern":cloth_pattern,
             "zome": zome, "zome_skin": zome_skin, "zome_jig": zome_jig,
             "alt_dome": alt_dome, "alt_keys": alt_keys,
             "mine": lambda: [], "person": person}
@@ -362,6 +387,8 @@ def foundation_facts() -> dict:
 
 
 def validate_structures() -> None:
+    from .cover import verify
+    verify(cover_plan())
     layers = build_all()
     assert len(layers["dome"]) == len(dome_model().members)
     assert len(layers["zome"]) == sum(len(p.sticks) for p in zome_model().panels)

@@ -37,6 +37,9 @@ LEGEND: tuple[tuple[str, str], ...] = (
     ("P", "skins on / off"),
     ("T", "jigs on / off"),
     ("B", "cut list to the library"),
+    ("H", "cloth cutting area beside the dome"),
+    ("C", "cloth target 37 / 36 / 35 / 34 faces"),
+    ("Ctrl+E", "export cloth pattern and fit report"),
     ("F12", "screenshot"),
     ("F2", "readouts on / off"),
     ("Esc", "free the mouse; again to quit"),
@@ -76,7 +79,7 @@ def legend_surface():
 
 
 class App:
-    def __init__(self) -> None:
+    def __init__(self,view='overview',cover_options=None) -> None:
         import moderngl
         import pygame
 
@@ -94,18 +97,23 @@ class App:
         self.world = World()
         if self.world.doc.load():
             self.world.message = f"opened your saved world ({len(self.world.doc.ops)} edits)"
+        if cover_options is not None:
+            st.COVER=cover_options
+            self.world.doc.base.update({k:st.BUILDERS[k]() for k in ('dome_cover','cloth_pattern')})
+            self.world.doc.replay()
         self.sphere_r = float(st.dome_model().topology.sphere_radius_in)
         self.reset_camera()
+        if view!='overview':_aim(self.cam,*VIEWS[view])
         self.zoom = 0
         self.jig_view = 0
         self.clock = pygame.time.Clock()
         self.dirty = True
-        self.show_help = True              # the controls legend stays on screen; F1 hides it
+        self.show_help = view!='cover'      # F1 always opens the full legend
         self._legend_size = None
         self._errors: set[str] = set()
         self.show_hud = True
         self.running = True
-        self._capture(True)
+        self._capture(view!='cover')
         print(HELP)
 
     # -- the originals' camera -------------------------------------------
@@ -195,6 +203,14 @@ class App:
             self._toggle(("foundation_jig", "dome_jig", "zome_jig"))
         elif k == pygame.K_b:
             w.message = f"cut list: {w.doc.export_cut_list()}"
+        elif k == pygame.K_h and not ctrl:
+            _aim(self.cam,*VIEWS['cover']);self.cam.fly_mode=True
+            w.message='Cloth study: roll bounds and templates beside the unchanged wedge dome.'
+        elif k == pygame.K_c and not ctrl:
+            w.next_cover()
+        elif k == pygame.K_e and ctrl:
+            from .cover import export
+            target=export(st.cover_plan());w.message=f'Cloth pattern and fit report: {target.parent.name}'
         elif k == pygame.K_n and not ctrl:
             w.next_band()
         elif k == pygame.K_m and not ctrl:

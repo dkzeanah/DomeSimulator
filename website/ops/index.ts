@@ -9,10 +9,10 @@
 interface Env { SITE: string; OPS_TOKEN: string; MAILER_TOKEN?: string; EMAIL?: SendEmail }
 
 interface Outgoing {
-  id: number; to: string; subject: string; html: string; text: string;
+  id: number; kind: string; to: string; subject: string; html: string; text: string;
   from: string; replyTo: string | null; archiveBcc: string | null; headers: Record<string, string>;
 }
-type Result = { id: number; status: "sent" | "failed" | "bounced" | "retry"; messageId?: string; error?: string };
+type Result = { id: number; status: "sent" | "failed" | "bounced" | "retry" | "cancelled"; messageId?: string; error?: string };
 
 /** "Name <a@b.c>" -> { name, email } */
 function address(s: string) {
@@ -25,6 +25,15 @@ const PERMANENT = ["E_VALIDATION_ERROR", "E_FIELD_MISSING", "E_TOO_MANY_RECIPIEN
 const STOP_FOR_NOW = ["E_RATE_LIMIT_EXCEEDED", "E_DAILY_LIMIT_EXCEEDED", "E_SENDER_NOT_VERIFIED", "E_SENDER_DOMAIN_NOT_AVAILABLE"];
 
 async function sendOne(env: Env, m: Outgoing): Promise<Result> {
+  if (m.kind === 'campaign' || m.kind === 'sequence') {
+    try {
+      const r = await fetch(`${env.SITE}/api/mailer/marketing`, { method: 'POST', headers: {
+        Authorization: `Bearer ${env.MAILER_TOKEN}`, 'Content-Type': 'application/json',
+      }, body: JSON.stringify({ id: m.id }) });
+      if (!r.ok) return { id: m.id, status: 'retry', error: `Marketing delivery answered ${r.status}` };
+      return { ...(await r.json() as Omit<Result, 'id'>), id: m.id };
+    } catch { return { id: m.id, status: 'retry', error: 'Marketing delivery temporarily unavailable' }; }
+  }
   const message = (headers: Record<string, string>) => ({
     to: m.to, from: address(m.from), subject: m.subject, html: m.html, text: m.text,
     ...(m.replyTo ? { replyTo: m.replyTo } : {}),
@@ -61,6 +70,7 @@ async function deliver(env: Env) {
   for (const m of messages) {
     if (stopped) { results.push({ id: m.id, status: "retry", error: stopped }); continue; }
     const r = await sendOne(env, m);
+    if (m.kind === 'campaign' || m.kind === 'sequence') await new Promise(resolve => setTimeout(resolve, 600));
     if (r.status === "retry" && STOP_FOR_NOW.some((c) => r.error?.startsWith(c))) stopped = r.error!;
     results.push(r);
   }

@@ -58,7 +58,7 @@ export default function Buy({ product, cta }: { product: Product; cta?: string }
       setBusy(false);
     }
   }
-  if (mode === null) return <p className="text-sm muted">The shop opens soon. Get the free sample and you will hear first.</p>;
+  // Gift redemption works even before paid checkout opens.
   return (
     <form onSubmit={buy} className="grid gap-3 relative text-sm">
       {product.prices.length > 1 && !promo && (
@@ -91,13 +91,15 @@ export default function Buy({ product, cta }: { product: Product; cta?: string }
           </div>
           <ErrorLine error={promoError} />
         </div>
-      ) : <button type="button" className="text-xs underline underline-offset-4 justify-self-start" onClick={() => setPromoOpen(true)}>Have a promo code?</button>)}
+      ) : <button type="button" className="text-xs underline underline-offset-4 justify-self-start" onClick={() => setPromoOpen(true)}>Have an owner or promo code?</button>)}
       <input className="field" type="email" required placeholder="Email for the receipt" value={email} onChange={(e) => setEmail(e.target.value)} />
       <Honeypot value={trap} onChange={setTrap} />
       {product.kind === "physical" && product.shipsNote && <p className="text-xs muted">{product.shipsNote}</p>}
-      <button className="btn" disabled={busy || mode === undefined}>
-        {busy ? "Opening checkout..." : `${cta || (product.status === "preorder" ? "Pre-order" : "Buy")}, ${money(price.amountCents, price.currency)}`}
+      <button className="btn" disabled={busy || mode === undefined || (mode === null && price.amountCents > 0)}>
+        {busy ? "Opening your book..." : price.amountCents === 0 ? "Claim my free book" : `${cta || (product.status === "preorder" ? "Pre-order" : "Buy")}, ${money(price.amountCents, price.currency)}`}
       </button>
+      {price.amountCents === 0 && <p className="text-xs muted">Your gift includes the complete download and receipt. No card is needed.</p>}
+      {mode === null && price.amountCents > 0 && <p className="text-xs muted">Paid checkout opens soon. Owner codes can be redeemed now.</p>}
       {mode === "test" && <p className="text-xs muted">Test checkout: no card is charged.</p>}
       {me?.role === "admin" && (product.kind === "digital" || product.kind === "tool") && (
         <div className="panel-2 p-3 grid gap-1.5">

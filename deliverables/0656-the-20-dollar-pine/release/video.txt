@@ -1,0 +1,2 @@
+landscape: C:\Users\Don\Desktop\DomeSim\deliverables\0656-the-20-dollar-pine\the-20-dollar-pine.mp4
+portrait:  C:\Users\Don\Desktop\DomeSim\deliverables\0656-the-20-dollar-pine\the-20-dollar-pine-vertical.mp4

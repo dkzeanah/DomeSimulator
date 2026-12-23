@@ -155,15 +155,20 @@ class Document:
 
     # -- keeping it ----------------------------------------------------------
     def save(self, path: Path = SAVE) -> Path:
+        from dataclasses import asdict
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"schema": 1, "ops": self.ops, "visible": self.visible,
-                                    "locked": self.locked, "active": self.active}, indent=1), encoding="utf-8")
+                                    "locked": self.locked, "active": self.active,"cover":asdict(st.COVER)}, indent=1), encoding="utf-8")
         return path
 
     def load(self, path: Path = SAVE) -> bool:
         if not path.is_file():
             return False
         data = json.loads(path.read_text(encoding="utf-8"))
+        if 'cover' in data:
+            from .cover import CoverOptions
+            st.COVER=CoverOptions(**data['cover'])
+            self.base.update({k:st.BUILDERS[k]() for k in ('dome_cover','cloth_pattern')})
         self.ops = list(data.get("ops", []))
         self.visible.update(data.get("visible", {}))
         self.locked.update(data.get("locked", {}))

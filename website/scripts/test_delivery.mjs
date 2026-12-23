@@ -43,7 +43,9 @@ try {
     return {response,data:async()=>response.json()};
   }
   const slug='my-own-home-my-own-dome';
-  sqlite.prepare("UPDATE products SET status='live',ships_note=NULL WHERE slug=?").run(slug);
+  // An explicit released digital fixture: the real kids product later became a print waitlist.
+  sqlite.prepare("UPDATE products SET kind='digital',file_key='fixture-book.pdf',status='live',ships_note=NULL WHERE slug=?").run(slug);
+  sqlite.prepare("UPDATE prices SET active=1 WHERE product=? AND key='standard'").run(slug);
   let r=await call('POST','/checkout',{product:slug,email:'buyer@example.test'});
   check(r.response.status===503 && sqlite.prepare('SELECT COUNT(*) n FROM orders').get().n===0,'missing PDF blocks checkout before creating an order');
   available=true;

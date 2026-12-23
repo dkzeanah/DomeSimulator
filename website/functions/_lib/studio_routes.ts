@@ -78,9 +78,9 @@ api.post("/promo/check", async (ctx) => {
 });
 
 api.get("/admin/promos", async (ctx) => {
-  requireAdmin(ctx);
-  const promos = (await ctx.env.DB.prepare("SELECT * FROM promo_codes ORDER BY created_at DESC").all<Promo>()).results;
-  const gated = (await ctx.env.DB.prepare("SELECT product, key, label, amount_cents FROM prices WHERE gated = 1 AND active = 1 ORDER BY product").all()).results;
+  const u = requireAdmin(ctx);
+  const promos = (await ctx.env.DB.prepare("SELECT * FROM promo_codes WHERE price_key != 'gift' OR ?=1 ORDER BY created_at DESC").bind(u.role === 'admin' ? 1 : 0).all<Promo>()).results;
+  const gated = (await ctx.env.DB.prepare("SELECT product, key, label, amount_cents FROM prices WHERE gated = 1 AND active = 1 AND (key != 'gift' OR ?=1) ORDER BY product").bind(u.role === 'admin' ? 1 : 0).all()).results;
   return json({ promos, gated });
 });
 
@@ -89,6 +89,7 @@ api.post("/admin/promos", async (ctx) => {
   const b = await body(ctx);
   const product = text(b, "product", { max: 80, required: true })!;
   const key = text(b, "priceKey", { max: 40 }) || "friend";
+  if (key === 'gift') requireOwner(ctx);
   if (!(await ctx.env.DB.prepare("SELECT 1 FROM prices WHERE product = ? AND key = ? AND gated = 1").bind(product, key).first())) {
     throw new HttpError(400, "A promo code unlocks a friend (gated) price, and that product has none with that key.");
   }
@@ -106,6 +107,8 @@ api.post("/admin/promos", async (ctx) => {
 
 api.patch("/admin/promos/:code", async (ctx) => {
   requireAdmin(ctx);
+  const promo = await ctx.env.DB.prepare('SELECT price_key FROM promo_codes WHERE code=?').bind(ctx.params.code).first<{ price_key: string }>();
+  if (promo?.price_key === 'gift') requireOwner(ctx);
   const active = (await body(ctx)).active === false ? 0 : 1;
   const r = await ctx.env.DB.prepare("UPDATE promo_codes SET active = ? WHERE code = ?").bind(active, ctx.params.code).run();
   if (!r.meta.changes) throw new HttpError(404, "No such code.");

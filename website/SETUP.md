@@ -35,9 +35,12 @@ The steps below are what the script does, by hand.
 | The pages and pictures | Cloudflare Pages | fast everywhere, free |
 | Emails, accounts, orders, pads, backers, plaques | Cloudflare D1 (a database) | free tier, backed up by Cloudflare |
 | The book PDFs | Cloudflare R2 (file storage) | the full book is 74 MB, too big for Pages; the sample has to stay behind the email form |
-| Email: the list, campaigns, the queue | D1, on this site | your own mail program on a rented server delivers it |
+| Email: the list, campaigns, the queue | D1, on this site | the ops Worker sends account mail through Cloudflare; promotional sending uses the optional Resend connection |
 | Taking card payments | Stripe | the card never touches this site |
 | The numbers on every page | `src/generated/facts.json` | written by `npm run facts` from the project's own models -- never typed |
+
+The private inbox, campaign console, free-book codes and Book Studio are documented
+in [OWNER_APPS.md](OWNER_APPS.md), including preview status and live activation.
 
 ## 1. Try it on this computer first
 

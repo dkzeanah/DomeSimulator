@@ -77,7 +77,7 @@ py -3.12 -m film make world_chatgpt
 py -3.12 -m film make why
 # harvest: Two Trees, All at Once; about 8 min; made before: 0064 (2026-09-11), 0065 (2026-09-12), 0069 (2026-09-12), 0104 (2026-09-13)
 py -3.12 -m film make harvest
-# pine_value: The $20 Pine; about 8 min; made before: 0071 (2026-09-12), 0079 (2026-09-12), 0106 (2026-09-13)
+# pine_value: The $20 Pine; about 8 min; made before: 0071 (2026-09-12), 0079 (2026-09-12), 0106 (2026-09-13), 0656 (2026-12-19), 0657 (2026-12-19)
 py -3.12 -m film make pine_value
 # why_build: Why Build This Way; about 9 min; made before: 0068 (2026-09-12), 0105 (2026-09-13)
 py -3.12 -m film make why_build

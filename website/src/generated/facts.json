@@ -836,11 +836,53 @@
               "title": "Every Piece, Numbered"
             }
           ]
+        },
+        {
+          "number": 16,
+          "title": "The Wedge as a Structural Member",
+          "chapters": [
+            {
+              "number": 88,
+              "title": "Why a Two-Frequency Dome"
+            },
+            {
+              "number": 89,
+              "title": "Area Was Never the Argument"
+            },
+            {
+              "number": 90,
+              "title": "Follow the Grain"
+            },
+            {
+              "number": 91,
+              "title": "The Wedges Supply Material; the Connections Make the Structure"
+            },
+            {
+              "number": 92,
+              "title": "Mirror the Wedge, Reverse the Taper"
+            },
+            {
+              "number": 93,
+              "title": "What the Shape Wants to Become"
+            },
+            {
+              "number": 94,
+              "title": "Standardize the Node, Not the Tree"
+            },
+            {
+              "number": 95,
+              "title": "Keep the Point, or Cut It Off"
+            },
+            {
+              "number": 96,
+              "title": "A Second Moment Is Not a Load"
+            }
+          ]
         }
       ],
-      "chapters": 87,
-      "figures": 286,
-      "pages": 478,
+      "chapters": 96,
+      "figures": 0,
+      "pages": null,
       "numbers": {
         "members": "120",
         "panels": "40",
@@ -855,9 +897,9 @@
         "styles": "12",
         "styleLowUsd": "1,116",
         "styleHighUsd": "11,842",
-        "shells": "32,105,299,968",
+        "shells": "71,484,456,960",
         "items": "39",
-        "combos": "120"
+        "combos": "144"
       }
     },
     "paperback": {
@@ -1112,7 +1154,7 @@
       }
     },
     "sample": {
-      "pages": 26,
+      "pages": null,
       "front": [
         "Forty Hours"
       ],
@@ -1134,7 +1176,7 @@
           "title": "Stop Squaring. Start Splitting."
         }
       ],
-      "ofChapters": 87
+      "ofChapters": 96
     },
     "sources": {
       "digital": "wedge_book.outline.BOOK, wedge_book.tokens, wedge_book.paper.used_keys()",
