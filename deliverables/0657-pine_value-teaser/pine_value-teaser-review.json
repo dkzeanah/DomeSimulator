@@ -1,0 +1,83 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-19T12:54:03.942909+00:00",
+  "lesson": "teaser_pine_value",
+  "title": "The $20 Pine: the teaser",
+  "chapters": [
+    {
+      "slug": "question",
+      "title": "THE TWENTY-DOLLAR PINE",
+      "narration": [
+        "What is one pine tree worth? On the stump, about 24 dollars."
+      ],
+      "start": 0.0,
+      "end": 5.792
+    },
+    {
+      "slug": "firewood",
+      "title": "Burned, it is heat",
+      "narration": [
+        "Burned, about 113 dollars."
+      ],
+      "start": 5.792,
+      "end": 9.856
+    },
+    {
+      "slug": "lumber",
+      "title": "Priced as lumber",
+      "narration": [
+        "Sawn into lumber, about 398."
+      ],
+      "start": 9.856,
+      "end": 14.136
+    },
+    {
+      "slug": "use_value",
+      "title": "Built, it replaces framing",
+      "narration": [
+        "Split into a dome's frame, it stands in for 2,400 dollars of framing."
+      ],
+      "start": 14.136,
+      "end": 20.528
+    },
+    {
+      "slug": "ladder",
+      "title": "The ladder",
+      "narration": [
+        "Same tree. Every rung."
+      ],
+      "start": 20.528,
+      "end": 23.927999999999997
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "The full film works every number on screen. It is linked below."
+      ],
+      "start": 23.927999999999997,
+      "end": 28.855999999999998
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Where would you build one? Tell me, and send this to one person who should see it."
+      ],
+      "start": 28.855999999999998,
+      "end": 34.888
+    }
+  ],
+  "render_config": {
+    "orientation": "portrait",
+    "size": "1080x1920",
+    "fps": 30,
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "+8%",
+    "voice_pitch": "-2Hz",
+    "voice_volume": "+0%",
+    "video_encoder": "libx264",
+    "video_preset": "medium",
+    "no_narration": false
+  }
+}

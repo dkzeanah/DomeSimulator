@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "voice_profile": "en-US-AndrewMultilingualNeural",
+  "track": "C:\\Users\\Don\\Desktop\\DomeSim\\deliverables\\0657-pine_value-teaser\\pine_value-teaser-narration.m4a",
+  "clips": [
+    "C:\\Users\\Don\\Desktop\\DomeSim\\deliverables\\0657-pine_value-teaser\\pine_value-teaser-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-989e930106\\chapter_01.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSim\\deliverables\\0657-pine_value-teaser\\pine_value-teaser-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-989e930106\\chapter_02.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSim\\deliverables\\0657-pine_value-teaser\\pine_value-teaser-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-989e930106\\chapter_03.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSim\\deliverables\\0657-pine_value-teaser\\pine_value-teaser-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-989e930106\\chapter_04.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSim\\deliverables\\0657-pine_value-teaser\\pine_value-teaser-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-989e930106\\chapter_05.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSim\\deliverables\\0657-pine_value-teaser\\pine_value-teaser-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-989e930106\\chapter_06.mp3",
+    "C:\\Users\\Don\\Desktop\\DomeSim\\deliverables\\0657-pine_value-teaser\\pine_value-teaser-voice-en-US-AndrewMultilingualNeural-8-2Hz-0-989e930106\\chapter_07.mp3"
+  ],
+  "chapter_durations": [
+    5.792,
+    4.064,
+    4.279999999999999,
+    6.3919999999999995,
+    3.4,
+    4.928,
+    6.031999999999999
+  ],
+  "speech_durations": [
+    4.392,
+    2.664,
+    2.88,
+    4.992,
+    1.944,
+    3.528,
+    4.632
+  ],
+  "chapter_starts": [
+    0.0,
+    5.792,
+    9.856,
+    14.136,
+    20.528,
+    23.927999999999997,
+    28.855999999999998
+  ],
+  "speech_delay": 0.55,
+  "review_words_sha256": "d04d727ba11bc68b980f9c977114c6baa86587a8bba19b20467903b1fd87b197"
+}

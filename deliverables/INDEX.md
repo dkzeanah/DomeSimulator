@@ -1,9 +1,33 @@
 # The library
 
-635 outputs of 420 concepts, 36.76 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+659 outputs of 433 concepts, 37.06 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
+| 0660 | [cap-cover-six-gores-patch-ring](0660-cap-cover-six-gores-patch-ring-v3/00-cloth-layout.pdf) | v3 | 2026-12-20 | document | 0.5 MB |
+| 0659 | [cap-cover-six-gores-patch-ring](0659-cap-cover-six-gores-patch-ring-v2/00-cloth-layout.pdf) | v2 | 2026-12-20 | document | 0.5 MB |
+| 0658 | [cap-cover-six-gores-patch-ring](0658-cap-cover-six-gores-patch-ring/00-cloth-layout.pdf) | v1 | 2026-12-20 | document | 0.5 MB |
+| 0657 | [pine_value-teaser](0657-pine_value-teaser/pine_value-teaser.mp4) | v1 | 2026-12-19 | video | 16.0 MB |
+| 0656 | [the-20-dollar-pine](0656-the-20-dollar-pine/the-20-dollar-pine.mp4) | v1 | 2026-12-19 | video | 249.5 MB |
+| 0655 | [duck-cloth-cover-layout](0655-duck-cloth-cover-layout-v7/cut-coordinates.csv) | v7 | 2026-12-10 | image | 0.1 MB |
+| 0654 | [duck-cloth-cover-layout](0654-duck-cloth-cover-layout-v6/cut-coordinates.csv) | v6 | 2026-12-10 | image | 0.1 MB |
+| 0653 | [large-panel-cover-world](0653-large-panel-cover-world-v2/large-panel-cover-world-v2.png) | v2 | 2026-12-10 | image | 1.7 MB |
+| 0652 | [large-panel-cover-world](0652-large-panel-cover-world/assembly-map.png) | v1 | 2026-12-10 | image | 1.9 MB |
+| 0651 | [duck-cloth-cover-layout](0651-duck-cloth-cover-layout-v5/cut-coordinates.csv) | v5 | 2026-12-10 | image | 0.3 MB |
+| 0650 | [duck-cloth-cover-layout](0650-duck-cloth-cover-layout-v4/cut-coordinates.csv) | v4 | 2026-12-10 | image | 0.3 MB |
+| 0649 | [optimized-cover-assembly](0649-optimized-cover-assembly/optimized-cover-assembly.png) | v1 | 2026-12-10 | image | 0.1 MB |
+| 0648 | [duck-cloth-cover-layout](0648-duck-cloth-cover-layout-v3/cut-coordinates.csv) | v3 | 2026-12-10 | image | 0.4 MB |
+| 0647 | [optimized-cover-pattern-check](0647-optimized-cover-pattern-check/assembly-map.png) | v1 | 2026-12-10 | image | 0.2 MB |
+| 0646 | [optimized-cover-world](0646-optimized-cover-world/optimized-cover-world.png) | v1 | 2026-12-10 | image | 1.7 MB |
+| 0645 | [duck-cloth-cover-layout](0645-duck-cloth-cover-layout-v2/cut-coordinates.csv) | v2 | 2026-12-10 | image | 0.4 MB |
+| 0644 | [duck-cloth-cover-world](0644-duck-cloth-cover-world/duck-cloth-cover-world-v2.png) | v1 | 2026-12-10 | image | 1.7 MB |
+| 0643 | [duck-cloth-cover-layout](0643-duck-cloth-cover-layout/cover-world.png) | v1 | 2026-12-10 | image | 1.8 MB |
+| 0642 | [cloud-studio-linux-proof](0642-cloud-studio-linux-proof/cloud-studio-linux-proof.pdf) | v1 | 2026-12-09 | document | 6.0 MB |
+| 0641 | [my-own-home-my-own-dome-layout](0641-my-own-home-my-own-dome-layout/my-own-home-my-own-dome-layout.pdf) | v1 | 2026-12-09 | document | 6.1 MB |
+| 0640 | [master-edition-loom-by-level](0640-master-edition-loom-by-level) | v1 | 2026-11-16 | empty | 0.0 MB |
+| 0639 | [duck-cloth-jacket-original-cut-72](0639-duck-cloth-jacket-original-cut-72/00-whole-roll.png) | v1 | 2026-12-14 | image | 3.6 MB |
+| 0638 | [duck-cloth-jacket-owner-cut](0638-duck-cloth-jacket-owner-cut-v2/00-whole-roll.png) | v2 | 2026-12-14 | image | 2.8 MB |
+| 0637 | [duck-cloth-jacket-owner-cut](0637-duck-cloth-jacket-owner-cut/owner-cut-bare-frame.png) | v1 | 2026-12-14 | image | 0.8 MB |
 | 0636 | [web-the-pumpkin-suit-teaser](0636-web-the-pumpkin-suit-teaser/web-the-pumpkin-suit-teaser.mp4) | v1 | 2026-12-14 | video | 51.8 MB |
 | 0635 | [web-the-pumpkin-suit](0635-web-the-pumpkin-suit/web-the-pumpkin-suit.mp4) | v1 | 2026-12-14 | video | 485.8 MB |
 | 0634 | [duck-cloth-jacket-patterns](0634-duck-cloth-jacket-patterns/pattern-A.svg) | v1 | 2026-12-14 | image | 0.0 MB |

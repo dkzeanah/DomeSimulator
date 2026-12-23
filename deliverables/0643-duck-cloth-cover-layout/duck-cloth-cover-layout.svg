@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="300" viewBox="-12 -28 1451.148553 137.000000">
+<rect x="-12" y="-28" width="100%" height="100%" fill="white"/>
+<text x="0" y="-14" font-size="8">37/40 faces; cover R=120 in; 1 drawing unit = 1 inch</text>
+<rect x="0" y="0" width="1080.0" height="72.0" fill="#edf4ec" stroke="black" stroke-width=".5"/>
+<polygon points="101.199782,0.000000 67.672848,70.073343 0.000000,70.073343 24.803669,5.919926" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="99.051800,2.172443 67.042737,69.073343 1.458770,69.073343 25.109389,7.902231" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="48.16567" y="37.05534" text-anchor="middle" font-size="3">P01 F31+F29</text>
+<path d="M 67.0427369922797,69.0733428705723 L 25.109389182724463,7.902231196152119" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="66.889601,72.000000 100.416534,1.926657 168.089383,1.926657 143.285713,66.080075" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="69.037583,69.827557 101.046646,2.926657 166.630612,2.926657 142.979993,64.097769" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="119.92371" y="34.94466" text-anchor="middle" font-size="3">P02 F39+F37</text>
+<path d="M 101.04664555459566,2.926657252044407 L 142.97999314455927,64.09776907699664" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="140.591866,72.000000 174.118800,1.926657 241.791648,1.926657 216.987979,66.080075" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="142.739848,69.827557 174.748911,2.926657 240.332878,2.926657 216.682259,64.097769" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="193.62597" y="34.94466" text-anchor="middle" font-size="3">P03 F27+F25</text>
+<path d="M 174.74891131877496,2.9266572520444214 L 216.68225890873856,64.09776907699664" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="214.294132,72.000000 247.821066,1.926657 315.493914,1.926657 290.690244,66.080075" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="216.442114,69.827557 248.451177,2.926657 314.035144,2.926657 290.384525,64.097769" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="267.32824" y="34.94466" text-anchor="middle" font-size="3">P04 F23+F21</text>
+<path d="M 248.45117708295425,2.9266572520444214 L 290.38452467291785,64.09776907699664" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="287.996398,72.000000 321.024965,2.968274 389.769953,2.968274 365.399163,66.002069" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="289.646013,70.869174 321.655077,3.968274 387.239044,3.968274 363.588424,65.139385" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="340.53214" y="35.98628" text-anchor="middle" font-size="3">P05 F16+F14</text>
+<path d="M 321.65507662748576,3.9682735284005073 L 363.58842407105493,65.13938545370742" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="362.667995,72.000000 395.696562,2.968273 463.369410,2.968273 438.965507,66.087715" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="364.317610,70.869174 396.326673,3.968273 461.910640,3.968273 438.260021,65.139385" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="415.20374" y="35.98628" text-anchor="middle" font-size="3">P06 F20+F17</text>
+<path d="M 396.3266733168415,3.9682734478486736 L 438.2600209068051,65.13938527280091" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="436.275316,72.000000 469.303884,2.968273 536.976732,2.968273 512.572829,66.087715" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="437.924932,70.869174 469.933995,3.968273 535.517962,3.968273 511.867343,65.139385" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="488.81106" y="35.98628" text-anchor="middle" font-size="3">P07 F12+F09</text>
+<path d="M 511.86734250961615,65.1393852728009 L 469.93399491965255,3.968273447848695" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="509.882638,72.000000 542.911205,2.968273 610.584054,2.968273 586.180150,66.087715" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="511.532253,70.869174 543.541317,3.968273 609.125283,3.968273 585.474664,65.139385" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="562.41838" y="35.98628" text-anchor="middle" font-size="3">P08 F04+F01</text>
+<path d="M 585.4746641124273,65.13938527280092 L 543.5413165224637,3.968273447848702" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="583.489959,72.000000 616.518527,2.968273 684.191375,2.968273 659.787472,66.087715" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="585.139575,70.869174 617.148638,3.968273 682.732605,3.968273 659.081986,65.139385" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="636.02570" y="35.98628" text-anchor="middle" font-size="3">P09 F08+F05</text>
+<path d="M 659.0819857152384,65.13938527280092 L 617.1486381252747,3.9682734478487234" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="656.844536,70.414355 696.809065,14.575959 764.615144,0.000000 735.087253,72.000000" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="660.680105,68.491675 698.850564,15.159951 762.969783,1.376540 734.828959,69.994355" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="714.33235" y="38.75563" text-anchor="middle" font-size="3">P10 F36+F30</text>
+<path d="M 698.8505640076742,15.159951213949192 L 734.8289588917054,69.9943548400484" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="735.862570,70.438921 776.068283,14.263541 842.421023,0.000000 812.893132,72.000000" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="738.485984,68.491675 776.656443,15.159951 840.775663,1.376540 812.634838,69.994355" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="792.13823" y="38.75563" text-anchor="middle" font-size="3">P11 F28+F22</text>
+<path d="M 776.6564433688052,15.15995121394917 L 812.6348382528365,69.99435484004839" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="813.668449,70.438921 853.874163,14.263541 920.226902,0.000000 890.699012,72.000000" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="816.291864,68.491675 854.462323,15.159951 918.581542,1.376540 890.440718,69.994355" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="869.94411" y="38.75563" text-anchor="middle" font-size="3">P12 F24+F38</text>
+<path d="M 854.4623227299363,15.159951213949203 L 890.4407176139675,69.9943548400484" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="891.474329,70.438921 931.680042,14.263541 998.032782,0.000000 968.504891,72.000000" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="894.097743,68.491675 932.268202,15.159951 996.387421,1.376540 968.246597,69.994355" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="947.74999" y="38.75563" text-anchor="middle" font-size="3">P13 F32+F26</text>
+<path d="M 932.2682020910675,15.159951213949189 L 968.2465969750988,69.99435484004839" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="968.639994,72.000000 1006.779437,16.363323 1074.276265,0.416499 1046.599898,72.000000" fill="#f3dc9e" stroke="#222" stroke-width=".25"/>
+<polygon points="971.750311,71.000000 1008.832350,16.905831 1072.659133,1.826094 1045.914389,71.000000" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="1024.78905" y="40.18298" text-anchor="middle" font-size="3">P14 F15+F18</text>
+<path d="M 1008.8323498860801,16.90583123320475 L 1045.9143894052606,70.99999972260092" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="1151.157783,0.416499 1123.481416,72.000000 1046.733916,72.000000 1085.107666,16.021522" fill="#efb1a6" stroke="#222" stroke-width=".25"/>
+<polygon points="1149.540651,1.826094 1122.795907,71.000000 1048.631828,71.000000 1085.713868,16.905831" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="1101.67056" y="40.18298" text-anchor="middle" font-size="3">P15 F02+F19</text>
+<path d="M 1085.7138675840893,16.905831321295153 L 1122.7959069870628,70.99999989035231" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="1123.615433,72.000000 1161.989183,16.021522 1228.039300,0.416499 1200.362934,72.000000" fill="#efb1a6" stroke="#222" stroke-width=".25"/>
+<polygon points="1125.513346,71.000000 1162.595385,16.905831 1226.422168,1.826094 1199.677425,71.000000" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="1178.55208" y="40.18298" text-anchor="middle" font-size="3">P16 F03+F06</text>
+<path d="M 1162.5953851109264,16.905831237557024 L 1199.677424630107,70.99999972695319" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="1200.496951,72.000000 1238.870701,16.021522 1304.920818,0.416499 1277.244451,72.000000" fill="#efb1a6" stroke="#222" stroke-width=".25"/>
+<polygon points="1202.394864,71.000000 1239.476903,16.905831 1303.303686,1.826094 1276.558942,71.000000" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="1255.43360" y="40.18298" text-anchor="middle" font-size="3">P17 F07+F10</text>
+<path d="M 1239.476902692263,16.90583123755703 L 1276.5589422114435,70.99999972695319" fill="none" stroke="#227789" stroke-dasharray="2 1" stroke-width=".3"/>
+<polygon points="1348.603661,72.000000 1277.378469,72.000000 1322.918726,5.567235" fill="#efb1a6" stroke="#222" stroke-width=".25"/>
+<polygon points="1346.758261,70.000000 1281.174294,70.000000 1323.107641,8.828888" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="1317.01340" y="49.60963" text-anchor="middle" font-size="3">P18 F40</text>
+<polygon points="1363.333444,64.301938 1319.253887,0.000000 1388.194536,0.000000" fill="#efb1a6" stroke="#222" stroke-width=".25"/>
+<polygon points="1363.085147,62.171112 1321.151799,1.000000 1386.735766,1.000000" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="1356.99090" y="21.39037" text-anchor="middle" font-size="3">P19 F11</text>
+<polygon points="1427.148553,72.000000 1358.207904,72.000000 1402.287461,7.698062" fill="#efb1a6" stroke="#222" stroke-width=".25"/>
+<polygon points="1425.689783,71.000000 1360.105816,71.000000 1402.039164,9.828888" fill="none" stroke="#a56a18" stroke-dasharray="1 1" stroke-width=".2"/>
+<text x="1395.94492" y="50.60963" text-anchor="middle" font-size="3">P20 F13</text>
+<text x="0" y="85.0" font-size="7" fill="#ac2119">NOT A FABRICATION FIT: red pieces need fabric beyond the roll</text></svg>

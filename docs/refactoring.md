@@ -14,8 +14,12 @@ Status: `open` | `in progress` | `done`. Created 2026-12-22.
 **Status:** in progress. Steps 1–3 were done on 2026-12-22. The folder is on `main`,
 tracking `origin/main`, and the 7,766 missing files are restored. No existing file was
 changed: all 261 local files were checked against the backup at
-`Desktop\DomeSim-local-backup-2026-12-22`. A second clash turned up: `deliverables/` now
-has two 0612 folders as well as two 0611.
+`Desktop\DomeSim-local-backup-2026-12-22`. The local work went up in PR
+[dkzeanah/DomeSimulator#14](https://github.com/dkzeanah/DomeSimulator/pull/14). The 21
+local outputs whose numbers clashed with main's (0611, 0612, 0613–0631) were renumbered to
+0640–0660 in their original order. The moves are recorded in
+`deliverables/_moves/2026-12-22-renumbered.tsv`, so step 8 is done. Still open: retire the
+clone (step 7).
 
 **Problem.** `C:\Users\Don\Desktop\DomeSim` has no `.git`. The real repository is the
 clone at `C:\Users\Don\Desktop\DomeSimulator` (origin

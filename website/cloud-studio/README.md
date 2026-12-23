@@ -53,7 +53,7 @@ before successful edit responses and periodically for background outputs.
 Validated: 75 owner-app/API checks, five checkpoint/recovery checks, website and
 Worker typechecks/builds, all four actual studio HTML routes, episode/series/default
 APIs, EGL software graphics and a 19-page Chromium PDF proof. The proof is filed in
-`deliverables/0613-cloud-studio-linux-proof/`; all pages were visually inspected.
+`deliverables/0642-cloud-studio-linux-proof/`; all pages were visually inspected.
 Linux substitutes available fonts where Windows fonts are absent. The existing
 published book was not replaced.
 
