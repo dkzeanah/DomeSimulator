@@ -457,6 +457,11 @@ DELIVERABLES: tuple[Deliverable, ...] = (
 )
 
 
+# Films made on the web engine (Lesson(engine="web")): lesson_registry does not re-stage them in
+# the Cabin World, so they get no cabin_ deliverable. Named here rather than read from the registry,
+# which imports lessons that import this module. validate_deliverables checks the list is whole.
+WEB_FILMS = ("rings", "dome_park", "byod", "byod_deepseek", "byod_polished")
+
 # The Cabin World re-renders (rerender/ queue): one per film above, never
 # replacing it. Named "cabin-<original stem>.mp4", as the queue's blueprints say.
 DELIVERABLES = DELIVERABLES + tuple(
@@ -466,7 +471,7 @@ DELIVERABLES = DELIVERABLES + tuple(
     for item in DELIVERABLES
     # a web-engine film has no moderngl pictures to re-stage (Lesson.engine); the 2V
     # masterclass and the seam film have their own entries just below, with their names
-    if not item.lesson.startswith("cabin_") and item.lesson not in ("sketch_gpt_pilot", "rings", "2v", "seam")) + (
+    if not item.lesson.startswith("cabin_") and item.lesson not in ("sketch_gpt_pilot", "2v", "seam") + WEB_FILMS) + (
     Deliverable("cabin_seam", "cabin-the-seam-does-four-jobs.mp4",
                 "Cabin World re-render of the-seam-does-four-jobs.mp4.", compose=True),
     Deliverable("cabin_2v", "cabin-2v-geodesic-dome-masterclass.mp4",
@@ -670,6 +675,8 @@ def validate_deliverables() -> None:
         assert item.lesson in LESSONS, f"unknown lesson {item.lesson!r}"
         assert item.filename.endswith(".mp4"), item.filename
         assert item.note, f"{item.filename} has no description"
+    web = {k for k in keys if not k.startswith("cabin_") and LESSONS[k].engine == "web"}
+    assert web == set(WEB_FILMS), f"WEB_FILMS should be the web-engine films: {sorted(web)}"
     # Every lesson that produces a video should be listed, so nothing can
     # be rendered once and then quietly forgotten.
     # cabin_pilot is the Cabin World's worked example, copied rather than shipped.

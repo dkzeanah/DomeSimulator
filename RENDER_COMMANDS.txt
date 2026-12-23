@@ -276,7 +276,7 @@ py -3.12 -m film make cabin_hype5
 py -3.12 -m film make cabin_kick
 
 #==================================================================================================
-# 7. Written, never rendered yet (11)
+# 7. Written, never rendered yet (7)
 #==================================================================================================
 # byod: Bring Your Own Dome; about 10 min; not rendered yet
 py -3.12 -m film make byod
@@ -290,14 +290,6 @@ py -3.12 -m film make byod_polished
 py -3.12 -m film make dome_park
 # cabin_wedge_grammar: The Wedge as a Structural Member; about 4 min; not rendered yet
 py -3.12 -m film make cabin_wedge_grammar
-# cabin_byod: cabin_byod; not rendered yet
-py -3.12 -m film make cabin_byod
-# cabin_byod_deepseek: cabin_byod_deepseek; not rendered yet
-py -3.12 -m film make cabin_byod_deepseek
-# cabin_byod_polished: cabin_byod_polished; not rendered yet
-py -3.12 -m film make cabin_byod_polished
-# cabin_dome_park: cabin_dome_park; not rendered yet
-py -3.12 -m film make cabin_dome_park
 # concept_example_molecular_sieve_fridge: The fridge with no compressor; about 3 min; not rendered yet
 py -3.12 -m film make concept_example_molecular_sieve_fridge
 
