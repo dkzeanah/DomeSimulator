@@ -27,6 +27,12 @@ const page = (path: string, priority: number, changefreq: PublicPage["changefreq
 
 export const PUBLIC_PAGES: PublicPage[] = [
   page("/", 1.0, "weekly"),
+  page("/mission", 0.8),
+  page("/socials", 0.6),
+  page("/work", 0.8),
+  page("/coaching", 0.8, "weekly"),
+  page("/video-production", 0.7),
+  ...["club", "ai", "workshop", "domology", "domecabin", "storybooks"].map(p => page("/" + p, 0.8, "weekly")),
   // the library: learn, tools, films
   page("/learn", 0.9, "weekly"),
   page("/tools", 0.9, "weekly"),
@@ -72,4 +78,10 @@ export const REDIRECTS: [from: string, to: string][] = FILMS.map((f): [string, s
 }).concat([
   // the short address for sharing the series
   ["/level-with-me", "/episodes"] as [string, string],
+  ["/AI", "/ai"],
+  ["/Workshop", "/workshop"],
+  ["/Domology", "/domology"],
+  ["/DomeCabin", "/domecabin"],
+  ["/hire-me", "/work"],
+  ["/consulting", "/coaching"],
 ]);

@@ -224,5 +224,7 @@ try {
   check(localClaim.job === null && pendingCloud.pending, 'local worker cannot consume a cloud-targeted book job');
   const cloudClaim = await (await call('POST','/book-builder/claim',{renderer:'cloud'},'',renderer)).data();
   check(Boolean(cloudClaim.job) && (await (await call('GET','/book-builder/pending?renderer=cloud',undefined,'',renderer)).data()).pending === false, 'cloud queue can wake only when a waiting cloud job exists');
+  await (await import('./test_club.mjs')).testClub({ call, check, owner, manager, member });
+  await (await import('./test_coaching.mjs')).testCoaching({ call, check, db, env, owner, manager });
   console.log(`RESULT: ${checks} owner-app checks passed`);
 } finally { db.close(); await rm(temp, { recursive: true, force: true }); }

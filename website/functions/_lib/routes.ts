@@ -13,9 +13,11 @@ import { audit, emit } from "./ops";
 import { marketingReady, postalAddress } from './mail_settings';
 import { levelOfInvite, livePromo, redeemInvite } from "./studio";
 import { queueOrderReceipt, receiptKey, toolCredits } from "./fulfillment";
+import { COACHING, HOLD_MS, coachingTimes, registerCoaching, releaseCoaching, reserveCoaching } from "./coaching";
 
 const api = new Router();
 export default api;
+registerCoaching(api);
 
 // ---------------------------------------------------------------- the catalogue (D1)
 // Products and prices are rows (migrations/0002, 0003): a price change is a row edit, and
@@ -696,7 +698,10 @@ api.post("/checkout", async (ctx) => {
     b.marketingConsent === true ? 1 : 0, ownerCopy ? 'owner' : pr.key, honorNote, physical ? 'waiting' : null, nowIso(), visitorOf(ctx), promo?.code ?? null];
   const insert = 'INSERT INTO orders(ref,key_hash,book_slug,amount_cents,currency,email,user_id,provider,marketing_consent,price_key,honor_note,fulfillment,created_at,visitor_id,promo_code) ';
   let r: { id: number } | null;
-  if (gift) {
+  const coaching = prod.slug === COACHING;
+  if (coaching) {
+    r = await reserveCoaching(ctx, b.slots, ref, insert, args);
+  } else if (gift) {
     if (await ctx.env.DB.prepare("SELECT 1 FROM orders WHERE provider='gift' AND promo_code=? AND email=?").bind(promo!.code, e).first()) {
       throw new HttpError(409, 'This code was already redeemed for this email. Your book is in My books, or use its emailed receipt.');
     }
@@ -722,12 +727,16 @@ api.post("/checkout", async (ctx) => {
   const session = await createCheckoutSession(ctx.env, {
     ref, slug: prod.slug, cents: pr.amount_cents, currency: pr.currency, email: e,
     name: `${prod.title}${prod.subtitle ? `: ${prod.subtitle}` : ""}${pr.key !== "standard" ? ` (${pr.label})` : ""}`,
-    description: prod.kind === "service" ? "A one-on-one design session."
+    description: coaching ? prod.subtitle : prod.kind === "service" ? "A one-on-one design session."
       : prod.kind === "tool" ? "Cut lists solved for your own dome (PDF), made from your receipt page."
       : physical ? (prod.ships_note || "A printed book.")
       : prod.status === "preorder" ? (prod.ships_note || "Digital edition (PDF), delivered when finished.") : "Digital edition (PDF). Every future edition included.",
     shipTo: physical ? (prod.ship_countries || "US").split(",").map((c) => c.trim()).filter(Boolean) : undefined,
-    successUrl: `${site(ctx)}${thanks}`, cancelUrl: `${site(ctx)}/book?cancelled=1`,
+    successUrl: `${site(ctx)}${thanks}`, cancelUrl: `${site(ctx)}/${coaching ? "coaching" : "book"}?cancelled=1`,
+    bookingExpiresAt: coaching ? Math.floor((Date.now() + HOLD_MS) / 1000) : undefined,
+  }).catch(async err => {
+    if (coaching) await releaseCoaching(ctx, ref, null);
+    throw err;
   });
   await ctx.env.DB.prepare("UPDATE orders SET provider_session = ? WHERE id = ?").bind(session.id, r!.id).run();
   return json({ url: session.url, test: false }, 201);
@@ -753,6 +762,14 @@ export async function loadOrder(ctx: Ctx) {
 /** Mark an order paid, once. Later calls change nothing. A physical order keeps its address. */
 async function markPaid(ctx: Ctx, o: OrderRow, session?: Record<string, any> | null) {
   if (o.status === "paid") { await queueOrderReceipt(ctx, o); return o; }
+  if (o.book_slug === COACHING) {
+    const valid = o.provider === "test"
+      ? !session && o.created_at >= nowIso(-HOLD_MS)
+      : o.provider === "stripe" && o.provider_session && session?.id === o.provider_session
+        && session.payment_status === "paid" && session.client_reference_id === o.ref
+        && session.amount_subtotal === o.amount_cents && session.currency === o.currency;
+    if (!valid || o.status !== "pending") throw new HttpError(409, "This booking cannot be confirmed. Check your payment or choose new times.");
+  }
   const buyer = normaliseEmail(session?.customer_details?.email || o.email || "");
   const sub = buyer ? await upsertSubscriber(ctx, { email: buyer, consent: Boolean(o.marketing_consent), source: o.book_slug }) : null;
   const ship = session?.collected_information?.shipping_details || session?.shipping_details || null;
@@ -771,7 +788,8 @@ async function markPaid(ctx: Ctx, o: OrderRow, session?: Record<string, any> | n
       ref: o.ref, product: o.book_slug, title: p?.title || o.book_slug, price: o.price_key, amount_cents: o.amount_cents,
       amount: `$${(o.amount_cents / 100).toFixed(o.amount_cents % 100 ? 2 : 0)}`, subscriberId: sub.id, source: src?.s || "direct",
     });
-    await event(ctx, "sale", p?.kind === "service" ? "A design session was booked"
+    await event(ctx, "sale", o.book_slug === COACHING ? "AI coaching was booked"
+      : p?.kind === "service" ? "A design session was booked"
       : p?.kind === "tool" ? `${p.title} was bought`
       : p?.kind === "physical" ? `A ${p.subtitle || p.title} was ordered` : `A copy of ${p?.title || "the book"} was bought`);
   }
@@ -795,6 +813,7 @@ async function publicOrder(ctx: Ctx, o: OrderRow, key: string) {
     codebaseUrl: paid ? x?.codebaseUrl || "" : "",
     cutlistUrl: paid && (await toolCredits(ctx, o.book_slug, "cutlist")) ? `/cutlist/${o.ref}${key ? `?key=${encodeURIComponent(key)}` : ""}` : "",
     bookingNote: paid && p?.kind === "service" ? x?.bookingNote || "" : "",
+    coaching: o.book_slug === COACHING ? await coachingTimes(ctx, o.ref) : undefined,
     test: o.provider === "test",
     owned: Boolean(ctx.user && o.user_id === ctx.user.id), emailDelivery: delivery?.status || null,
   };
@@ -854,6 +873,12 @@ api.post("/stripe/webhook", async (ctx) => {
   const raw = await ctx.request.text();
   if (!(await verifyStripeSignature(raw, ctx.request.headers.get("stripe-signature"), ctx.env.STRIPE_WEBHOOK_SECRET))) throw new HttpError(400, "Bad signature.");
   const ev = JSON.parse(raw);
+  if (ev.type === "checkout.session.expired") {
+    const s = ev.data?.object;
+    if (s?.metadata?.book === COACHING && s.id && s.metadata.ref) {
+      await releaseCoaching(ctx, s.metadata.ref, s.id);
+    }
+  }
   if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
     const s = ev.data?.object || {};
     const ref = s.metadata?.ref || s.client_reference_id;

@@ -319,6 +319,10 @@ export function EpisodePage() {
         )}
         {e.youtube && <a className="btn-ghost" href={youtubeUrl(e)!} target="_blank" rel="noopener">Watch on YouTube</a>}
       </div>
+      <Link to="/club" className="panel-2 p-4 flex flex-wrap gap-2 justify-between">
+        <span>Take a workshop idea from the film into your own project.</span>
+        <span className="accent font-semibold">Get a free club pick →</span>
+      </Link>
       {e.description && <div className="max-w-3xl whitespace-pre-line">{e.description}</div>}
       {e.chapters.length > 0 && !phone && (
         <section className="panel p-4 max-w-3xl">

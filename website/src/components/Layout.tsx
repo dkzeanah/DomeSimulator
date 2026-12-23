@@ -13,11 +13,15 @@ const AFTER_TOOLS = [
   ["/films", "Films"],
   ["/book", "Book"],
   ["/community", "Community"],
+  ["/club", "Club"],
+  ["/work", "Work with me"],
 ] as const;
 /** A menu item is lit on its own page and on the pages it holds. */
 const UNDER: Record<string, string[]> = {
+  "/learn": ["/learn", "/workshop", "/domology", "/ai", "/storybooks"],
+  "/work": ["/work", "/coaching", "/video-production"],
   "/films": ["/films", "/episodes", "/media"],
-  "/book": ["/book", "/start", "/sample"],
+  "/book": ["/book", "/start", "/sample", "/domecabin"],
   "/community": ["/community", "/build", "/network", "/back", "/kit", "/recyclers", "/domes", "/kids", "/card"],
 };
 const lit = (to: string, path: string) => (UNDER[to] ?? [to]).some((p) => path === p || path.startsWith(`${p}/`));
@@ -62,7 +66,7 @@ export default function Layout() {
             <img src="/mark.svg" alt="" className="w-7 h-7" />
             <span className="display text-xl">Zeanah Lab</span>
           </Link>
-          <nav className="hidden md:flex items-center gap-5 text-sm">
+          <nav className="hidden xl:flex items-center gap-4 text-sm">
             {BEFORE_TOOLS.map(([to, label]) => (
               <Link key={to} to={to} className={lit(to, loc.pathname) ? "accent" : "muted hover:text-[var(--ink)]"}>{label}</Link>
             ))}
@@ -78,7 +82,7 @@ export default function Layout() {
           <button className="xl:hidden btn-ghost !py-1.5" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
         </div>
         {open && (
-          <nav className="md:hidden border-t px-4 py-3 grid gap-3" style={{ borderColor: "var(--line)" }}>
+          <nav className="xl:hidden border-t px-4 py-3 grid gap-3 max-h-[80vh] overflow-auto" style={{ borderColor: "var(--line)" }}>
             {BEFORE_TOOLS.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>)}
             <details className="grid gap-2">
               <summary className="cursor-pointer">Tools</summary>
@@ -94,7 +98,7 @@ export default function Layout() {
                 ))}
               </div>
             </details>
-            {[...AFTER_TOOLS, ...(me ? [["/mylinks", "My Links"] as const] : []), ...(me && isStaff(me) ? [["/admin/studio", "Admin"] as const] : []), ["/account", me ? me.displayName : "Sign in"] as const].map(([to, label]) => (
+            {[...AFTER_TOOLS, ["/mission", "Mission"] as const, ...(me ? [["/mylinks", "My Links"] as const] : []), ...(me && isStaff(me) ? [["/admin/studio", "Admin"] as const] : []), ["/account", me ? me.displayName : "Sign in"] as const].map(([to, label]) => (
               <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}</NavLink>
             ))}
             {me && <button type="button" className="text-left" onClick={signOut}>Sign out</button>}
@@ -108,6 +112,13 @@ export default function Layout() {
         <div className="mx-auto max-w-6xl px-4 py-8 text-sm muted grid gap-2 sm:flex sm:justify-between">
           <p>Every number on this site is computed by the project's own open code, or counted from real records.</p>
           <p className="flex flex-wrap gap-x-4 gap-y-1">
+            <Link to="/mission">Mission</Link>
+            <Link to="/work">Work with me</Link>
+            <Link to="/club">Club</Link>
+            <Link to="/workshop">Workshop</Link>
+            <Link to="/domology">Domology</Link>
+            <Link to="/domecabin">Dome Cabin</Link>
+            <Link to="/storybooks">Storybooks</Link>
             <Link to="/start">Free pages</Link>
             <Link to="/episodes">Episodes</Link>
             <Link to="/portal">Portal</Link>

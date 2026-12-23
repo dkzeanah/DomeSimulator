@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../lib/api";
 import { useMeta } from "../lib/meta";
 import { ErrorLine, Honeypot, Panel } from "../components/ui";
+import ClubPlaylist from "../components/ClubPlaylist";
 
 type Project = { slug: string; title: string; summary: string; image: string; caption: string; stack: string; youtube: string;
   body?: string; promptLabel?: string };
@@ -90,9 +91,13 @@ export default function Projects() {
   useMeta(p?.title || "AI Projects", p?.summary || "Copy the prompts behind my AI projects.", slug ? "/ai/" + slug : "/ai");
   return <div className="mx-auto max-w-5xl px-4 py-10 grid gap-6">
     {slug && <Link className="accent" to="/ai">← All AI projects</Link>}
-    {!list ? <p role="status">{error || "Loading projects…"}</p> : !slug ? <>
+    {!slug && <>
       <h1 className="text-4xl font-bold">The AI series</h1>
       <p>Watch the build, try the code and copy the prompt. <Link to="/socials" className="accent">More from Donovan →</Link></p>
+      <Link to="/coaching" className="accent underline">Build your own tool with me →</Link>
+      <ClubPlaylist topic="ai" />
+    </>}
+    {!list ? <p role="status">{error || "Loading projects…"}</p> : !slug ? <>
       {list.map(item => <Link key={item.slug} to={"/ai/" + item.slug} className="panel-2 p-5 grid md:grid-cols-2 gap-6 items-center">
         {item.image && <img src={item.image} alt={item.caption} className="rounded-lg" />}
         <div className="grid gap-3"><p className="accent text-sm">{item.stack}</p>

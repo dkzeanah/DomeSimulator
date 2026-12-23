@@ -9,6 +9,11 @@ export default function Socials() {
     <img src="/mark.svg" className="w-14 mx-auto" alt="" />
     <h1 className="display text-4xl text-center">Donovan Zeanah</h1>
     <p className="muted text-center mb-4">Code, construction and the stories behind my projects</p>
+    <Link to="/club" className="btn text-center">Visit the club · Get a free pick</Link>
+    <div className="grid grid-cols-2 gap-3">
+      <Link className="btn-ghost text-center" to="/mission">My mission</Link>
+      <Link className="btn-ghost text-center" to="/work">Work with me</Link>
+    </div>
     <Link to="/ai" className="btn text-center">The AI series · Projects and prompts</Link>
     <div className="grid grid-cols-2 gap-3 mb-4">
       <Link className="btn-ghost text-center" to="/episodes">Level With Me · TV</Link>

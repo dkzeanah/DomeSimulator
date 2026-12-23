@@ -11,7 +11,7 @@ import { useMeta } from "../lib/meta";
 
 interface Topic { id: string; title: string; intro: string; films: string[]; links: [to: string, label: string][] }
 
-const TOPICS: Topic[] = [
+export const TOPICS: Topic[] = [
   {
     id: "geodesic-domes", title: "Geodesic domes",
     intro: "How a sphere is cut into triangles, what frequency buys and costs, why hubs are optional, and how one strut length fixes the whole dome.",
@@ -63,7 +63,7 @@ const TOPICS: Topic[] = [
 
 const BY_SLUG = new Map(FILMS.map((f) => [f.slug, f]));
 
-function FilmCard({ f }: { f: Film }) {
+export function FilmCard({ f }: { f: Film }) {
   return (
     <Link to={filmPath(f)} className="panel overflow-hidden group block">
       <div className="relative aspect-video bg-black">

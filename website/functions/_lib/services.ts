@@ -38,9 +38,13 @@ export function checkoutMode(env: Env): "stripe" | "test" | null {
   return null;
 }
 
-export function createCheckoutSession(env: Env, o: { ref: string; name: string; description: string; cents: number; currency: string; email: string; successUrl: string; cancelUrl: string; slug: string; shipTo?: string[] }) {
+export function createCheckoutSession(env: Env, o: { ref: string; name: string; description: string; cents: number; currency: string; email: string; successUrl: string; cancelUrl: string; slug: string; shipTo?: string[]; bookingExpiresAt?: number }) {
   return stripe(env, "POST", "/checkout/sessions", {
     mode: "payment",
+    // Appointment inventory must not wait days for a delayed payment method.
+    ...(o.bookingExpiresAt ? {
+      expires_at: o.bookingExpiresAt, payment_method_types: ["card"], adaptive_pricing: { enabled: false },
+    } : {}),
     // a physical product: Stripe's page asks for the address, limited to where it ships
     shipping_address_collection: o.shipTo?.length ? { allowed_countries: Object.fromEntries(o.shipTo.map((c, i) => [i, c])) } : undefined,
     // Stripe Tax works out sales tax from the buyer's address. Off until the owner has set the

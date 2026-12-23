@@ -8,7 +8,7 @@ import type { PriceOption, Product } from "../lib/catalogue";
 import { useSession } from "../lib/session";
 import { ErrorLine, Honeypot } from "./ui";
 
-export default function Buy({ product, cta }: { product: Product; cta?: string }) {
+export default function Buy({ product, cta, slots }: { product: Product; cta?: string; slots?: string[] }) {
   const { me } = useSession();
   const [email, setEmail] = useState(me?.email || "");
   const [priceKey, setPriceKey] = useState(product.prices[0]?.key || "standard");
@@ -51,7 +51,7 @@ export default function Buy({ product, cta }: { product: Product; cta?: string }
     setBusy(true);
     setError(null);
     try {
-      const r = await api<{ url: string }>("/checkout", { body: { product: product.slug, price: price.key, promoCode: promo?.code, email, honorNote: note, website: trap } });
+      const r = await api<{ url: string }>("/checkout", { body: { product: product.slug, price: price.key, promoCode: promo?.code, email, honorNote: note, website: trap, slots } });
       window.location.href = r.url;
     } catch (err) {
       setError((err as Error).message);
@@ -96,7 +96,7 @@ export default function Buy({ product, cta }: { product: Product; cta?: string }
       <Honeypot value={trap} onChange={setTrap} />
       {product.kind === "physical" && product.shipsNote && <p className="text-xs muted">{product.shipsNote}</p>}
       <button className="btn" disabled={busy || mode === undefined || (mode === null && price.amountCents > 0)}>
-        {busy ? "Opening your book..." : price.amountCents === 0 ? "Claim my free book" : `${cta || (product.status === "preorder" ? "Pre-order" : "Buy")}, ${money(price.amountCents, price.currency)}`}
+        {busy ? "Opening checkout..." : price.amountCents === 0 ? "Claim my free book" : `${cta || (product.status === "preorder" ? "Pre-order" : "Buy")}, ${money(price.amountCents, price.currency)}`}
       </button>
       {price.amountCents === 0 && <p className="text-xs muted">Your gift includes the complete download and receipt. No card is needed.</p>}
       {mode === null && price.amountCents > 0 && <p className="text-xs muted">Paid checkout opens soon. Owner codes can be redeemed now.</p>}

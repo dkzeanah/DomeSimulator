@@ -10,6 +10,7 @@ import "../_lib/user_routes";    // password reset, sessions, data export, the o
 import "../_lib/studio_routes";  // home focus, invite codes, promo codes, dome classes
 import "../_lib/project_routes"; // the owner's projects and tasks
 import "../_lib/media";          // the Media page: the latest YouTube videos, cached
+import "../_lib/club";           // film referrals, free bonuses and the owner's post editor
 import "../_lib/game_routes";    // the Portal world: saves and public chat
 import "../_lib/stories";        // bedtime stories (/kids) and the Story Studio
 import "../_lib/cutlists";       // the Wedge Builder: cut lists queued here, rendered on the owner's machine

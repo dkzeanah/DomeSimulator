@@ -114,6 +114,18 @@ export default function Home() {
         ))}
       </nav>
 
+      <section className="mx-auto max-w-6xl px-4 mt-7 flex flex-wrap gap-4 justify-between items-center">
+        <div>
+          <h2 className="text-3xl font-semibold">Inside Zeanah Lab</h2>
+          <p className="muted mt-1">I’m Donovan. I build dome models, workshop tools and films about making things.</p>
+        </div>
+        <div className="flex gap-2 flex-wrap text-sm">
+          <Link className="btn" to="/club">Get a free club pick</Link>
+          <Link className="btn-ghost" to="/mission">My mission</Link>
+          <Link className="btn-ghost" to="/work">Work with me</Link>
+        </div>
+      </section>
+
       <div className="mx-auto max-w-6xl px-4 mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Panel kicker="Counted, not claimed" title="The build, live">
           <LivePanel stats={stats} />

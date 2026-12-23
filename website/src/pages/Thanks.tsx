@@ -7,7 +7,7 @@ import { ErrorLine, Panel } from "../components/ui";
 import { api, money } from "../lib/api";
 import { useSession } from "../lib/session";
 
-interface Order { ref: string; status: string; amountCents: number; currency: string; email: string; book: { title: string; subtitle: string; kind: string }; downloadUrl: string | null; codebaseUrl: string; cutlistUrl: string; bookingNote: string; test: boolean; shipsNote: string | null; honorNote: string | null; fulfillment: string | null; owned: boolean; emailDelivery: string | null }
+interface Order { ref: string; status: string; amountCents: number; currency: string; email: string; book: { title: string; subtitle: string; kind: string }; downloadUrl: string | null; codebaseUrl: string; cutlistUrl: string; bookingNote: string; coaching?: string[]; test: boolean; shipsNote: string | null; honorNote: string | null; fulfillment: string | null; owned: boolean; emailDelivery: string | null }
 
 export default function Thanks({ test = false }: { test?: boolean }) {
   const { ref } = useParams();
@@ -42,11 +42,14 @@ export default function Thanks({ test = false }: { test?: boolean }) {
   }, [me?.id, ref, key, order?.status, order?.owned, claimError, sameBuyer]); // eslint-disable-line react-hooks/exhaustive-deps
   if (error) return <div className="mx-auto max-w-xl px-4 py-10"><ErrorLine error={error} /></div>;
   if (!order) return <div className="mx-auto max-w-xl px-4 py-10 muted">Loading your order...</div>;
+  if (order.coaching && order.status === "expired") return <div className="mx-auto max-w-xl px-4 py-10">
+    This booking has expired. <Link to="/coaching" className="underline">Choose new times</Link>
+  </div>;
   if (test && order.status !== "paid") {
     return (
       <div className="mx-auto max-w-xl px-4 py-10">
         <Panel kicker="Test checkout - no card" title={`${order.book.title}: ${money(order.amountCents, order.currency)}`}>
-          <button className="btn" onClick={async () => { const r = await api<{ order: Order }>(`/orders/${ref}/test-pay?key=${encodeURIComponent(key)}`, { body: {} }); setOrder(r.order); }}>Pay (test)</button>
+          <button className="btn" onClick={() => api<{ order: Order }>(`/orders/${ref}/test-pay?key=${encodeURIComponent(key)}`, { body: {} }).then(r => setOrder(r.order)).catch(e => setError(e.message))}>Pay (test)</button>
         </Panel>
       </div>
     );
@@ -69,6 +72,13 @@ export default function Thanks({ test = false }: { test?: boolean }) {
             </>}
             {order.codebaseUrl && <a className="btn-ghost text-center" href={order.codebaseUrl}>The codebase</a>}
             {order.bookingNote && <p>{order.bookingNote}</p>}
+            {order.coaching && <>
+              <p>Both sessions are booked. Donovan will email the meeting details to {order.email}.</p>
+              <ol className="panel-2 p-4 grid gap-2">
+                {order.coaching.map((t, i) => <li key={t}><b>{i ? "Review" : "Planning"}</b> · <time dateTime={t}>{new Date(t).toLocaleString(undefined, { dateStyle: "full", timeStyle: "short" })}</time></li>)}
+              </ol>
+              <p className="text-sm muted">Each session lasts one hour. Times are in {Intl.DateTimeFormat().resolvedOptions().timeZone}. Keep this private receipt link.</p>
+            </>}
             {order.book.kind === "digital" && !order.downloadUrl && order.shipsNote && <p className="panel-2 p-3 text-sm">{order.shipsNote}</p>}
             {order.book.kind === "digital" && !order.downloadUrl && !order.shipsNote && <p className="panel-2 p-3 text-sm">Your payment is recorded, but the download is temporarily unavailable. Contact owner@zeanahlab.com with order reference {order.ref}.</p>}
             {order.book.kind === "physical" && (
@@ -78,7 +88,7 @@ export default function Thanks({ test = false }: { test?: boolean }) {
                 {order.honorNote && <p className="muted">Your donation, as you described it: "{order.honorNote}"</p>}
               </div>
             )}
-            <p className="text-sm muted">Keep this page's address: it is your receipt and your download link, on any device. {order.email && `Receipt for ${order.email}.`}</p>
+            {!order.coaching && <p className="text-sm muted">Keep this page's address: it is your receipt and your download link, on any device. {order.email && `Receipt for ${order.email}.`}</p>}
           </div>
         ) : <p className="muted">Refresh in a moment. If your card was charged and this does not change, reply to the receipt email.</p>}
       </Panel>

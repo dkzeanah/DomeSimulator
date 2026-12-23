@@ -1,6 +1,7 @@
 import { hmac } from "./crypto";
 import { Ctx, Env, HttpError } from "./http";
 import { enqueue, site } from "./mail";
+import { COACHING, coachingTimes } from "./coaching";
 
 export interface DeliveryOrder {
   id: number; ref: string; status: string; book_slug: string; email: string | null;
@@ -36,6 +37,17 @@ export async function cutlistLink(ctx: Ctx, ref: string) {
 // automatic mail to historical purchasers.
 export async function queueOrderReceipt(ctx: Ctx, o: DeliveryOrder) {
   if (o.status !== "paid") return null;
+  if (o.book_slug === COACHING) {
+    const sub = await buyerOf(ctx, o);
+    if (!sub) return null;
+    const times = (await coachingTimes(ctx, o.ref)).map(t => new Date(t).toUTCString()).join("\n");
+    const receipt = `${site(ctx.env, ctx)}/thanks/${o.ref}?key=${encodeURIComponent(await receiptKey(ctx.env, o.ref))}`;
+    return enqueue(ctx, {
+      sub, identity: "owner", kind: "transactional", dedupeKey: `order:${o.id}:download`,
+      subject: "Your AI coaching sessions are booked",
+      body: `Hi {{name}},\n\nYour two one-hour sessions with Donovan are booked for\n${times}\n\nSee the times in your time zone on your private receipt.\n${receipt}\n\nDonovan will email your meeting details. Reply with a few words about what you want to build.\n\nOrder reference: ${o.ref}`,
+    });
+  }
   const p = await ctx.env.DB.prepare("SELECT title,kind,status,file_key FROM products WHERE slug=?").bind(o.book_slug)
     .first<{ title: string; kind: string; status: string; file_key: string | null }>();
   if (p?.kind === "tool") return queueToolReceipt(ctx, o, p.title);

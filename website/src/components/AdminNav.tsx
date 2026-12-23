@@ -12,6 +12,8 @@ const PAGES: [string, string][] = [
   ["/admin/studio", "Studio"],
   ["/admin/projects", "Projects"],
   ["/admin/ai", "AI prompts"],
+  ["/admin/club", "Club posts"],
+  ["/admin/coaching", "Coaching"],
   ["/admin/stories", "Stories"],
   ["/admin", "Backers and orders"],
   ["/admin/analytics", "Analytics"],
@@ -29,7 +31,7 @@ export default function AdminNav() {
   const cls = ({ isActive }: { isActive: boolean }) => `btn-ghost !py-1.5 !px-3 ${isActive ? "accent font-semibold" : ""}`;
   return (
     <nav className="flex flex-wrap gap-2 text-sm" aria-label="Admin pages">
-      {PAGES.filter(([to]) => !['/admin/apps','/admin/inbox','/admin/books','/admin/list','/admin/ai'].includes(to) || me?.role === 'admin').map(([to, label]) => (
+      {PAGES.filter(([to]) => !['/admin/apps','/admin/inbox','/admin/books','/admin/list','/admin/ai','/admin/club','/admin/coaching'].includes(to) || me?.role === 'admin').map(([to, label]) => (
         <NavLink key={to} end to={to} className={cls}>
           {label}{to === "/admin/ops" && unread > 0 && <span className="ml-1.5 rounded-full px-1.5 text-xs font-semibold" style={{ background: "var(--accent)", color: "var(--bg)" }}>{unread}</span>}
         </NavLink>

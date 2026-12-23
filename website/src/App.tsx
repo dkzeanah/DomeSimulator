@@ -59,6 +59,14 @@ const AdminMail = lazy(() => import("./pages/AdminMail"));
 const AdminBooks = lazy(() => import("./pages/AdminBooks"));
 const Projects = lazy(() => import("./pages/Projects"));
 const Socials = lazy(() => import("./pages/Socials"));
+const Mission = lazy(() => import("./pages/Mission"));
+const Club = lazy(() => import("./pages/Club"));
+const AdminClub = lazy(() => import("./pages/AdminClub"));
+const Collections = lazy(() => import("./pages/Collections"));
+const Work = lazy(() => import("./pages/Work"));
+const Production = lazy(() => import("./pages/Work").then(m => ({ default: m.VideoProduction })));
+const Coaching = lazy(() => import("./pages/Coaching"));
+const AdminCoaching = lazy(() => import("./pages/AdminCoaching"));
 const Learn = lazy(() => import("./pages/Learn"));
 const Community = lazy(() => import("./pages/Community"));
 const GeodesicCalculator = lazy(() => import("./pages/tools/Geodesic"));
@@ -88,6 +96,13 @@ export default function App() {
             <Route path="start" element={<Start />} />
             <Route path="ai/:slug?" element={<Projects />} />
             <Route path="socials" element={<Socials />} />
+            <Route path="mission" element={<Mission />} />
+            <Route path="club" element={<Club />} />
+            <Route path="work" element={<Work />} />
+            <Route path="coaching" element={<Coaching />} />
+            <Route path="video-production" element={<Production />} />
+            {(["workshop", "domology", "domecabin", "storybooks"] as const).map(topic =>
+              <Route key={topic} path={topic} element={<Collections topic={topic} />} />)}
             <Route path="build" element={<Build />} />
             <Route path="network" element={<Network />} />
             <Route path="back" element={<Back />} />
@@ -134,6 +149,8 @@ export default function App() {
             <Route path="admin/studio" element={<AdminStudio />} />
             <Route path="admin/projects" element={<AdminProjects />} />
             <Route path="admin/ai" element={<AdminAI />} />
+            <Route path="admin/club" element={<AdminClub />} />
+            <Route path="admin/coaching" element={<AdminCoaching />} />
             <Route path="admin/list" element={<AdminList />} />
             <Route path="admin/analytics" element={<AdminAnalytics />} />
             <Route path="admin/users" element={<AdminUsers />} />
