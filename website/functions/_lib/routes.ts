@@ -1,14 +1,16 @@
 // Every /api route. Each block says which page uses it.
 
 import facts from "../../src/generated/facts.json";
+import { catalogueAI, saveAI } from "./projects";
 import { LifeAccount } from "./account";
-import { checkUsername, downloadToken, endSession, findAccount, loginGate, normaliseEmail, recordLogin, publicUser, readDownloadToken, requireAdmin, requireUser, roleFor, startSession } from "./auth";
+import { checkUsername, downloadToken, endSession, findAccount, loginGate, normaliseEmail, recordLogin, publicUser, readDownloadToken, requireAdmin, requireOwner, requireUser, roleFor, startSession } from "./auth";
 import { checkPassword, hashPassword, randomToken, sameString, sha256Hex } from "./crypto";
 import { Ctx, HttpError, Router, User, body, email, honeypot, json, nowIso, num, text } from "./http";
 import { checkoutMode, createCheckoutSession, retrieveCheckoutSession, verifyStripeSignature } from "./services";
 import { convert, firstTouch, recordVisit, report, visitorOf } from "./analytics";
 import { checkClick, enqueue, enroll, queueCampaign, queueConfirm, queueSample, readSubscriberToken, suppress, tick } from "./mail";
 import { audit, emit } from "./ops";
+import { marketingReady, postalAddress } from './mail_settings';
 import { levelOfInvite, livePromo, redeemInvite } from "./studio";
 import { queueOrderReceipt, receiptKey, toolCredits } from "./fulfillment";
 
@@ -39,7 +41,7 @@ const extras = (slug: string) => (facts.books as { slug: string; codebaseUrl?: s
 export async function catalogue(ctx: Ctx) {
   const friend = ctx.user?.role === "friend";
   const products = (await ctx.env.DB.prepare("SELECT * FROM products WHERE status != 'hidden' ORDER BY sort").all<Product>()).results;
-  const prices = (await ctx.env.DB.prepare("SELECT * FROM prices WHERE active = 1 AND (gated = 0 OR ?) ORDER BY sort").bind(friend ? 1 : 0).all<Price>()).results;
+  const prices = (await ctx.env.DB.prepare("SELECT * FROM prices WHERE active = 1 AND key != 'gift' AND (gated = 0 OR ?) ORDER BY sort").bind(friend ? 1 : 0).all<Price>()).results;
   return products.map((p) => ({
     slug: p.slug, kind: p.kind, title: p.title, subtitle: p.subtitle, blurb: p.blurb, status: p.status,
     shipsNote: p.ships_note, shipCountries: (p.ship_countries || "").split(",").filter(Boolean), externalUrl: p.external_url,
@@ -101,7 +103,7 @@ api.get("/stats", async (ctx) => {
     one("SELECT COUNT(*) n FROM subscribers WHERE unsubscribed_at IS NULL"),
     one("SELECT COUNT(*) n FROM users"),
     one("SELECT COUNT(*) n FROM downloads WHERE book_slug = 'sample'"),
-    one("SELECT COUNT(*) n FROM orders WHERE status = 'paid' AND provider != 'owner' AND book_slug IN ('the-40-hour-cabin', 'triangular-book')"),
+    one("SELECT COUNT(*) n FROM orders WHERE status = 'paid' AND provider NOT IN ('owner','gift') AND book_slug IN ('the-40-hour-cabin', 'triangular-book')"),
     one("SELECT COUNT(*) n FROM listings WHERE visible = 1 AND kind = 'pad_host'"),
     one("SELECT COUNT(*) n FROM listings WHERE visible = 1 AND kind = 'pad_host' AND pad_status = 'hosting'"),
     one("SELECT COUNT(*) n FROM listings WHERE visible = 1"),
@@ -145,6 +147,28 @@ api.post("/subscribe", async (ctx) => {
   await convert(ctx, "subscribe", source);
   if (b.marketingConsent === true) await enroll(ctx, s.id, kind === "list" ? "subscribe" : kind);
   return json({ ok: true, new: s.created, confirm: b.marketingConsent === true && s.row.status !== "confirmed" }, 201);
+});
+
+api.get("/admin/ai", async ctx => {
+  requireOwner(ctx);
+  return json(await catalogueAI(ctx));
+});
+api.post("/admin/ai", async ctx => {
+  requireOwner(ctx);
+  return json(await saveAI(ctx));
+});
+
+api.get("/projects", async ctx => json((await catalogueAI(ctx)).filter(p => p.published).map(({ slug, title, summary, image, caption, stack, youtube }) =>
+  ({ slug, title, summary, image, caption, stack, youtube }))));
+
+api.post("/projects/:slug/unlock", async (ctx) => {
+  const project = (await catalogueAI(ctx)).find(p => p.published && p.slug === ctx.params.slug);
+  if (!project) throw new HttpError(404, "Project not found.");
+  const b = await body(ctx);
+  honeypot(b);
+  const s = await upsertSubscriber(ctx, { email: email(b), source: "prompt-" + project.slug });
+  await recordSignup(ctx, s.id, "prompt", project.slug);
+  return json({ prompt: project.prompt });
 });
 
 api.post("/leads", async (ctx) => {
@@ -642,7 +666,8 @@ api.post("/checkout", async (ctx) => {
   const promo = prod && typedPromo ? await livePromo(ctx, prod.slug, typedPromo) : null;
   if (typedPromo && !promo) throw new HttpError(400, "That promo code is not valid for this book. Clear it to pay the full price.");
   const pr = prod ? await price(ctx, prod.slug, promo?.price_key || text(b, "price", { max: 40 }) || "standard") : null;
-  if (!prod || !pr || pr.amount_cents <= 0 || !["digital", "physical", "service", "tool"].includes(prod.kind) || !["live", "preorder"].includes(prod.status)) {
+  const gift = Boolean(promo && pr?.key === 'gift' && pr.amount_cents === 0 && prod?.kind === 'digital');
+  if (!prod || !pr || (pr.amount_cents <= 0 && !gift) || !["digital", "physical", "service", "tool"].includes(prod.kind) || !["live", "preorder"].includes(prod.status)) {
     throw new HttpError(404, "That is not for sale right now.");
   }
   if (pr.gated && !promo && ctx.user?.role !== "friend") throw new HttpError(403, "That price needs a promo code.");
@@ -657,25 +682,40 @@ api.post("/checkout", async (ctx) => {
   // The owner's copy: the same order, receipt page, email and download a buyer gets, at no
   // charge, so the owner can check the whole path. Kept out of sales, conversions and sale notices.
   const ownerCopy = b.ownerCopy === true;
+  if (ownerCopy && gift) throw new HttpError(400, 'Use an owner copy or a gift code for this order.');
   if (ownerCopy) {
     if (ctx.user?.role !== "admin") throw new HttpError(403, "Only the owner can take a copy without paying.");
     if (prod.kind !== "digital" && prod.kind !== "tool") throw new HttpError(400, "An owner copy is for a digital book or a tool.");
   }
-  const mode = ownerCopy ? "owner" : checkoutMode(ctx.env);
+  const mode = ownerCopy ? "owner" : gift ? 'gift' : checkoutMode(ctx.env);
   if (!mode) throw new HttpError(503, "The shop opens soon. Leave your email on the sample page and you will hear first.");
   const e = ownerCopy && !b.email ? normaliseEmail(ctx.user!.email) : email(b);
   const ref = randomToken(9), key = randomToken(24);
   const physical = prod.kind === "physical";
-  const r = await ctx.env.DB.prepare(
-    "INSERT INTO orders(ref, key_hash, book_slug, amount_cents, currency, email, user_id, provider, marketing_consent, price_key, honor_note, fulfillment, created_at, visitor_id, promo_code) "
-    + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id",
-  ).bind(ref, await sha256Hex(key), prod.slug, ownerCopy ? 0 : pr.amount_cents, pr.currency, e, ctx.user?.id ?? null, mode, b.marketingConsent === true ? 1 : 0,
-    ownerCopy ? "owner" : pr.key, honorNote, physical ? "waiting" : null, nowIso(), visitorOf(ctx), promo?.code ?? null).first<{ id: number }>();
+  const args = [ref, await sha256Hex(key), prod.slug, ownerCopy ? 0 : pr.amount_cents, pr.currency, e, ctx.user?.id ?? null, mode,
+    b.marketingConsent === true ? 1 : 0, ownerCopy ? 'owner' : pr.key, honorNote, physical ? 'waiting' : null, nowIso(), visitorOf(ctx), promo?.code ?? null];
+  const insert = 'INSERT INTO orders(ref,key_hash,book_slug,amount_cents,currency,email,user_id,provider,marketing_consent,price_key,honor_note,fulfillment,created_at,visitor_id,promo_code) ';
+  let r: { id: number } | null;
+  if (gift) {
+    if (await ctx.env.DB.prepare("SELECT 1 FROM orders WHERE provider='gift' AND promo_code=? AND email=?").bind(promo!.code, e).first()) {
+      throw new HttpError(409, 'This code was already redeemed for this email. Your book is in My books, or use its emailed receipt.');
+    }
+    // D1 batch is a transaction. The INSERT sees the current limit and the reservation
+    // increments only when that exact order exists, so concurrent uses cannot overspend it.
+    const batch = await ctx.env.DB.batch([
+      ctx.env.DB.prepare(insert + `SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS
+        (SELECT 1 FROM promo_codes WHERE code=? AND active=1 AND (max_uses IS NULL OR uses<max_uses))
+        AND NOT EXISTS(SELECT 1 FROM orders WHERE provider='gift' AND promo_code=? AND email=?)`).bind(...args, promo!.code, promo!.code, e),
+      ctx.env.DB.prepare('UPDATE promo_codes SET uses=uses+1 WHERE code=? AND EXISTS(SELECT 1 FROM orders WHERE ref=?)').bind(promo!.code, ref),
+    ]);
+    if (!batch[0].meta.changes) throw new HttpError(409, 'This code has reached its use limit. Ask the owner for another.');
+    r = await ctx.env.DB.prepare('SELECT id FROM orders WHERE ref=?').bind(ref).first<{ id: number }>();
+  } else r = await ctx.env.DB.prepare(insert + 'VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id').bind(...args).first<{ id: number }>();
   const thanks = `/thanks/${ref}?key=${encodeURIComponent(key)}`;
-  if (ownerCopy) {
-    await audit(ctx, "order.owner_copy", `order:${ref}`, { product: prod.slug });
+  if (ownerCopy || gift) {
+    if (ownerCopy) await audit(ctx, "order.owner_copy", `order:${ref}`, { product: prod.slug });
     await markPaid(ctx, (await ctx.env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(r!.id).first<OrderRow>())!);
-    return json({ url: thanks, test: false, ownerCopy: true }, 201);
+    return json({ url: thanks, test: false, ownerCopy, gift }, 201);
   }
   await convert(ctx, "checkout", prod.slug, pr.amount_cents);
   if (mode === "test") return json({ url: `/checkout/test/${ref}?key=${encodeURIComponent(key)}`, test: true }, 201);
@@ -719,9 +759,9 @@ async function markPaid(ctx: Ctx, o: OrderRow, session?: Record<string, any> | n
   const res = await ctx.env.DB.prepare(
     "UPDATE orders SET status = 'paid', paid_at = ?, email = ?, subscriber_id = ?, ship_name = COALESCE(?, ship_name), ship_address = COALESCE(?, ship_address) WHERE id = ? AND status = 'pending'",
   ).bind(nowIso(), buyer || o.email, sub?.id ?? null, ship?.name ?? null, ship?.address ? JSON.stringify(ship.address) : null, o.id).run();
-  if (res.meta.changes && o.promo_code) await ctx.env.DB.prepare("UPDATE promo_codes SET uses = uses + 1 WHERE code = ?").bind(o.promo_code).run();
+  if (res.meta.changes && o.promo_code && o.provider !== 'gift') await ctx.env.DB.prepare("UPDATE promo_codes SET uses = uses + 1 WHERE code = ?").bind(o.promo_code).run();
   // an owner's copy is delivered like a sale but is not one: no sale notice, tag, sequence or count
-  if (res.meta.changes && sub && o.provider !== "owner") {
+  if (res.meta.changes && sub && !['owner','gift'].includes(o.provider)) {
     await recordSignup(ctx, sub.id, "purchase", o.book_slug);
     await convert(ctx, "purchase", o.book_slug, o.amount_cents, o.visitor_id);
     await enroll(ctx, sub.id, "purchase");
@@ -939,11 +979,12 @@ api.get("/mailer/outbox", async (ctx) => {
   const limit = Math.min(200, Number(ctx.url.searchParams.get("limit") || 50));
   const now = nowIso(), lease = nowIso(10 * 60_000);
   const rows = (await ctx.env.DB.prepare(
-    `SELECT o.id, o.to_email, o.kind, o.subject, o.html, o.text, o.subscriber_id, i.from_name, i.from_email, i.reply_to, i.archive_bcc, i.key identity
+    `SELECT o.id, o.to_email, o.kind, o.subject, o.html, o.text, o.reply_headers, o.subscriber_id, i.from_name, i.from_email, i.reply_to, i.archive_bcc, i.key identity
      FROM outbox o JOIN identities i ON i.key = o.identity
      WHERE (o.status = 'queued' OR (o.status = 'sending' AND o.lease_until < ?)) AND o.attempts < 6
+     AND (o.not_before IS NULL OR o.not_before <= ?) AND (o.kind NOT IN ('campaign','sequence') OR ? = 1)
      ORDER BY CASE o.kind WHEN 'confirm' THEN 0 WHEN 'transactional' THEN 1 ELSE 2 END, o.id LIMIT ?`,
-  ).bind(now, limit).all<Record<string, any>>()).results;
+  ).bind(now, now, await marketingReady(ctx) ? 1 : 0, limit).all<Record<string, any>>()).results;
   const base = (ctx.env.PUBLIC_URL || ctx.url.origin).replace(/\/$/, "");
   const out = [];
   for (const r of rows) {
@@ -951,9 +992,9 @@ api.get("/mailer/outbox", async (ctx) => {
     const marketing = r.kind === "campaign" || r.kind === "sequence";
     const unsub = marketing && r.subscriber_id ? await import("./mail").then((m) => m.subscriberToken(ctx.env, "unsub", r.subscriber_id)) : null;
     out.push({
-      id: r.id, identity: r.identity, to: r.to_email, subject: r.subject, html: r.html, text: r.text,
+      id: r.id, kind: r.kind, identity: r.identity, to: r.to_email, subject: r.subject, html: r.html, text: r.text,
       from: `${r.from_name} <${r.from_email}>`, replyTo: r.reply_to, archiveBcc: r.archive_bcc,
-      headers: unsub ? { "List-Unsubscribe": `<${base}/api/u/${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : {},
+      headers: { ...JSON.parse(r.reply_headers || '{}'), ...(unsub ? { "List-Unsubscribe": `<${base}/api/u/${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : {}) },
     });
   }
   return json({ messages: out, queuedBySequences });
@@ -965,11 +1006,11 @@ api.post("/mailer/report", async (ctx) => {
   const results = Array.isArray(b.results) ? b.results.slice(0, 500) : [];
   for (const r of results as Record<string, any>[]) {
     const id = Number(r.id), status = String(r.status);
-    if (!["sent", "failed", "bounced", "complained", "retry"].includes(status)) continue;
+    if (!["sent", "failed", "bounced", "complained", "retry", "cancelled"].includes(status)) continue;
     const row = await ctx.env.DB.prepare("SELECT to_email FROM outbox WHERE id = ?").bind(id).first<{ to_email: string }>();
     if (!row) continue;
     if (status === "retry") {
-      await ctx.env.DB.prepare("UPDATE outbox SET status = 'queued', lease_until = NULL, error = ? WHERE id = ?").bind(String(r.error || "").slice(0, 300), id).run();
+      await ctx.env.DB.prepare("UPDATE outbox SET status = 'queued', lease_until = NULL, attempts=MAX(0,attempts-1), error = ? WHERE id = ?").bind(String(r.error || "").slice(0, 300), id).run();
       continue;
     }
     await ctx.env.DB.prepare("UPDATE outbox SET status = ?, message_id = COALESCE(?, message_id), error = ?, sent_at = CASE WHEN ? = 'sent' THEN ? ELSE sent_at END WHERE id = ?")
@@ -985,13 +1026,20 @@ api.post("/mailer/report", async (ctx) => {
 // ================================================================ admin: the list, campaigns, sequences, analytics
 
 api.get("/admin/list", async (ctx) => {
-  requireAdmin(ctx);
+  requireOwner(ctx);
   const db = ctx.env.DB;
+  const before = Number(ctx.url.searchParams.get('before')) || Number.MAX_SAFE_INTEGER;
+  const q = (ctx.url.searchParams.get('q') || '').slice(0, 200);
+  const status = ctx.url.searchParams.get('status') || 'all';
   const subs = (await db.prepare(
     `SELECT s.id, s.email, s.name, s.status, s.marketing_consent, s.source, s.first_source, s.first_campaign, s.created_at, s.confirmed_at,
             (SELECT GROUP_CONCAT(tag, ',') FROM subscriber_tags t WHERE t.subscriber_id = s.id) tags
-     FROM subscribers s ORDER BY s.id DESC LIMIT 500`,
-  ).all()).results;
+     FROM subscribers s WHERE s.id < ? AND (?='all' OR s.status=?)
+     AND (s.email LIKE ? OR COALESCE(s.name,'') LIKE ? OR EXISTS(SELECT 1 FROM subscriber_tags t WHERE t.subscriber_id=s.id AND t.tag LIKE ?))
+     ORDER BY s.id DESC LIMIT 100`,
+  ).bind(before,status,status,`%${q}%`,`%${q}%`,`%${q}%`).all()).results;
+  const counts = (await db.prepare('SELECT status,COUNT(*) n FROM subscribers GROUP BY status').all<{status:string;n:number}>()).results;
+  const mailable = await db.prepare("SELECT COUNT(*) n FROM subscribers s WHERE s.status='confirmed' AND s.marketing_consent=1 AND NOT EXISTS(SELECT 1 FROM suppressions x WHERE x.email=s.email)").first<{n:number}>();
   const campaigns = (await db.prepare(
     `SELECT c.*, (SELECT COUNT(*) FROM outbox o WHERE o.campaign_id = c.id AND o.status = 'sent') sent,
             (SELECT COUNT(DISTINCT e.outbox_id) FROM email_events e JOIN outbox o ON o.id = e.outbox_id WHERE o.campaign_id = c.id AND e.kind = 'open') opened,
@@ -1002,11 +1050,13 @@ api.get("/admin/list", async (ctx) => {
   const steps = (await db.prepare("SELECT * FROM sequence_steps ORDER BY sequence, step").all()).results;
   const identities = (await db.prepare("SELECT * FROM identities").all()).results;
   const outbox = (await db.prepare("SELECT status, kind, COUNT(*) n FROM outbox GROUP BY status, kind").all()).results;
-  return json({ subscribers: subs, campaigns, sequences, steps, identities, outbox, postalAddressSet: Boolean(ctx.env.MAIL_POSTAL_ADDRESS), mailerSet: Boolean(ctx.env.MAILER_TOKEN) });
+  return json({ subscribers: subs, next: subs.length === 100 ? String(subs.at(-1)!.id) : null,
+    counts: Object.fromEntries(counts.map(c => [c.status,c.n])), total: counts.reduce((n,c) => n+c.n,0), mailable: mailable?.n || 0,
+    campaigns, sequences, steps, identities, outbox, postalAddressSet: Boolean(await postalAddress(ctx)), mailerSet: Boolean(ctx.env.MAILER_TOKEN), marketingConfigured: await marketingReady(ctx) });
 });
 
 api.post("/admin/tags", async (ctx) => {
-  requireAdmin(ctx);
+  requireOwner(ctx);
   const b = await body(ctx);
   const tag = text(b, "tag", { min: 1, max: 40, required: true })!.toLowerCase();
   const ids = (Array.isArray(b.ids) ? b.ids : []).map(Number).filter((n) => Number.isFinite(n)).slice(0, 500);
@@ -1018,7 +1068,7 @@ api.post("/admin/tags", async (ctx) => {
 });
 
 api.post("/admin/campaigns", async (ctx) => {
-  requireAdmin(ctx);
+  requireOwner(ctx);
   const b = await body(ctx);
   const identity = text(b, "identity", { max: 20, required: true })!;
   if (!(await ctx.env.DB.prepare("SELECT 1 FROM identities WHERE key = ?").bind(identity).first())) throw new HttpError(400, "No such identity.");
@@ -1030,13 +1080,13 @@ api.post("/admin/campaigns", async (ctx) => {
 });
 
 api.post("/admin/campaigns/:id/queue", async (ctx) => {
-  requireAdmin(ctx);
+  requireOwner(ctx);
   return json({ queued: await queueCampaign(ctx, Number(ctx.params.id)) });
 });
 
 /** Send a draft to the admin alone, ignoring the segment -- to read it as a reader will. */
 api.post("/admin/campaigns/:id/test", async (ctx) => {
-  const u = requireAdmin(ctx);
+  const u = requireOwner(ctx);
   const c = await ctx.env.DB.prepare("SELECT * FROM campaigns WHERE id = ?").bind(Number(ctx.params.id)).first<{ id: number; identity: string; subject: string; body: string }>();
   if (!c) throw new HttpError(404, "No such campaign.");
   const s = await upsertSubscriber(ctx, { email: u.email, name: u.display_name, source: "admin" });
@@ -1045,7 +1095,7 @@ api.post("/admin/campaigns/:id/test", async (ctx) => {
 });
 
 api.patch("/admin/sequences/:key", async (ctx) => {
-  requireAdmin(ctx);
+  requireOwner(ctx);
   const b = await body(ctx);
   if ("active" in b) await ctx.env.DB.prepare("UPDATE sequences SET active = ? WHERE key = ?").bind(b.active === true ? 1 : 0, ctx.params.key).run();
   if (b.step !== undefined) {

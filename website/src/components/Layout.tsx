@@ -75,7 +75,7 @@ export default function Layout() {
             <NavLink to="/account" className="btn-ghost !py-1.5">{me ? me.displayName : "Sign in"}</NavLink>
             {me && <button type="button" className="muted hover:text-[var(--ink)] text-sm" onClick={signOut}>Sign out</button>}
           </nav>
-          <button className="md:hidden btn-ghost !py-1.5" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
+          <button className="xl:hidden btn-ghost !py-1.5" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
         </div>
         {open && (
           <nav className="md:hidden border-t px-4 py-3 grid gap-3" style={{ borderColor: "var(--line)" }}>
@@ -87,8 +87,8 @@ export default function Layout() {
                 {TOOL_GROUPS.filter((g) => !g.staff || isStaff(me)).map((g) => (
                   <div key={g.title} className="grid gap-1.5">
                     <p className="text-[11px] uppercase tracking-[0.15em] muted">{g.title}</p>
-                    {g.items.map((t) => t.external
-                      ? <a key={t.key} href={t.to} target="_blank" rel="noopener">{t.label} &#8599;</a>
+                    {g.items.map((t) => t.external || t.fullPage
+                      ? <a key={t.key} href={t.to} target={t.external ? '_blank' : undefined} rel="noopener">{t.label} {t.external && '↗'}</a>
                       : <NavLink key={t.key} to={t.to} onClick={() => setOpen(false)}>{t.label}</NavLink>)}
                   </div>
                 ))}
@@ -113,6 +113,8 @@ export default function Layout() {
             <Link to="/portal">Portal</Link>
             <Link to="/network">Pads</Link>
             <Link to="/back">Back it</Link>
+            <Link to="/ai">AI Projects</Link>
+            <Link to="/socials">Socials</Link>
             <Link to="/domes">Dome classes</Link>
             <Link to="/kids">Kids' book</Link>
             <Link to="/software">Software</Link>
@@ -167,9 +169,9 @@ function ToolsMenu({ staff }: { staff: boolean }) {
             {groups.map((g) => (
               <div key={g.title} className="grid gap-1 content-start">
                 <p className="text-[11px] uppercase tracking-[0.15em] muted font-semibold">{g.title}</p>
-                {g.items.map((t) => t.external ? (
-                  <a key={t.key} role="menuitem" href={t.to} target="_blank" rel="noopener" className="rounded px-2 py-1 hover:bg-[var(--line)]">
-                    <span className="font-semibold">{t.label} &#8599;</span><span className="block text-xs muted">{t.blurb}</span></a>
+                {g.items.map((t) => t.external || t.fullPage ? (
+                  <a key={t.key} role="menuitem" href={t.to} target={t.external ? '_blank' : undefined} rel="noopener" className="rounded px-2 py-1 hover:bg-[var(--line)]">
+                    <span className="font-semibold">{t.label} {t.external && '↗'}</span><span className="block text-xs muted">{t.blurb}</span></a>
                 ) : (
                   <Link key={t.key} role="menuitem" to={t.to} className="rounded px-2 py-1 hover:bg-[var(--line)]">
                     <span className="font-semibold">{t.label}</span><span className="block text-xs muted">{t.blurb}</span></Link>
@@ -183,3 +185,4 @@ function ToolsMenu({ staff }: { staff: boolean }) {
     </div>
   );
 }
+

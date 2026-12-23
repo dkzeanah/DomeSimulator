@@ -52,6 +52,12 @@ const Domes = lazy(() => import("./pages/Domes"));
 const DomeClassPage = lazy(() => import("./pages/Domes").then((m) => ({ default: m.DomeClassPage })));
 const AdminStudio = lazy(() => import("./pages/AdminStudio"));
 const AdminProjects = lazy(() => import("./pages/AdminProjects"));
+const AdminAI = lazy(() => import("./pages/AdminAI"));
+const AdminApps = lazy(() => import("./pages/AdminApps"));
+const AdminMail = lazy(() => import("./pages/AdminMail"));
+const AdminBooks = lazy(() => import("./pages/AdminBooks"));
+const Projects = lazy(() => import("./pages/Projects"));
+const Socials = lazy(() => import("./pages/Socials"));
 const Learn = lazy(() => import("./pages/Learn"));
 const Community = lazy(() => import("./pages/Community"));
 const GeodesicCalculator = lazy(() => import("./pages/tools/Geodesic"));
@@ -79,6 +85,8 @@ export default function App() {
             <Route path="book/read/:slug" element={<BookChapter />} />
             <Route path="sample" element={<Sample />} />
             <Route path="start" element={<Start />} />
+            <Route path="ai/:slug?" element={<Projects />} />
+            <Route path="socials" element={<Socials />} />
             <Route path="build" element={<Build />} />
             <Route path="network" element={<Network />} />
             <Route path="back" element={<Back />} />
@@ -118,8 +126,12 @@ export default function App() {
             <Route path="domes" element={<Domes />} />
             <Route path="domes/:longIn" element={<DomeClassPage />} />
             <Route path="admin" element={<Admin />} />
+            <Route path="admin/apps" element={<AdminApps />} />
+            <Route path="admin/inbox" element={<AdminMail />} />
+            <Route path="admin/books" element={<AdminBooks />} />
             <Route path="admin/studio" element={<AdminStudio />} />
             <Route path="admin/projects" element={<AdminProjects />} />
+            <Route path="admin/ai" element={<AdminAI />} />
             <Route path="admin/list" element={<AdminList />} />
             <Route path="admin/analytics" element={<AdminAnalytics />} />
             <Route path="admin/users" element={<AdminUsers />} />

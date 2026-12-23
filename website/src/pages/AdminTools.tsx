@@ -73,7 +73,9 @@ export default function AdminTools() {
         )}
       </Panel>
 
-      <Panel kicker="On your computer" title="The studio">
+      <Panel kicker="Local and cloud editions" title="The studio">
+        <p className="text-sm mb-3">Local tools remain available without cloud-compute charges. Website editions are awaiting cloud activation; customer pricing and billing remain unpublished.</p>
+        <div className="flex flex-wrap gap-2 mb-4">{[["Episode Director", "/director"], ["Season room", "/season"], ["Modeller (full)", "/"], ["Lesson Studio", "/lesson?lesson=2v"]].map(([label,path]) => <a key={path} className="btn-ghost" href={`/admin/production${path}`}>{label} · website</a>)}</div>
         <p className="text-sm mb-3">Start it with <code>py -3.12 -m sketch_claude serve</code>, then open:</p>
         <div className="flex flex-wrap gap-2">
           {[["Episode Director: the visual episode editor", "/director"], ["Season room", "/season"], ["Modeller (every setting)", "/"], ["Lesson Studio", "/lesson?lesson=2v"]].map(([label, path]) => (

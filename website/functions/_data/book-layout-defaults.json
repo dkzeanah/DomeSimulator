@@ -1,0 +1,47 @@
+{
+  "body": {
+    "font": "Georgia",
+    "size": 12,
+    "leading": 1.4,
+    "colour": "#2c1e14",
+    "align": "left",
+    "weight": 400,
+    "italic": false
+  },
+  "title": {
+    "font": "Rockwell Extra Bold",
+    "size": 36,
+    "leading": 1.1,
+    "colour": "#964818",
+    "align": "center",
+    "weight": 800,
+    "italic": false
+  },
+  "heading": {
+    "font": "Rockwell",
+    "size": 20,
+    "leading": 1.2,
+    "colour": "#964818",
+    "align": "left",
+    "weight": 700,
+    "italic": false
+  },
+  "caption": {
+    "font": "Georgia",
+    "size": 9,
+    "leading": 1.3,
+    "colour": "#6e5c48",
+    "align": "left",
+    "weight": 400,
+    "italic": true
+  },
+  "folio": {
+    "font": "Georgia",
+    "size": 9,
+    "leading": 1,
+    "colour": "#8c7860",
+    "align": "center",
+    "weight": 400,
+    "italic": false
+  }
+}

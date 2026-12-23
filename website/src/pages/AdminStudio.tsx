@@ -123,7 +123,7 @@ function InvitePanel({ onDone }: { onDone: (m: string) => void }) {
   );
 }
 
-function PromoPanel({ onDone }: { onDone: (m: string) => void }) {
+export function PromoPanel({ onDone }: { onDone: (m: string) => void }) {
   const { products } = useCatalogue();
   const [data, setData] = useState<{ promos: Promo[]; gated: Gated[] } | null>(null);
   const [f, setF] = useState({ target: "", code: "", maxUses: "", note: "" });
@@ -134,8 +134,8 @@ function PromoPanel({ onDone }: { onDone: (m: string) => void }) {
   const priceOf = (product: string, key: string) => data?.gated.find((g) => g.product === product && g.key === key);
   const act = async (fn: () => Promise<unknown>, m: string) => { setError(null); try { await fn(); await load(); onDone(m); } catch (e) { setError((e as Error).message); } };
   return (
-    <Panel kicker="For friends" title="Promo codes">
-      <p className="text-sm muted mb-3">A promo code unlocks a book's friend price at checkout. Make one per person, or one to share; set a limit if you like. Only paid orders count as uses.</p>
+    <Panel kicker="For friends" title="Owner gifts and promo codes">
+      <p className="text-sm muted mb-3">Choose Owner gift for the complete book free, with no card. Friend prices give a discount. Make a code per person or share one with a use limit; turn it off whenever you like.</p>
       <form className="grid gap-2 text-sm" onSubmit={(e) => {
         e.preventDefault();
         const [product, priceKey] = f.target.split("|");
@@ -165,7 +165,10 @@ function PromoPanel({ onDone }: { onDone: (m: string) => void }) {
                 <span className="muted"> -- {title(p.product)}{g ? ` for ${money(g.amount_cents)}` : ""}</span>
                 <span className="block text-xs muted">{p.uses}{p.max_uses != null ? ` of ${p.max_uses}` : ""} used{p.note ? ` -- ${p.note}` : ""}</span>
               </div>
-              <button className="btn-ghost !py-1 !px-2 text-xs" onClick={() => void act(() => api(`/admin/promos/${encodeURIComponent(p.code)}`, { method: "PATCH", body: { active: !p.active } }), p.active ? "Code switched off." : "Code switched on.")}>{p.active ? "Switch off" : "Switch on"}</button>
+              <div className="flex gap-2">
+                <button className="btn-ghost !py-1 !px-2 text-xs" onClick={() => void navigator.clipboard.writeText(p.code).then(() => onDone('Code copied.'))}>Copy code</button>
+                <button className="btn-ghost !py-1 !px-2 text-xs" onClick={() => void act(() => api(`/admin/promos/${encodeURIComponent(p.code)}`, { method: "PATCH", body: { active: !p.active } }), p.active ? "Code switched off." : "Code switched on.")}>{p.active ? "Switch off" : "Switch on"}</button>
+              </div>
             </div>
           );
         }) : <p className="muted">No promo codes yet.</p>}

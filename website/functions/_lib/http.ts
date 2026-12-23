@@ -6,6 +6,9 @@ export interface Env {
   DB: D1Database;
   BOOKS?: R2Bucket;
   MEDIA?: R2Bucket; // the films on /episodes (zeanahlab-media), shared by the live site and staging
+  PRIVATE?: R2Bucket; // owner mail, manuscript revisions and build proofs; never public
+  PRODUCTION_STUDIO?: Fetcher; // optional private cloud compute service; absent until approved
+  PRODUCTION_STUDIO_KEY?: string; // dedicated service credential; never sent to browsers
   GITHUB_TOKEN?: string; // the dashboard's staging -> live button: Actions read and write on the repository
   GITHUB_REPO?: string; // owner/name; defaults to dkzeanah/DomeSimulator
   PUBLIC_URL?: string;
@@ -19,6 +22,10 @@ export interface Env {
   STRIPE_INVOICES?: string; // "1": Stripe makes and emails an invoice for every purchase
   MAILER_TOKEN?: string; // the owner's mail program presents this to collect the queue
   MAIL_POSTAL_ADDRESS?: string; // required by law in marketing email; marketing is refused without it
+  RESEND_API_KEY?: string; // promotional delivery only; account mail stays on Cloudflare
+  RESEND_WEBHOOK_SECRET?: string;
+  BOOK_BUILDER_TOKEN?: string; // scoped local renderer bridge, not an owner session
+  BOOK_BUILD_MODE?: string; // local by default; cloud only after compute approval
   OPS_TOKEN?: string; // the zeanahlab-ops Worker presents this to run the clock
   AI?: Ai; // Workers AI (the [ai] binding)
 }

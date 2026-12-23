@@ -13,6 +13,7 @@
 import facts from "../../src/generated/facts.json";
 import { hmac, sameString } from "./crypto";
 import { Ctx, Env, HttpError, nowIso } from "./http";
+import { marketingReady, postalAddress } from './mail_settings';
 
 export type Kind = "confirm" | "transactional" | "campaign" | "sequence";
 const MARKETING: Kind[] = ["campaign", "sequence"];
@@ -95,7 +96,7 @@ export async function mayMail(ctx: Ctx, s: Sub, kind: Kind): Promise<string | nu
   if (MARKETING.includes(kind)) {
     if (!s.marketing_consent) return "no consent";
     if (s.status !== "confirmed") return `not confirmed (${s.status})`;
-    if (!ctx.env.MAIL_POSTAL_ADDRESS) return "no postal address set (MAIL_POSTAL_ADDRESS)";
+    if (!await postalAddress(ctx)) return "no postal address set (MAIL_POSTAL_ADDRESS)";
   }
   return null;
 }
@@ -105,6 +106,7 @@ export async function enqueue(ctx: Ctx, o: {
   sub: Sub; identity: string; kind: Kind; subject: string; body: string;
   campaignId?: number | null; sequence?: string | null; step?: number | null; extraTokens?: Record<string, string>;
   dedupeKey?: string;
+  headers?: Record<string, string>; origin?: string; notBefore?: string | null;
 }): Promise<{ id: number | null; why?: string }> {
   const why = await mayMail(ctx, o.sub, o.kind);
   if (why) return { id: null, why };
@@ -113,17 +115,18 @@ export async function enqueue(ctx: Ctx, o: {
   let text = fill(o.body, t);
   const base = site(ctx.env, ctx);
   const r = await ctx.env.DB.prepare(
-    "INSERT INTO outbox(subscriber_id, to_email, identity, kind, campaign_id, sequence, step, subject, html, text, created_at, dedupe_key) VALUES(?, ?, ?, ?, ?, ?, ?, ?, '', '', ?, ?) ON CONFLICT DO NOTHING RETURNING id",
-  ).bind(o.sub.id, o.sub.email, o.identity, o.kind, o.campaignId ?? null, o.sequence ?? null, o.step ?? null, subject, nowIso(), o.dedupeKey ?? null).first<{ id: number }>();
+    "INSERT INTO outbox(subscriber_id, to_email, identity, kind, campaign_id, sequence, step, subject, html, text, created_at, dedupe_key, status, reply_headers, origin, not_before) VALUES(?, ?, ?, ?, ?, ?, ?, ?, '', '', ?, ?, 'building', ?, ?, ?) ON CONFLICT DO NOTHING RETURNING id",
+  ).bind(o.sub.id, o.sub.email, o.identity, o.kind, o.campaignId ?? null, o.sequence ?? null, o.step ?? null, subject, nowIso(), o.dedupeKey ?? null,
+    JSON.stringify(o.headers || {}), o.origin || 'site', o.notBefore || null).first<{ id: number }>();
   if (!r) return { id: null, why: "already queued" };
   const id = r!.id;
   if (MARKETING.includes(o.kind)) {
     const unsub = `${base}/unsubscribe?t=${await subscriberToken(ctx.env, "unsub", o.sub.id)}`;
-    text += `\n\n--\nYou are getting this because you asked for build updates at ${base}.\nUnsubscribe in one click: ${unsub}\n${ctx.env.MAIL_POSTAL_ADDRESS}`;
+    text += `\n\n--\nYou are getting this because you asked for build updates at ${base}.\nUnsubscribe in one click: ${unsub}\n${await postalAddress(ctx)}`;
   }
   let html = `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#1d1a15;max-width:600px">${toHtml(text)}</div>`;
   html = await track(ctx.env, base, id, html);
-  await ctx.env.DB.prepare("UPDATE outbox SET html = ?, text = ? WHERE id = ?").bind(html, text, id).run();
+  await ctx.env.DB.prepare("UPDATE outbox SET html = ?, text = ?, status = 'queued' WHERE id = ?").bind(html, text, id).run();
   return { id };
 }
 
@@ -183,10 +186,11 @@ export async function tick(ctx: Ctx) {
 
 /** A campaign to its segment: confirmed, consenting, not suppressed, optionally by tag/source. */
 export async function queueCampaign(ctx: Ctx, campaignId: number) {
-  const c = await ctx.env.DB.prepare("SELECT * FROM campaigns WHERE id = ?").bind(campaignId).first<{ id: number; identity: string; subject: string; body: string; segment: string; status: string }>();
+  if (!await marketingReady(ctx)) throw new HttpError(409, 'Connect Resend before queuing promotional mail. Your draft is saved.');
+  const c = await ctx.env.DB.prepare("SELECT * FROM campaigns WHERE id = ?").bind(campaignId).first<{ id: number; identity: string; subject: string; body: string; segment: string; status: string; not_before: string | null }>();
   if (!c) throw new HttpError(404, "No such campaign.");
   if (c.status !== "draft") throw new HttpError(409, "This campaign has already been queued.");
-  if (!ctx.env.MAIL_POSTAL_ADDRESS) throw new HttpError(400, "Set MAIL_POSTAL_ADDRESS (the postal address the law requires in marketing email) first.");
+  if (!await postalAddress(ctx)) throw new HttpError(400, 'Add your postal address in Mail settings before queuing promotions.');
   const seg = JSON.parse(c.segment || "{}") as { tags?: string[]; source?: string };
   let sql = "SELECT id, email, name, marketing_consent, status FROM subscribers s WHERE status = 'confirmed' AND marketing_consent = 1 AND email NOT IN (SELECT email FROM suppressions)";
   const args: unknown[] = [];
@@ -194,7 +198,7 @@ export async function queueCampaign(ctx: Ctx, campaignId: number) {
   for (const tag of seg.tags || []) { sql += " AND EXISTS (SELECT 1 FROM subscriber_tags t WHERE t.subscriber_id = s.id AND t.tag = ?)"; args.push(tag); }
   const subs = (await ctx.env.DB.prepare(sql).bind(...args).all<Sub>()).results;
   let n = 0;
-  for (const s of subs) if ((await enqueue(ctx, { sub: s, identity: c.identity, kind: "campaign", subject: c.subject, body: c.body, campaignId: c.id })).id) n++;
+  for (const s of subs) if ((await enqueue(ctx, { sub: s, identity: c.identity, kind: "campaign", subject: c.subject, body: c.body, campaignId: c.id, notBefore: c.not_before, dedupeKey: `campaign:${c.id}:${s.id}` })).id) n++;
   await ctx.env.DB.prepare("UPDATE campaigns SET status = 'queued', queued_count = ?, queued_at = ? WHERE id = ?").bind(n, nowIso(), c.id).run();
   return n;
 }

@@ -1,0 +1,10 @@
+numpy>=1.26,<3
+pygame-ce>=2.5,<3
+moderngl>=5.8,<6
+edge-tts>=7.3.1,<8
+markdown>=3.7,<4
+PyMuPDF>=1.24,<2
+Pillow>=10,<13
+matplotlib>=3.8,<4
+scipy>=1.12,<2
+boto3>=1.35,<2

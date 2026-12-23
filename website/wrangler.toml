@@ -33,6 +33,10 @@ bucket_name = "zeanahlab-books"
 binding = "MEDIA"
 bucket_name = "zeanahlab-media"
 
+[[r2_buckets]]
+binding = "PRIVATE"
+bucket_name = "zeanahlab-private"
+
 # Workers AI (Workers Paid): reads new listings for spam, writes the Monday report's short
 # reading and update drafts, answers the owner's questions from counted numbers. Runs on
 # Cloudflare's own GPUs; every call is logged in ai_runs. functions/_lib/ai.ts.
@@ -73,3 +77,7 @@ bucket_name = "zeanahlab-media"
 
 [env.preview.ai]
 binding = "AI"
+
+[[env.preview.r2_buckets]]
+binding = "PRIVATE"
+bucket_name = "zeanahlab-private-staging"

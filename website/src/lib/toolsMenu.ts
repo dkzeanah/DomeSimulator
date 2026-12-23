@@ -3,7 +3,7 @@
 // account may open it; `staff` items show only to the owner and managers. Studio tools run on the
 // owner's computer (py -3.12 -m sketch_claude serve), so their links are to 127.0.0.1.
 
-export interface ToolLink { key: string; label: string; to: string; blurb: string; external?: boolean; staff?: boolean }
+export interface ToolLink { key: string; label: string; to: string; blurb: string; external?: boolean; fullPage?: boolean; staff?: boolean }
 export interface ToolGroup { title: string; staff?: boolean; items: ToolLink[] }
 
 const STUDIO = "http://127.0.0.1:8767";
@@ -36,6 +36,16 @@ export const TOOL_GROUPS: ToolGroup[] = [
       { key: "trial", label: "Software trial", to: "/software", blurb: "Try each tool before you buy it." },
       { key: "episodes", label: "Episodes", to: "/episodes", blurb: "Level With Me: the dome's own series." },
       { key: "films", label: "Films", to: "/films", blurb: "Every other film, free to watch." },
+    ],
+  },
+  {
+    title: "Website studio (awaiting activation)",
+    staff: true,
+    items: [
+      { key: "cloud-director", label: "Episode Director · website", to: "/admin/production/director", blurb: "Cloud edition awaiting compute activation.", fullPage: true, staff: true },
+      { key: "cloud-season", label: "Season room · website", to: "/admin/production/season", blurb: "Cloud edition awaiting compute activation.", fullPage: true, staff: true },
+      { key: "cloud-modeller", label: "Modeller · website", to: "/admin/production/", blurb: "Cloud edition awaiting compute activation.", fullPage: true, staff: true },
+      { key: "cloud-lessons", label: "Lesson Studio · website", to: "/admin/production/lesson?lesson=2v", blurb: "Cloud edition awaiting compute activation.", fullPage: true, staff: true },
     ],
   },
   {

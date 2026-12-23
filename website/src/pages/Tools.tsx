@@ -193,9 +193,9 @@ export function ToolsPage() {
             {g.items.map((t) => {
               const locked = me && access.has(t.key) && !access.get(t.key);
               return (
-                <Panel key={t.key} kicker={t.external ? "On your computer: py -3.12 -m sketch_claude serve" : locked ? "Locked" : me && access.get(t.key) ? "Yours" : "Open"} title={t.label}>
+                <Panel key={t.key} kicker={t.fullPage ? 'Cloud edition: awaiting activation' : t.external ? "On your computer: py -3.12 -m sketch_claude serve" : locked ? "Locked" : me && access.get(t.key) ? "Yours" : "Open"} title={t.label}>
                   <p className="text-sm mb-3">{t.blurb}</p>
-                  {t.external ? <a className="btn" href={t.to} target="_blank" rel="noopener">Open</a>
+                  {t.external || t.fullPage ? <a className="btn" href={t.to} target={t.external ? '_blank' : undefined} rel="noopener">Open</a>
                     : locked ? <Link className="btn-ghost" to={`/software#${t.key === "domesketch" ? "dome-sketch" : t.key === "wedgebuilder" ? "wedge-builder" : t.key}`}>How to open it</Link>
                     : <Link className="btn" to={t.to}>Open</Link>}
                 </Panel>
