@@ -1,9 +1,11 @@
 # The library
 
-670 outputs of 442 concepts, 39.57 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+672 outputs of 444 concepts, 40.87 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
+| 0673 | [web-attempt-v1-deepseek-teaser](0673-web-attempt-v1-deepseek-teaser/web-attempt-v1-deepseek-teaser.mp4) | v1 | 2026-12-23 | video | 46.7 MB |
+| 0672 | [web-attempt-v1-deepseek](0672-web-attempt-v1-deepseek/web-attempt-v1-deepseek.mp4) | v1 | 2026-12-23 | video | 1.25 GB |
 | 0671 | [web-bring-your-own-dome-teaser](0671-web-bring-your-own-dome-teaser/web-bring-your-own-dome-teaser.mp4) | v1 | 2026-12-23 | video | 40.7 MB |
 | 0670 | [level-with-me-ai-reel](0670-level-with-me-ai-reel-v3/level-with-me-ai-reel-v3.mp4) | v3 | 2026-12-23 | video | 56.1 MB |
 | 0669 | [web-bring-your-own-dome](0669-web-bring-your-own-dome/web-bring-your-own-dome.mp4) | v1 | 2026-12-23 | video | 994.8 MB |
