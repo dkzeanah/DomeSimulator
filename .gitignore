@@ -109,7 +109,13 @@ wedge_zome/settings.json
 
 # zeanahlab.com: the owner's private brief never goes to GitHub
 website/private/
+# the inbox Worker's dry-run build: private mail handling, never on GitHub
+website/inbox/private/
+website/public/admin/books/editor/
 website/node_modules/
+cloud_studio/node_modules/
+cloud_studio/.cloudflare/
+cloud_studio/dist/
 website/dist/
 website/dist-ssr/
 website/.wrangler/
@@ -125,3 +131,7 @@ tmp/sketch-claude-drafts/
 
 # the owner's own unlocked Dome Sketch (mysketch/serve.py), kept apart from the website's copy
 mysketch/
+
+# this machine's paths: kept local
+.mcp.json
+Start-Atlas-Control.cmd
