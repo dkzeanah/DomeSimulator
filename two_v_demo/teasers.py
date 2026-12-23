@@ -130,7 +130,7 @@ SPECS: dict[str, TeaserSpec] = {
         beats=(
             Beat("bus", "A missing report might mean a broken wire. It doesn't mean a cold roof."),
             Beat("floor", "A damp patch near the door? Show me where to look."),
-            Beat("comfort", "Could I cool just the patch above my desk?"),
+            Beat("flood", "Getting hot? Flood just that triangle."),
             Beat("vision", "Could my workshop remember where I left the saw?"),
         ),
         cta="Explore the design at Zeanah Lab dot com slash club.",

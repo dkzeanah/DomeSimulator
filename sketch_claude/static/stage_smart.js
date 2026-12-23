@@ -6,6 +6,10 @@ import { chainsaw, Flow, glow, span } from "/static/motion.js";
 export { buildWorld } from "/static/stage_thousand.js";
 
 const BLUE = [0.10, 0.65, 1.0], GOLD = "#ffd27a", TEAL = "#94e6e7";
+const HOT = [1.0, 0.28, 0.05], WATER = [0.15, 0.55, 1.0], AMBER = [1.0, 0.62, 0.15], CYAN = [0.35, 0.95, 0.95];
+const RED = [1.0, 0.12, 0.10], WHITE = [0.85, 0.88, 0.92];
+const GOLD_RGB = [1.0, 0.82, 0.48];
+const mix = (a, b, k) => a.map((v, i) => v * (1 - k) + b[i] * k);
 const pulse = (t) => 0.68 + 0.32 * Math.cos(3 * t);
 
 export class Stage extends Cabin {
@@ -23,9 +27,25 @@ export class Stage extends Cabin {
     if (stage === "vision") return shot(this.lm.stump_top.clone().addScaledVector(up, 0.48)
       .addScaledVector(this.across, -0.38), 1.36, front, 4.7);
     if (stage === "comfort") return shot(this.E.clone().setZ(1.25), 2.20, this.facing.clone().addScaledVector(up, 0.10), 6.6);
+    if (stage === "air") return shot(this.C.clone().addScaledVector(up, this.R * 0.75), this.lm.deck_r * 1.05,
+      front, 12);
     if (stage === "alarms") return shot(this.C.clone().addScaledVector(this.doorRim().out, 2.8).setZ(1.35),
       3.15, this.doorRim().out.addScaledVector(this.across, 0.25).setZ(0.29), 10);
     return shot(this.C.clone().addScaledVector(up, this.R * 0.48), this.lm.deck_r, front, 11.6);
+  }
+
+  // Each panel's own colour and strength, in one pass (glow() sets a single colour for a set).
+  tint(panels, colorOf) {
+    panels.forEach((m, i) => {
+      const c = colorOf(i), mt = m.material;
+      if (mt && mt.emissive) mt.emissive.setRGB(c[0] * 0.6, c[1] * 0.6, c[2] * 0.6);
+    });
+  }
+
+  // The dome's crown, and the panels sorted into top, middle and lower thirds by height.
+  heights(points) {
+    const zs = points.map((v) => v.z), lo = Math.min(...zs), hi = Math.max(...zs);
+    return points.map((v) => Math.min(2, Math.floor(3 * (hi - v.z) / (hi - lo + 1e-6))));  // 0 top .. 2 lower
   }
 
   // Find a panel facing the lens in the solver's own ordering.
@@ -102,6 +122,122 @@ export class Stage extends Cabin {
       glow(zones, zones.map((_, i) => i < bands.length ? pulse(t + i) :
         Math.max(0, 1 - Math.abs(sweep - Math.floor(i / bands.length)))), BLUE);
       if (damp.visible) glow(zones, zones.map((_, i) => i === bands.length - 1 ? pulse(t) : 0));
+    };
+  }
+
+  // Getting hot: one triangle glows hot, then its own loop floods; then all forty, and the tank runs dry.
+  build_flood(g) {
+    const T = this.T, { panels, points, selected } = this.sensorMap(g), f = this.d.figures;
+    const loop = this.faces[selected].map((k) => this.dv[k].clone().lerp(this.C, -0.02).lerp(points[selected], 0.22));
+    loop.push(loop[0]);
+    const water = new Flow(T, { paths: [loop], count: 12, size: 0.04, length: 0.14, color: 0x58b8ff });
+    g.add(water.g);
+    const at = points[selected].clone().lerp(this.C, -0.18);
+    const hot = this.tag(g, "TOO HOT", at, 0.24, "#ff8a5c");
+    const wet = this.tag(g, `FLOODED · ${f.one_gpm} GAL/MIN · ${f.one_min} MIN`, at, 0.2, TEAL);
+    const all = this.tag(g, `ALL 40 · TANK EMPTY IN ${f.all_min} MIN`,
+      this.C.clone().setZ(this.C.z + this.R * 1.22), 0.24, GOLD);
+    const cue = this.cues({ hot: ["too hot", 0.18], flood: ["floods it", 0.36], all: ["all forty", 0.62] });
+    return (p, t) => {
+      const c = cue(), heat = span(p, c.hot - 0.04, c.hot + 0.04), flood = span(p, c.flood, c.flood + 0.06);
+      const every = span(p, c.all, c.all + 0.05);
+      hot.visible = heat > 0.5 && flood < 0.5;
+      wet.visible = flood >= 0.5 && every < 0.5;
+      all.visible = every >= 0.5;
+      water.pose(flood, t);
+      this.tint(panels, (i) => i === selected
+        ? mix(HOT.map((v) => v * heat * pulse(t)), WATER, flood)
+        : WATER.map((v) => v * every * (0.55 + 0.45 * Math.cos(2 * t + i))));
+    };
+  }
+
+  // Smoke: out through the crown, intake shut. Carbon monoxide: exhaust out the top, fresh air in at the rim.
+  build_air(g) {
+    const T = this.T, { panels, points } = this.sensorMap(g), band = this.heights(points), f = this.d.figures;
+    const up = new T.Vector3(0, 0, 1), crown = this.C.clone().addScaledVector(up, this.R * 0.98);
+    // The intake is drawn on the side facing the lens, where the fresh air can be seen going in.
+    const toward = this.facing.clone().setZ(0).normalize();
+    const rim = { out: toward }, inlet = this.C.clone().addScaledVector(toward, this.R * 0.95).setZ(this.C.z + 0.35);
+    const out = [...Array(8).keys()].map((i) => {
+      const a = i * Math.PI / 4, r = this.R * 0.45;
+      const low = this.C.clone().add(new T.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0.5));
+      const high = crown.clone().add(new T.Vector3(Math.cos(a) * 0.9, Math.sin(a) * 0.9, 1.6));
+      return [low, low.clone().lerp(crown, 0.6).setZ(crown.z - 0.4), crown, high];
+    });
+    const smoke = new Flow(T, { paths: out, count: 5, size: 0.06, length: 0.20, color: 0x8d8d8d });
+    const exhaust = new Flow(T, { paths: out, count: 5, size: 0.05, length: 0.20, color: 0xff9a4a });
+    const fresh = new Flow(T, { paths: [...Array(5).keys()].map((i) => {
+      const side = this.across.clone().multiplyScalar((i - 2) * 0.35);
+      const start = inlet.clone().addScaledVector(rim.out, 2.2).add(side);
+      return [start, inlet.clone().add(side), this.C.clone().add(side).setZ(this.C.z + 0.8)];
+    }), count: 5, size: 0.045, length: 0.18, color: 0x7ff3ea });
+    g.add(smoke.g, exhaust.g, fresh.g);
+    const top = crown.clone().addScaledVector(up, 2.0), low = this.C.clone().addScaledVector(this.across, this.R * 0.95)
+      .addScaledVector(toward, this.R * 0.55).setZ(this.C.z + this.R * 0.55);   // beside the dome, clear of the subtitles
+    const tSmoke = this.tag(g, "SMOKE · OUT THE TOP", top, 0.32, GOLD);
+    const tShut = this.tag(g, "INTAKE SHUT", low, 0.28, "#ff8a5c");
+    const tCo = this.tag(g, "CARBON MONOXIDE · EXHAUST", top, 0.32, "#ffb07a");
+    const tIn = this.tag(g, `FRESH AIR IN · ${f.room_m3} M³`, low, 0.26, TEAL);
+    const cue = this.cues({ smoke: ["Smoke detected", 0.06], intake: ["intake at the rim", 0.24],
+      co: ["Carbon monoxide detected", 0.45] });
+    return (p, t) => {
+      const c = cue(), s = span(p, c.smoke, c.smoke + 0.05) * (1 - span(p, c.co - 0.03, c.co)), co = span(p, c.co, c.co + 0.05);
+      smoke.pose(s, t); exhaust.pose(co, t); fresh.pose(co, t);
+      tSmoke.visible = s > 0.5; tShut.visible = s > 0.5 && p >= c.intake;
+      tCo.visible = tIn.visible = co > 0.5;
+      this.tint(panels, (i) => band[i] === 0 ? (s > 0.5 ? GOLD_RGB : AMBER).map((v) => v * Math.max(s, co) * pulse(t + i))
+        : band[i] === 2 && co > 0.5 ? CYAN.map((v) => v * co * 0.7) : [0, 0, 0]);
+    };
+  }
+
+  // The situations, one after another: rain to the tank, cool above the dew point, fog, lift.
+  build_modes(g) {
+    const T = this.T, { panels, points } = this.sensorMap(g), band = this.heights(points), f = this.d.figures;
+    const sun = this.across.clone();
+    const sunny = points.map((v) => v.clone().sub(this.C).normalize().dot(sun) > 0.15);
+    const crown = this.C.clone().setZ(this.C.z + this.R);
+    const rain = new Flow(T, { paths: points.filter((_, i) => band[i] === 0).map((v) =>
+      [v.clone().lerp(this.C, -0.06), v.clone().lerp(this.C, -0.06).setZ(this.C.z + 0.05)]),
+      count: 3, size: 0.03, length: 0.2, color: 0x6fc4ff });
+    g.add(rain.g);
+    const fog = new T.Mesh(new T.SphereGeometry(this.R * 0.9, 24, 16),
+      new T.MeshBasicMaterial({ color: 0xdfe6ec, transparent: true, opacity: 0.0, depthWrite: false }));
+    fog.position.copy(this.C); g.add(fog);
+    const label = (text, color) => this.tag(g, text, crown.clone().setZ(crown.z + 0.9), 0.24, color);
+    const tags = [label(`RAIN · ${f.rain_gal} GAL A YEAR`, TEAL), label(`COOL · ABOVE ${f.dew_c} °C DEW POINT`, TEAL),
+      label(`INTRUDER · FOG IN ${f.fog_s} S`, GOLD), label(`FLOOD · ${f.float_x}× LIFT`, GOLD)];
+    const cue = this.cues({ rain: ["Rainstorm", 0.05], humid: ["Humid afternoon", 0.30],
+      intrusion: ["breaking in", 0.55], flood: ["Water coming up", 0.75] });
+    return (p, t) => {
+      const c = cue(), at = [c.rain, c.humid, c.intrusion, c.flood];
+      const k = at.reduce((n, q, i) => p >= q ? i : n, -1);
+      tags.forEach((m, i) => m.visible = i === k);
+      rain.pose(k === 0 ? 1 : 0, t);
+      fog.material.opacity = k === 2 ? 0.55 * span(p, c.intrusion, c.intrusion + 0.06) : 0;
+      this.tint(panels, (i) =>
+        k === 0 ? WATER.map((v) => v * (0.35 + 0.35 * Math.cos(4 * t - 3 * band[i]))) :
+        k === 1 ? (sunny[i] ? CYAN.map((v) => v * 0.8 * pulse(t + i)) : [0, 0, 0]) :
+        k === 2 ? WHITE.map((v) => v * 0.25) :
+        k === 3 ? (band[i] === 2 ? AMBER.map((v) => v * pulse(t + i)) : [0, 0, 0]) : [0, 0, 0]);
+    };
+  }
+
+  // The interlocks: two conflicting commands flash red and are refused; then the valve count.
+  build_rules(g) {
+    const { panels, points } = this.sensorMap(g), f = this.d.figures;
+    const crown = this.C.clone().setZ(this.C.z + this.R + 0.9);
+    const tag = (text, color, dz = 0) => this.tag(g, text, crown.clone().setZ(crown.z + dz), 0.22, color);
+    const tags = [tag("FOG + FRESH-AIR FANS · REFUSED", "#ff8a5c"), tag("FLOOD + OUTSIDE INTAKE · REFUSED", "#ff8a5c"),
+      tag("CHECKED BEFORE ANY VALVE MOVES", TEAL), tag(`${f.valves} VALVES · OR ${f.valves_band} BY RING`, GOLD)];
+    const cue = this.cues({ fog: ["fresh-air fans", 0.10], flood: ["Flood the walls", 0.40], check: ["before a single valve", 0.62],
+      valves: ["isn't simple", 0.78] });
+    return (p, t) => {
+      const c = cue(), at = [c.fog, c.flood, c.check, c.valves];
+      const k = at.reduce((n, q, i) => p >= q ? i : n, -1);
+      tags.forEach((m, i) => m.visible = i === k);
+      const flash = k === 0 || k === 1 ? Math.max(0, Math.cos(6 * t)) : 0;
+      this.tint(panels, (i) => k <= 1 ? RED.map((v) => v * flash) : k === 2 ? CYAN.map((v) => v * 0.6 * pulse(t + i))
+        : WATER.map((v) => v * 0.3 * pulse(t + 2 * i)));
     };
   }
 
