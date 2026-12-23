@@ -1,0 +1,79 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-23T09:17:53",
+  "lesson": "teaser_byod",
+  "engine": "web",
+  "title": "Bring Your Own Dome: the teaser",
+  "chapters": [
+    {
+      "slug": "title",
+      "title": "BRING YOUR OWN DOME",
+      "narration": [
+        "BRING YOUR OWN DOME"
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 3.4
+    },
+    {
+      "slug": "legend",
+      "title": "Two people. Clear responsibilities.",
+      "narration": [
+        "Amber: the pad host. Cyan: the dome owner."
+      ],
+      "equations": [],
+      "start": 3.4,
+      "end": 8.3847
+    },
+    {
+      "slug": "panel_lip",
+      "title": "A place for the panels to seat",
+      "narration": [
+        "The outward wedge leaves a tapered opening."
+      ],
+      "equations": [],
+      "start": 8.3847,
+      "end": 12.1796
+    },
+    {
+      "slug": "little_guy",
+      "title": "Built with the little guy in mind",
+      "narration": [
+        "Students. Single parents. New families. People starting over."
+      ],
+      "equations": [],
+      "start": 12.1796,
+      "end": 18.0468
+    },
+    {
+      "slug": "network",
+      "title": "Why a network matters",
+      "narration": [
+        "More places to go. More people who can use the system."
+      ],
+      "equations": [],
+      "start": 18.0468,
+      "end": 22.2968
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "The full film works every number on screen. It is linked below."
+      ],
+      "equations": [],
+      "start": 22.2968,
+      "end": 26.9083
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Where would you build one? Tell me, and send this to one person who should see it."
+      ],
+      "equations": [],
+      "start": 26.9083,
+      "end": 32.5635
+    }
+  ]
+}

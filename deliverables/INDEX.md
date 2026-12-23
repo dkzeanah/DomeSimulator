@@ -1,11 +1,12 @@
 # The library
 
-669 outputs of 441 concepts, 39.00 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+670 outputs of 442 concepts, 39.57 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
+| 0671 | [web-bring-your-own-dome-teaser](0671-web-bring-your-own-dome-teaser/web-bring-your-own-dome-teaser.mp4) | v1 | 2026-12-23 | video | 40.7 MB |
 | 0670 | [level-with-me-ai-reel](0670-level-with-me-ai-reel-v3/level-with-me-ai-reel-v3.mp4) | v3 | 2026-12-23 | video | 56.1 MB |
-| 0669 | [web-bring-your-own-dome](0669-web-bring-your-own-dome/web-bring-your-own-dome.mp4) | v1 | 2026-12-23 | video | 465.1 MB |
+| 0669 | [web-bring-your-own-dome](0669-web-bring-your-own-dome/web-bring-your-own-dome.mp4) | v1 | 2026-12-23 | video | 994.8 MB |
 | 0668 | [level-with-me-ai-reel](0668-level-with-me-ai-reel-v2/level-with-me-ai-reel-v2.mp4) | v2 | 2026-12-23 | video | 56.1 MB |
 | 0667 | [web-dome-park-bring-your-own-home-teaser](0667-web-dome-park-bring-your-own-home-teaser/web-dome-park-bring-your-own-home-teaser.mp4) | v1 | 2026-12-23 | video | 50.0 MB |
 | 0666 | [level-with-me-ai-reel](0666-level-with-me-ai-reel/level-with-me-ai-reel.mp4) | v1 | 2026-12-23 | video | 58.3 MB |

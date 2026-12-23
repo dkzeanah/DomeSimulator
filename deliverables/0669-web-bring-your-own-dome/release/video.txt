@@ -1,0 +1,2 @@
+landscape: C:\Users\Don\Desktop\DomeSim\deliverables\0669-web-bring-your-own-dome\web-bring-your-own-dome.mp4
+portrait:  C:\Users\Don\Desktop\DomeSim\deliverables\0669-web-bring-your-own-dome\web-bring-your-own-dome-vertical.mp4

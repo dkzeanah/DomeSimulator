@@ -1,0 +1,39 @@
+{
+  "engine": "web (sketch_claude/lesson_web.py)",
+  "lesson": "teaser_byod",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+8%",
+    "pitch": "-2Hz"
+  },
+  "speech_delay": 0.55,
+  "tail_padding": 0.85,
+  "chapter_durations": [
+    3.4,
+    4.9847,
+    3.7949,
+    5.8672,
+    4.25,
+    4.6115,
+    5.6552
+  ],
+  "chapter_starts": [
+    0.0,
+    3.4,
+    8.3847,
+    12.1796,
+    18.0468,
+    22.2968,
+    26.9083
+  ],
+  "speech_durations": [
+    0.866,
+    3.5847,
+    2.3949,
+    4.4672,
+    2.85,
+    3.2115,
+    4.2552
+  ],
+  "total_duration": 32.5635
+}

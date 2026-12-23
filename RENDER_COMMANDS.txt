@@ -85,7 +85,7 @@ py -3.12 -m film make why_build
 py -3.12 -m film make all_domes
 # pvtwo: The Twenty Dollar Pine, Part Two; about 38 s; made before: 0107 (2026-09-13)
 py -3.12 -m film make pvtwo
-# byod: Bring Your Own Dome; about 10 min; made before: 0669 (2026-12-23)
+# byod: Bring Your Own Dome; about 10 min; made before: 0669 (2026-12-23), 0671 (2026-12-23)
 py -3.12 -m film make byod
 # dome_park: Dome Park; about 11 min; made before: 0665 (2026-12-23), 0667 (2026-12-23)
 py -3.12 -m film make dome_park
