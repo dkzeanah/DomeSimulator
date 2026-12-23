@@ -1,0 +1,2 @@
+landscape: C:\Users\Don\Desktop\DomeSim\deliverables\0674-web-attempt-v1-byod_polished\web-attempt-v1-byod_polished.mp4
+portrait:  C:\Users\Don\Desktop\DomeSim\deliverables\0674-web-attempt-v1-byod_polished\web-attempt-v1-byod_polished-vertical.mp4

@@ -22,7 +22,7 @@
 # render; `py -3.12 -m film show <lesson>` says what a make will do without rendering anything.
 
 #==================================================================================================
-# 1. The films, as they shipped (56)
+# 1. The films, as they shipped (57)
 # Each also makes its phone cut, its release folder (thumbnails, captions, descriptions) and its teaser.
 #==================================================================================================
 # sketch_gpt_pilot: Nearly Level: S01E01 / Shelf Esteem; about 66 s; made before: 0584 (2026-10-19)
@@ -89,6 +89,8 @@ py -3.12 -m film make pvtwo
 py -3.12 -m film make byod
 # byod_deepseek: Bring Your Own Dome; about 26 min; made before: 0672 (2026-12-23), 0673 (2026-12-23)
 py -3.12 -m film make byod_deepseek
+# byod_polished: Bring Your Own Dome (polished); about 28 min; made before: 0674 (2026-12-23), 0675 (2026-12-23)
+py -3.12 -m film make byod_polished
 # dome_park: Dome Park; about 11 min; made before: 0665 (2026-12-23), 0667 (2026-12-23)
 py -3.12 -m film make dome_park
 # seed_pitch: A house you can take apart; about 18 min; made before: 0124 (2026-09-23), 0208 (2026-09-23)
@@ -284,15 +286,13 @@ py -3.12 -m film make cabin_hype5
 py -3.12 -m film make cabin_kick
 
 #==================================================================================================
-# 7. Written, never rendered yet (5)
+# 7. Written, never rendered yet (4)
 #==================================================================================================
 # byod_snarky: Bring Your Own Dome (snarky); about 24 min; not rendered yet
 py -3.12 -m film make byod_snarky
-# byod_polished: Bring Your Own Dome (polished); about 28 min; not rendered yet
-py -3.12 -m film make byod_polished
 # cabin_wedge_grammar: The Wedge as a Structural Member; about 4 min; not rendered yet
 py -3.12 -m film make cabin_wedge_grammar
-# smart_dome: The Programmable Dome; about 3 min; not rendered yet
+# smart_dome: The Programmable Dome; about 6 min; not rendered yet
 py -3.12 -m film make smart_dome
 # concept_example_molecular_sieve_fridge: The fridge with no compressor; about 3 min; not rendered yet
 py -3.12 -m film make concept_example_molecular_sieve_fridge

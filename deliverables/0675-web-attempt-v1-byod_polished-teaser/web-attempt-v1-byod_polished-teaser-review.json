@@ -1,0 +1,79 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-23T12:59:40",
+  "lesson": "teaser_byod_polished",
+  "engine": "web",
+  "title": "Bring Your Own Dome (polished): the teaser",
+  "chapters": [
+    {
+      "slug": "title",
+      "title": "BRING YOUR OWN DOME",
+      "narration": [
+        "BRING YOUR OWN DOME"
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 3.4
+    },
+    {
+      "slug": "legend",
+      "title": "Two people, two colours, one line",
+      "narration": [
+        "Amber is the pad. Cyan is the house."
+      ],
+      "equations": [],
+      "start": 3.4,
+      "end": 7.3304
+    },
+    {
+      "slug": "channels",
+      "title": "The wedge dome's service channels",
+      "narration": [
+        "Up the centre. Along the shell. Out of the way."
+      ],
+      "equations": [],
+      "start": 7.3304,
+      "end": 11.4131
+    },
+    {
+      "slug": "host_design",
+      "title": "The work I want to do",
+      "narration": [
+        "Design the pads. Make the next site repeatable."
+      ],
+      "equations": [],
+      "start": 11.4131,
+      "end": 15.6049
+    },
+    {
+      "slug": "network",
+      "title": "Why a network matters",
+      "narration": [
+        "More places to go. More people who can use the system."
+      ],
+      "equations": [],
+      "start": 15.605,
+      "end": 19.855
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "The full film works every number on screen. It is linked below."
+      ],
+      "equations": [],
+      "start": 19.855,
+      "end": 24.4665
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Where would you build one? Tell me, and send this to one person who should see it."
+      ],
+      "equations": [],
+      "start": 24.4665,
+      "end": 30.1217
+    }
+  ]
+}
