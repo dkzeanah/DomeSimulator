@@ -22,7 +22,7 @@
 # render; `py -3.12 -m film show <lesson>` says what a make will do without rendering anything.
 
 #==================================================================================================
-# 1. The films, as they shipped (52)
+# 1. The films, as they shipped (53)
 # Each also makes its phone cut, its release folder (thumbnails, captions, descriptions) and its teaser.
 #==================================================================================================
 # sketch_gpt_pilot: Nearly Level: S01E01 / Shelf Esteem; about 66 s; made before: 0584 (2026-10-19)
@@ -109,6 +109,8 @@ py -3.12 -m film make cabin_wedge_explained
 py -3.12 -m film make cabin_seam_climate
 # cabin_cell_wall: The Cell Wall: A Dome Skin in Layers; about 26 min; made before: 0438 (2026-10-06), 0443 (2026-10-07)
 py -3.12 -m film make cabin_cell_wall
+# cabin_styles: The 40 Hour Cabin, Styled Twelve Ways; about 3 min; made before: 0662 (2026-12-23), 0663 (2026-12-23)
+py -3.12 -m film make cabin_styles
 # cabin_every_piece: Every Piece, Numbered: Filling the Triangles and Framing the Floor; about 16 min; made before: 0474 (2026-10-12)
 py -3.12 -m film make cabin_every_piece
 # cabin_wedge_beyond: Beyond the Dome: Building With Wedges; about 12 min; made before: 0502 (2026-10-14), 0525 (2026-10-14)
@@ -164,7 +166,7 @@ py -3.12 -m sketch_claude storytime my-own-home
 #==================================================================================================
 # 4. The Dome Case and the other presentations (13)
 #==================================================================================================
-# airflow: The perimeter-plenum dome: one leaf blower, a whole-building lung; not rendered yet
+# airflow: The perimeter-plenum dome: one leaf blower, a whole-building lung; made before: 0661 (2026-12-23)
 py -3.12 presenter_studio.py export airflow
 # housing_case: The 2V housing case, converged from three independent LLM arguments and grounded entirely in this project's own code; made before: 0003 (2026-08-01)
 py -3.12 presenter_studio.py export housing_case
@@ -200,12 +202,10 @@ py -3.12 -m wedge_book.cold_open
 py -3.12 -m brushset reel
 
 #==================================================================================================
-# 6. Cabin World re-renders: the re-render queue, high priority first (38)
+# 6. Cabin World re-renders: the re-render queue, high priority first (34)
 # Every earlier film re-staged in the Cabin World (two_v_demo/cabin_stage.py), its narration and
 # figures unchanged. After watching one: py -3.12 -m rerender status <queue key> done --by <your name>
 #==================================================================================================
-# cabin_byod: Bring Your Own Dome; about 10 min; queue: byod, todo, high; not rendered yet
-py -3.12 -m film make cabin_byod
 # cabin_pine_value: The $20 Pine; about 8 min; queue: pine_value, todo, high; not rendered yet
 py -3.12 -m film make cabin_pine_value
 # cabin_seam: The seam does four jobs; about 3 min; queue: seam, review, high; queue note: -> review: rendered in 82 min; watch it and pass it or note what is wrong; made before: 0307 (2026-09-28), 0310 (2026-09-28)
@@ -222,8 +222,6 @@ py -3.12 -m film make cabin_all_domes
 py -3.12 -m film make cabin_build
 # cabin_cuts: The Compound Cut, Both Machines; about 6 min; queue: cuts, todo, normal; not rendered yet
 py -3.12 -m film make cabin_cuts
-# cabin_dome_park: Dome Park; about 11 min; queue: dome_park, todo, normal; not rendered yet
-py -3.12 -m film make cabin_dome_park
 # cabin_franken: The Franken-Dome; about 8 min; queue: franken, todo, normal; not rendered yet
 py -3.12 -m film make cabin_franken
 # cabin_harvest: Two Trees, All at Once; about 8 min; queue: harvest, review, normal; queue note: -> review: rendered in 216 min; watch it and pass it or note what is wrong; made before: 0322 (2026-09-29), 0325 (2026-09-29)
@@ -260,10 +258,6 @@ py -3.12 -m film make cabin_world
 py -3.12 -m film make cabin_world_chatgpt
 # cabin_zome: Zome Construction Masterclass; about 6 min; queue: zome, todo, normal; not rendered yet
 py -3.12 -m film make cabin_zome
-# cabin_byod_deepseek: Bring Your Own Dome; about 26 min; queue: byod_deepseek, todo, low; not rendered yet
-py -3.12 -m film make cabin_byod_deepseek
-# cabin_byod_polished: Bring Your Own Dome (polished); about 28 min; queue: byod_polished, todo, low; not rendered yet
-py -3.12 -m film make cabin_byod_polished
 # cabin_byod_snarky: Bring Your Own Dome (snarky); about 24 min; queue: byod_snarky, todo, low; not rendered yet
 py -3.12 -m film make cabin_byod_snarky
 # cabin_drama: EP_DOME_001: The High Council Dome; about 60 s; queue: drama, todo, low; not rendered yet
@@ -282,7 +276,7 @@ py -3.12 -m film make cabin_hype5
 py -3.12 -m film make cabin_kick
 
 #==================================================================================================
-# 7. Written, never rendered yet (8)
+# 7. Written, never rendered yet (11)
 #==================================================================================================
 # byod: Bring Your Own Dome; about 10 min; not rendered yet
 py -3.12 -m film make byod
@@ -294,10 +288,16 @@ py -3.12 -m film make byod_snarky
 py -3.12 -m film make byod_polished
 # dome_park: Dome Park; about 11 min; not rendered yet
 py -3.12 -m film make dome_park
-# cabin_styles: The 40 Hour Cabin, Styled Twelve Ways; about 3 min; not rendered yet
-py -3.12 -m film make cabin_styles
 # cabin_wedge_grammar: The Wedge as a Structural Member; about 4 min; not rendered yet
 py -3.12 -m film make cabin_wedge_grammar
+# cabin_byod: cabin_byod; not rendered yet
+py -3.12 -m film make cabin_byod
+# cabin_byod_deepseek: cabin_byod_deepseek; not rendered yet
+py -3.12 -m film make cabin_byod_deepseek
+# cabin_byod_polished: cabin_byod_polished; not rendered yet
+py -3.12 -m film make cabin_byod_polished
+# cabin_dome_park: cabin_dome_park; not rendered yet
+py -3.12 -m film make cabin_dome_park
 # concept_example_molecular_sieve_fridge: The fridge with no compressor; about 3 min; not rendered yet
 py -3.12 -m film make concept_example_molecular_sieve_fridge
 

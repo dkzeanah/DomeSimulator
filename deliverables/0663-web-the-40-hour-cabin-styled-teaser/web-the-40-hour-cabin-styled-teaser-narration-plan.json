@@ -1,0 +1,39 @@
+{
+  "engine": "web (sketch_claude/lesson_web.py)",
+  "lesson": "teaser_cabin_styles",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+8%",
+    "pitch": "-2Hz"
+  },
+  "speech_delay": 0.55,
+  "tail_padding": 0.85,
+  "chapter_durations": [
+    3.4,
+    4.2874,
+    3.6144,
+    4.1748,
+    4.4762,
+    4.6115,
+    5.6552
+  ],
+  "chapter_starts": [
+    0.0,
+    3.4,
+    7.6874,
+    11.3018,
+    15.4766,
+    19.9528,
+    24.5643
+  ],
+  "speech_durations": [
+    1.7332,
+    2.8874,
+    2.2144,
+    2.7748,
+    3.0762,
+    3.2115,
+    4.2552
+  ],
+  "total_duration": 30.2195
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-23T01:11:12",
+  "lesson": "teaser_cabin_styles",
+  "engine": "web",
+  "title": "The 40 Hour Cabin, Styled Twelve Ways: the teaser",
+  "chapters": [
+    {
+      "slug": "bare",
+      "title": "DOMESIM",
+      "narration": [
+        "The book's dome, in the Creator."
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 3.4
+    },
+    {
+      "slug": "s_glass_studio_loft",
+      "title": "Glass Studio Loft",
+      "narration": [
+        "The cabin, dressed as the Glass Studio Loft."
+      ],
+      "equations": [],
+      "start": 3.4,
+      "end": 7.6874
+    },
+    {
+      "slug": "s_grow_dome",
+      "title": "Grow Dome",
+      "narration": [
+        "The cabin, dressed as the Grow Dome."
+      ],
+      "equations": [],
+      "start": 7.6874,
+      "end": 11.3018
+    },
+    {
+      "slug": "s_rebar_garden_dome",
+      "title": "Rebar Garden Dome",
+      "narration": [
+        "The cabin, dressed as the Rebar Garden Dome."
+      ],
+      "equations": [],
+      "start": 11.3018,
+      "end": 15.476600000000001
+    },
+    {
+      "slug": "s_woodland_square_mirror",
+      "title": "Woodland Square Mirror",
+      "narration": [
+        "The cabin, dressed as the Woodland Square Mirror."
+      ],
+      "equations": [],
+      "start": 15.4766,
+      "end": 19.9528
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "The full film works every number on screen. It is linked below."
+      ],
+      "equations": [],
+      "start": 19.9528,
+      "end": 24.5643
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Where would you build one? Tell me, and send this to one person who should see it."
+      ],
+      "equations": [],
+      "start": 24.5643,
+      "end": 30.2195
+    }
+  ]
+}

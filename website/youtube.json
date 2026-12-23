@@ -284,6 +284,67 @@
   "duration": 308.0,
   "series": "Masterclasses"
  },
+ "web-the-40-hour-cabin-styled": {
+  "id": "Eslr-wXU1Go",
+  "title": "The 40 Hour Cabin, Styled Twelve Ways",
+  "description": "The book's dome, in the Creator.\n\nThis is the forty-hour cabin's dome, built in the Dome Creator at its own size: two-frequency, 19.4 feet across, 120 struts and 40 panels. Bare -- plywood panels, cedar shakes and a gravel pad -- the Creator prices it at 3,947 dollars. Now the same frame, dressed twelve ways.",
+  "chapters": [
+   {
+    "t": 0,
+    "title": "The cabin, bare"
+   },
+   {
+    "t": 27,
+    "title": "Timber Workshop"
+   },
+   {
+    "t": 46,
+    "title": "Glass Studio Loft"
+   },
+   {
+    "t": 65,
+    "title": "Split-Log Homestead"
+   },
+   {
+    "t": 86,
+    "title": "Whole Trunk Lodge - 20 ft"
+   },
+   {
+    "t": 107,
+    "title": "Grow Dome"
+   },
+   {
+    "t": 125,
+    "title": "Hex Cell Pavilion"
+   },
+   {
+    "t": 145,
+    "title": "Continuous Steel Arc Hangar"
+   },
+   {
+    "t": 165,
+    "title": "Rebar Garden Dome"
+   },
+   {
+    "t": 183,
+    "title": "Concrete Monocoque Form"
+   },
+   {
+    "t": 205,
+    "title": "Woodland Hex Mirror"
+   },
+   {
+    "t": 225,
+    "title": "Woodland Square Mirror"
+   },
+   {
+    "t": 245,
+    "title": "Treehouse Canopy Dome"
+   }
+  ],
+  "duration": 266.0,
+  "series": "Films"
+ },
  "which-way-the-seam-breathes": {
   "id": "4QURC1irlI0",
   "title": "Which Way the Seam Breathes",

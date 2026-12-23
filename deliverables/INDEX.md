@@ -1,9 +1,13 @@
 # The library
 
-659 outputs of 433 concepts, 37.06 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+663 outputs of 437 concepts, 37.35 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
+| 0664 | [dome_accessibility](0664-dome_accessibility) | v1 | 2026-12-23 | folder | 0.0 MB |
+| 0663 | [web-the-40-hour-cabin-styled-teaser](0663-web-the-40-hour-cabin-styled-teaser/web-the-40-hour-cabin-styled-teaser.mp4) | v1 | 2026-12-23 | video | 35.4 MB |
+| 0662 | [web-the-40-hour-cabin-styled](0662-web-the-40-hour-cabin-styled/web-the-40-hour-cabin-styled.mp4) | v1 | 2026-12-23 | video | 222.1 MB |
+| 0661 | [airflow_dome](0661-airflow_dome/airflow_dome.mp4) | v1 | 2026-12-23 | video | 39.4 MB |
 | 0660 | [cap-cover-six-gores-patch-ring](0660-cap-cover-six-gores-patch-ring-v3/00-cloth-layout.pdf) | v3 | 2026-12-20 | document | 0.5 MB |
 | 0659 | [cap-cover-six-gores-patch-ring](0659-cap-cover-six-gores-patch-ring-v2/00-cloth-layout.pdf) | v2 | 2026-12-20 | document | 0.5 MB |
 | 0658 | [cap-cover-six-gores-patch-ring](0658-cap-cover-six-gores-patch-ring/00-cloth-layout.pdf) | v1 | 2026-12-20 | document | 0.5 MB |

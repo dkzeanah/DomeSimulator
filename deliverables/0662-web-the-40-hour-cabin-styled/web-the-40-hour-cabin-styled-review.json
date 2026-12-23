@@ -1,0 +1,190 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-23T01:00:54",
+  "lesson": "cabin_styles",
+  "engine": "web",
+  "title": "The 40 Hour Cabin, Styled Twelve Ways",
+  "chapters": [
+    {
+      "slug": "bare",
+      "title": "The cabin, bare",
+      "narration": [
+        "This is the forty-hour cabin's dome, built in the Dome Creator at its own size: two-frequency, 19.4 feet across, 120 struts and 40 panels. Bare -- plywood panels, cedar shakes and a gravel pad -- the Creator prices it at 3,947 dollars. Now the same frame, dressed twelve ways."
+      ],
+      "equations": [
+        "120 struts, 40 panels, 550 sq ft of shell",
+        "bare: $3,947"
+      ],
+      "start": 0.0,
+      "end": 26.6808
+    },
+    {
+      "slug": "s_timber_workshop",
+      "title": "Timber Workshop",
+      "narration": [
+        "The Timber Workshop's finish on the cabin's frame: plywood, standing on concrete slab. 5,323 dollars, 1,564 pounds, and about 47 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $919, cladding $0",
+        "foundation $3,367, frame $1,037",
+        "total $5,323"
+      ],
+      "start": 26.6808,
+      "end": 46.0418
+    },
+    {
+      "slug": "s_glass_studio_loft",
+      "title": "Glass Studio Loft",
+      "narration": [
+        "The Glass Studio Loft's finish on the cabin's frame: glass window, standing on wood deck. 8,266 dollars, 2,509 pounds, and about 59 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $4,852, cladding $0",
+        "foundation $2,377, frame $1,037",
+        "total $8,266"
+      ],
+      "start": 46.0419,
+      "end": 65.2256
+    },
+    {
+      "slug": "s_split_log_homestead",
+      "title": "Split-Log Homestead",
+      "narration": [
+        "The Split-Log Homestead's finish on the cabin's frame: plywood under cedar shakes, standing on gravel pad. 3,947 dollars, 2,577 pounds, and about 50 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $919, cladding $1,634",
+        "foundation $357, frame $1,037",
+        "total $3,947"
+      ],
+      "start": 65.2255,
+      "end": 86.2269
+    },
+    {
+      "slug": "s_whole_trunk_lodge___20_f",
+      "title": "Whole Trunk Lodge - 20 ft",
+      "narration": [
+        "The Whole Trunk Lodge - 20 ft's finish on the cabin's frame: canvas, standing on gravel pad. 1,802 dollars, 877 pounds, and about 47 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $409, cladding $0",
+        "foundation $357, frame $1,037",
+        "total $1,802"
+      ],
+      "start": 86.2269,
+      "end": 106.5982
+    },
+    {
+      "slug": "s_grow_dome",
+      "title": "Grow Dome",
+      "narration": [
+        "The Grow Dome's finish on the cabin's frame: polycarb twinwall, standing on grass pad. 2,546 dollars, 1,012 pounds, and about 47 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $1,430, cladding $0",
+        "foundation $79, frame $1,037",
+        "total $2,546"
+      ],
+      "start": 106.5982,
+      "end": 124.79060000000001
+    },
+    {
+      "slug": "s_hex_cell_pavilion",
+      "title": "Hex Cell Pavilion",
+      "narration": [
+        "The Hex Cell Pavilion's finish on the cabin's frame: hex composite, standing on concrete slab. 7,060 dollars, 1,777 pounds, and about 47 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $2,656, cladding $0",
+        "foundation $3,367, frame $1,037",
+        "total $7,060"
+      ],
+      "start": 124.7906,
+      "end": 145.1891
+    },
+    {
+      "slug": "s_continuous_steel_arc_han",
+      "title": "Continuous Steel Arc Hangar",
+      "narration": [
+        "The Continuous Steel Arc Hangar's finish on the cabin's frame: open, standing on concrete slab. 4,404 dollars, 820 pounds, and about 31 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $0, cladding $0",
+        "foundation $3,367, frame $1,037",
+        "total $4,404"
+      ],
+      "start": 145.1891,
+      "end": 164.57569999999998
+    },
+    {
+      "slug": "s_rebar_garden_dome",
+      "title": "Rebar Garden Dome",
+      "narration": [
+        "The Rebar Garden Dome's finish on the cabin's frame: open, standing on grass pad. 1,116 dollars, 820 pounds, and about 31 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $0, cladding $0",
+        "foundation $79, frame $1,037",
+        "total $1,116"
+      ],
+      "start": 164.5757,
+      "end": 182.68890000000002
+    },
+    {
+      "slug": "s_concrete_monocoque_form",
+      "title": "Concrete Monocoque Form",
+      "narration": [
+        "The Concrete Monocoque Form's finish on the cabin's frame: concrete form panel under poured concrete shell, standing on concrete slab. 11,606 dollars, 16,359 pounds, and about 50 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $2,349, cladding $4,852",
+        "foundation $3,367, frame $1,037",
+        "total $11,606"
+      ],
+      "start": 182.6889,
+      "end": 205.2422
+    },
+    {
+      "slug": "s_woodland_hex_mirror",
+      "title": "Woodland Hex Mirror",
+      "narration": [
+        "The Woodland Hex Mirror's finish on the cabin's frame: hex mirror, standing on grass pad. 11,842 dollars, 2,284 pounds, and about 47 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $10,726, cladding $0",
+        "foundation $79, frame $1,037",
+        "total $11,842"
+      ],
+      "start": 205.2421,
+      "end": 225.1889
+    },
+    {
+      "slug": "s_woodland_square_mirror",
+      "title": "Woodland Square Mirror",
+      "narration": [
+        "The Woodland Square Mirror's finish on the cabin's frame: square mirror, standing on grass pad. 11,076 dollars, 2,284 pounds, and about 47 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $9,960, cladding $0",
+        "foundation $79, frame $1,037",
+        "total $11,076"
+      ],
+      "start": 225.1889,
+      "end": 245.12949999999998
+    },
+    {
+      "slug": "s_treehouse_canopy_dome",
+      "title": "Treehouse Canopy Dome",
+      "narration": [
+        "The Treehouse Canopy Dome's finish on the cabin's frame: hex composite, standing on treehouse platform. 11,219 dollars, 1,777 pounds, and about 47 hours of work by the Creator's estimate."
+      ],
+      "equations": [
+        "panels $2,656, cladding $0",
+        "foundation $7,526, frame $1,037",
+        "total $11,219"
+      ],
+      "start": 245.1295,
+      "end": 266.4776
+    }
+  ]
+}

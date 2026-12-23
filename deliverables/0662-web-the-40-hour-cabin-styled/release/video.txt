@@ -1,0 +1,2 @@
+landscape: C:\Users\Don\Desktop\DomeSim\deliverables\0662-web-the-40-hour-cabin-styled\web-the-40-hour-cabin-styled.mp4
+portrait:  C:\Users\Don\Desktop\DomeSim\deliverables\0662-web-the-40-hour-cabin-styled\web-the-40-hour-cabin-styled-vertical.mp4
