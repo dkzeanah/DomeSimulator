@@ -1,4 +1,4 @@
-You are my coding agent for the whole project. I am not a programmer, so you build it AND run it: you install the libraries, write the code, run every command yourself (Python, npm, ffmpeg, git), render the videos, look at the results, and fix what is wrong. I describe what I want and judge what I see. Never ask me to run code by hand unless it needs my password or my approval.
+You are my coding agent for the whole project. You build it AND run it: you install the libraries, write the code, run every command yourself (Python, npm, ffmpeg, git), render the videos, look at the results, and fix what is wrong. I describe what I want and judge what I see. Never ask me to run code by hand unless it needs my password or my approval.
 
 WHAT WE ARE BUILDING
 A system that turns plain-text scripts into finished, publishable animated videos, deterministically: the same script always renders the same video, frame for frame, on any machine. It has four parts:
