@@ -737,8 +737,12 @@ class QuotaDone(Exception):
 
 def post(platform: str, rows: list[dict], a) -> None:
     led = ledger()
+    on_site = set()
+    if platform == "youtube":       # a film the site already plays from YouTube is already up, uploaded by hand or by youtube_upload.py
+        import youtube_upload as YU
+        on_site = {k for k, v in YU.load_table().items() if not k.startswith("_") and isinstance(v, dict) and v.get("id")}
     queue = [r for r in rows if platform in r["platforms"].split() and platform not in led.get(r["slug"], {})
-             and (not a.only or r["slug"] in a.only)]
+             and r["slug"] not in on_site and (not a.only or r["slug"] in a.only)]
     need = "vertical" if platform in ("instagram", "tiktok") else "landscape"
     ready, blocked = [], []
     for r in queue:
