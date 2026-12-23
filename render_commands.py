@@ -187,7 +187,10 @@ def others() -> list[dict]:
     return [{"key": "cold_open", "title": "The 40-Hour Cabin: the cold open (both cuts and the release)",
              "cmd": "py -3.12 -m wedge_book.cold_open", "names": {"the-40-hour-cabin-cold-open"}},
             {"key": "brush_reel", "title": "The brush reel: every drawable element for ten frames, its music and the outro",
-             "cmd": "py -3.12 -m brushset reel", "names": {"brush-reel"}}]
+             "cmd": "py -3.12 -m brushset reel", "names": {"brush-reel"}},
+            {"key": "level_with_me_ai_reel",
+             "title": "Level With Me, the AI reel: 2:59 of the season for Instagram, in the owner's voice (needs local_voice_studio)",
+             "cmd": "py -3.12 -m sketch_claude.reel_ai make", "names": {"level-with-me-ai-reel"}}]
 
 
 # ----------------------------------------------------------------------

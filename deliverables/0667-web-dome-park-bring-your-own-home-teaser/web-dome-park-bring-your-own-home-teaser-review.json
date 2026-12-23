@@ -1,0 +1,79 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-23T07:41:54",
+  "lesson": "teaser_dome_park",
+  "engine": "web",
+  "title": "Dome Park: the teaser",
+  "chapters": [
+    {
+      "slug": "open",
+      "title": "DOME PARK / BRING YOUR OWN HOME",
+      "narration": [
+        "Serviced pads. You bring the home."
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 3.4
+    },
+    {
+      "slug": "pad_build",
+      "title": "What a pad actually is",
+      "narration": [
+        "A deck, a rim, a ring, and three pipes up the middle."
+      ],
+      "equations": [],
+      "start": 3.4,
+      "end": 8.518699999999999
+    },
+    {
+      "slug": "two_sides",
+      "title": "The line that never moves",
+      "narration": [
+        "The host's money is in the ground. The tenant's is in the house."
+      ],
+      "equations": [],
+      "start": 8.5187,
+      "end": 13.0477
+    },
+    {
+      "slug": "hardware",
+      "title": "One hardware set, any size of house",
+      "narration": [
+        "Same design, three radii, one part list."
+      ],
+      "equations": [],
+      "start": 13.0477,
+      "end": 17.4769
+    },
+    {
+      "slug": "network",
+      "title": "Why this has to be a network",
+      "narration": [
+        "One pad is a driveway. A thousand is somewhere to live."
+      ],
+      "equations": [],
+      "start": 17.477,
+      "end": 22.2027
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "The full film works every number on screen. It is linked below."
+      ],
+      "equations": [],
+      "start": 22.2027,
+      "end": 26.8142
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Where would you build one? Tell me, and send this to one person who should see it."
+      ],
+      "equations": [],
+      "start": 26.8142,
+      "end": 32.4694
+    }
+  ]
+}

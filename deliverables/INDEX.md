@@ -1,9 +1,14 @@
 # The library
 
-663 outputs of 437 concepts, 37.43 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+668 outputs of 441 concepts, 38.95 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
+| 0669 | [web-bring-your-own-dome](0669-web-bring-your-own-dome/web-bring-your-own-dome.mp4) | v1 | 2026-12-23 | video | 465.1 MB |
+| 0668 | [level-with-me-ai-reel](0668-level-with-me-ai-reel-v2/level-with-me-ai-reel-v2.mp4) | v2 | 2026-12-23 | video | 56.1 MB |
+| 0667 | [web-dome-park-bring-your-own-home-teaser](0667-web-dome-park-bring-your-own-home-teaser/web-dome-park-bring-your-own-home-teaser.mp4) | v1 | 2026-12-23 | video | 50.0 MB |
+| 0666 | [level-with-me-ai-reel](0666-level-with-me-ai-reel/level-with-me-ai-reel.mp4) | v1 | 2026-12-23 | video | 58.3 MB |
+| 0665 | [web-dome-park-bring-your-own-home](0665-web-dome-park-bring-your-own-home/web-dome-park-bring-your-own-home.mp4) | v1 | 2026-12-23 | video | 886.4 MB |
 | 0664 | [dome_accessibility](0664-dome_accessibility/dome_accessibility.mp4) | v1 | 2026-12-23 | video | 75.1 MB |
 | 0663 | [web-the-40-hour-cabin-styled-teaser](0663-web-the-40-hour-cabin-styled-teaser/web-the-40-hour-cabin-styled-teaser.mp4) | v1 | 2026-12-23 | video | 35.4 MB |
 | 0662 | [web-the-40-hour-cabin-styled](0662-web-the-40-hour-cabin-styled/web-the-40-hour-cabin-styled.mp4) | v1 | 2026-12-23 | video | 222.1 MB |

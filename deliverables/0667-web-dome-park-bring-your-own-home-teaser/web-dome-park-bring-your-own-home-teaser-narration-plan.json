@@ -1,0 +1,39 @@
+{
+  "engine": "web (sketch_claude/lesson_web.py)",
+  "lesson": "teaser_dome_park",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "+8%",
+    "pitch": "-2Hz"
+  },
+  "speech_delay": 0.55,
+  "tail_padding": 0.85,
+  "chapter_durations": [
+    3.4,
+    5.1187,
+    4.529,
+    4.4292,
+    4.7257,
+    4.6115,
+    5.6552
+  ],
+  "chapter_starts": [
+    0.0,
+    3.4,
+    8.5187,
+    13.0477,
+    17.477,
+    22.2027,
+    26.8142
+  ],
+  "speech_durations": [
+    1.9416,
+    3.7188,
+    3.129,
+    3.0292,
+    3.3258,
+    3.2115,
+    4.2552
+  ],
+  "total_duration": 32.4694
+}
