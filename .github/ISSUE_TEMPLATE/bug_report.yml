@@ -1,0 +1,26 @@
+name: Bug report
+description: Something gives a wrong number, fails to run or draws the wrong thing
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got. Paste the full error if there is one.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: py -3.12 -m sketch_claude export --preset wedge
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Geometry / solver, Dome Sketch, 3-D world, Costing, Film engine, Books, Website, Launcher, Other]
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Windows 11, Python 3.12.10
