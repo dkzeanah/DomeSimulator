@@ -58,3 +58,11 @@ def test_validator(module, function):
 @pytest.mark.parametrize("module,function", SLOW, ids=[f"{m}.{f}" for m, f in SLOW])
 def test_slow_validator(module, function):
     _run(module, function)
+
+
+def test_wedge_builder():
+    """A buyer's cut list at the size limits, every orientation and seam join, PDF included."""
+    pytest.importorskip("reportlab")
+    from wedge_builder import selftest
+
+    assert selftest.main() == 0
