@@ -65,8 +65,11 @@ export const PUBLIC_PAGES: PublicPage[] = [
 /** Addresses that answer with another page's content, sent on with a permanent redirect so each
  *  page has one address (written to dist/_redirects by the prerender). A film is playable from
  *  /films/<slug> and /episodes/<slug>; the one that is not its own goes to the one that is. */
-export const REDIRECTS: [from: string, to: string][] = FILMS.map((f) => {
+export const REDIRECTS: [from: string, to: string][] = FILMS.map((f): [string, string] => {
   const own = filmPath(f);
   const other = own.startsWith("/films/") ? `/episodes/${f.slug}` : `/films/${f.slug}`;
   return [other, own];
-});
+}).concat([
+  // the short address for sharing the series
+  ["/level-with-me", "/episodes"] as [string, string],
+]);

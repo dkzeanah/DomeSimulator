@@ -9,6 +9,7 @@
     py -3.12 website/scripts/social_upload.py post facebook --limit 10 # unpublished by default
     py -3.12 website/scripts/social_upload.py post tiktok --limit 5    # to your TikTok drafts (inbox) by default
     py -3.12 website/scripts/social_upload.py post instagram --limit 5 --public   # Instagram has no private mode
+    py -3.12 website/scripts/social_upload.py playlist                 # the Level With Me episodes as one public YouTube playlist
     py -3.12 website/scripts/social_upload.py check meta|tiktok        # are the saved sign-ins good
 
 What goes where (the manifest's `platforms` column, which you may edit by hand and which a rebuild keeps):
@@ -876,6 +877,76 @@ def check(which: str) -> None:
 
 # ---------------------------------------------------------------- command line
 
+# ---------------------------------------------------------------- playlists
+
+PLAYLISTS = SITE / "playlists.json"   # committed: the site reads it for the series page's play-all player
+
+
+def make_playlist(series: str, key: str, title: str, description: str, privacy: str, dry: bool) -> None:
+    """One YouTube playlist holding a series' episodes in episode order, made once and topped up after.
+    Its id goes in website/playlists.json under `key`, where the site's series page finds it."""
+    import youtube_upload as YU
+    eps = [e for e in json.loads((SITE / "src" / "generated" / "episodes.json").read_text(encoding="utf-8"))["episodes"]
+           if e["series"] == series]
+    table = YU.load_table()
+    ids = [(e["slug"], (table.get(e["slug"]) or {}).get("id")) for e in eps]
+    missing = [s for s, i in ids if not i]
+    ids = [i for _, i in ids if i]
+    print(f"{series}: {len(eps)} episodes, {len(ids)} on YouTube" + (f"; not yet: {', '.join(missing)}" if missing else ""))
+    if not ids:
+        sys.exit("nothing to put in a playlist")
+    lists = load_json(PLAYLISTS, {})
+    have = lists.get(key, {})
+    cost = (0 if have.get("id") else 50) + 1 + 50 * len(ids) + 1
+    if dry:
+        print(f"would {'top up ' + have['id'] if have.get('id') else 'create'} \"{title}\" ({privacy}); at most {cost} quota units")
+        return
+    if yt_quota_left() < cost:
+        sys.exit(f"needs up to {cost} quota units; {yt_quota_left()} left today")
+    yt = YU.service()
+    # a video that is not public shows to nobody else in a public playlist: say so
+    st = yt.videos().list(part="status", id=",".join(ids)).execute(); yt_spend(1)
+    seen = {v["id"]: v["status"]["privacyStatus"] for v in st.get("items", [])}
+    for i in ids:
+        if seen.get(i) != "public":
+            print(f"  note: {i} is {seen.get(i, 'not found')}, so viewers will not see it in the playlist")
+    pid = have.get("id")
+    if pid:
+        yt.playlists().update(part="snippet,status", body={"id": pid, "snippet": {"title": title, "description": description,
+                              "defaultLanguage": "en"}, "status": {"privacyStatus": privacy}}).execute(); yt_spend(50)
+    else:
+        r = yt.playlists().insert(part="snippet,status", body={"snippet": {"title": title, "description": description,
+                                  "defaultLanguage": "en"}, "status": {"privacyStatus": privacy}}).execute(); yt_spend(50)
+        pid = r["id"]
+        print(f"made playlist {pid}")
+        lists[key] = {"series": series, "id": pid, "title": title}      # kept at once: a rerun tops this one up
+        PLAYLISTS.write_text(json.dumps(lists, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    from googleapiclient.errors import HttpError
+    already: list[str] = []
+    for wait in (0, 10, 20, 30, 60):              # a new playlist takes a little while to be found
+        time.sleep(wait)
+        try:
+            items = yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50).execute(); yt_spend(1)
+            already = [it["contentDetails"]["videoId"] for it in items.get("items", [])]
+            break
+        except HttpError as exc:
+            if exc.resp.status != 404:
+                raise
+            print(f"  playlist {pid} not found yet; waiting")
+    else:
+        sys.exit(f"YouTube still cannot find playlist {pid}; run this again in a few minutes")
+    for n, vid in enumerate(ids):
+        if vid in already:
+            continue
+        yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pid, "position": n,
+                                  "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute(); yt_spend(50)
+        print(f"  added {n + 1:2d}  {vid}")
+    lists[key] = {"series": series, "id": pid, "title": title, "description": description, "privacy": privacy,
+                  "videos": ids, "url": f"https://www.youtube.com/playlist?list={pid}", "at": now()}
+    PLAYLISTS.write_text(json.dumps(lists, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {PLAYLISTS.relative_to(SITE.parent)}: https://www.youtube.com/playlist?list={pid}")
+
+
 def main() -> None:
     sys.stdout.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -896,6 +967,13 @@ def main() -> None:
     p.add_argument("--privacy", choices=("private", "unlisted"), default="private", help="YouTube, when not --public")
     p.add_argument("--direct", action="store_true", help="TikTok: post instead of sending to drafts")
     p.add_argument("--gap", type=int, default=20, help="seconds between posts")
+    pl = sub.add_parser("playlist", help="a YouTube playlist of one series, in episode order")
+    pl.add_argument("--series", default="Level With Me")
+    pl.add_argument("--key", default="level-with-me", help="its name in website/playlists.json")
+    pl.add_argument("--title", default="Level With Me, Season 1")
+    pl.add_argument("--description", default="")
+    pl.add_argument("--privacy", choices=("public", "unlisted", "private"), default="public")
+    pl.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if getattr(a, "only", None):
         a.only = set(a.only)
@@ -911,6 +989,8 @@ def main() -> None:
         check(a.which)
     elif a.cmd == "login":
         meta_login(a.app_id) if a.which == "meta" else tiktok_login()
+    elif a.cmd == "playlist":
+        make_playlist(a.series, a.key, a.title, a.description, a.privacy, a.dry_run)
     else:
         post(a.platform, read_manifest(), a)
 

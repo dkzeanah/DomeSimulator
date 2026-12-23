@@ -17,6 +17,7 @@ import {
 } from "../lib/films";
 import { ORIGIN, useJsonLd, useMeta } from "../lib/meta";
 import { FilmStill as Still } from "../components/FilmStill";
+import playlists from "../../playlists.json";
 
 const clock = (s: number) => {
   const m = Math.floor(s / 60), r = Math.floor(s % 60);
@@ -96,6 +97,64 @@ function SeriesSections({ series, lead = false }: { series: [string, Episode[]][
   );
 }
 
+interface Playlist { series: string; id: string; title: string; url?: string }
+/** A series' YouTube playlist (website/playlists.json, made by `social_upload.py playlist`). */
+const playlistOf = (series: string) =>
+  (Object.values(playlists) as Playlist[]).find((p) => p.series === series && p.id) ?? null;
+/** The series' short address, the one to share. */
+const SHARE_URL = `${ORIGIN}/level-with-me`;
+
+/** The whole season in one player: a still until it is clicked, then YouTube's playlist player
+ *  (youtube-nocookie), which runs the episodes in order. Beside it, the ways to pass it on. */
+function PlayAll({ list, pl }: { list: Episode[]; pl: Playlist }) {
+  const [on, setOn] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const first = list.find(playable) ?? list[0];
+  const pic = first ? filmThumb(first) : null;
+  const yt = pl.url || `https://www.youtube.com/playlist?list=${pl.id}`;
+  const share = async () => {
+    const data = { title: "Level With Me", text: "A short animated series about a family that never agrees and the geodesic dome Hank builds in the backyard.", url: SHARE_URL };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(SHARE_URL);
+      setCopied(true); setTimeout(() => setCopied(false), 2500);
+    } catch { /* the reader closed the share sheet */ }
+  };
+  return (
+    <section className="panel p-3 sm:p-4 grid lg:grid-cols-[2fr_1fr] gap-5 items-center" aria-label="Watch the whole season">
+      <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
+        {on ? (
+          <iframe className="absolute inset-0 w-full h-full" title={pl.title}
+            src={`https://www.youtube-nocookie.com/embed/videoseries?list=${pl.id}&autoplay=1&rel=0`}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        ) : (
+          <button className="absolute inset-0 w-full h-full group" onClick={() => setOn(true)} aria-label={`Play all: ${pl.title}`}>
+            {pic && <img src={pic} alt="" className="w-full h-full object-cover" />}
+            <span className="absolute inset-0 grid place-items-center">
+              <span className="rounded-full px-6 h-16 flex items-center gap-3 font-semibold text-white group-hover:scale-105 transition" style={{ background: "rgba(0,0,0,0.7)" }}>
+                <svg viewBox="0 0 24 24" className="w-7 h-7" fill="#fff" aria-hidden><path d="M8 5v14l11-7z" /></svg>
+                Play all {list.length}
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+      <div className="grid gap-3 content-center">
+        <p className="text-xs uppercase tracking-[0.2em] accent font-semibold">{pl.title}</p>
+        <p className="text-lg font-semibold leading-snug">
+          {list.length} episodes, about {Math.round(hoursOf(list) * 60)} minutes in all. One family, one backyard, one dome.
+        </p>
+        <p className="muted text-sm">Every dome on screen is solved by the same program that draws it. Free to watch, start to finish.</p>
+        <div className="flex flex-wrap gap-2">
+          <a className="btn" href={yt} target="_blank" rel="noopener">Watch on YouTube</a>
+          <button className="btn-ghost" onClick={share}>{copied ? "Link copied" : "Share the series"}</button>
+        </div>
+        <p className="muted text-xs break-all">Share link: <a className="underline" href={SHARE_URL}>{SHARE_URL.replace(/^https?:\/\//, "")}</a></p>
+      </div>
+    </section>
+  );
+}
+
 /** /episodes: the dome's own mini-series, and nothing else. */
 export function EpisodeList() {
   useMeta("Episodes", "Level With Me: the Hardwicks, a family that never agrees, and the dome Hank is building in the backyard. Free to watch.", "/episodes");
@@ -112,6 +171,8 @@ export function EpisodeList() {
         <p className="mt-2 muted max-w-2xl">{list.length} episodes, {hoursOf(list).toFixed(1)} hours, free to watch. {nowPlaying(list)}</p>
         {!one && <SeriesNav series={series} />}
       </div>
+      {one && playlistOf(one) && <PlayAll list={list} pl={playlistOf(one)!} />}
+      {one && playlistOf(one) && <h2 className="text-2xl font-semibold -mb-4">Every episode</h2>}
       <SeriesSections series={series} lead={!!one} />
       {films > 0 && (
         <p className="muted text-sm">

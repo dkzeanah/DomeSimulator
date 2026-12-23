@@ -103,6 +103,7 @@ export default function App() {
             <Route path="kids/:story" element={<Kids />} />
             <Route path="media" element={<MediaPage />} />
             <Route path="episodes" element={<EpisodeList />} />
+            <Route path="level-with-me" element={<EpisodeList />} />
             <Route path="films" element={<FilmList />} />
             <Route path="calculator" element={<WedgeCalculator />} />
             <Route path="sketch" element={<SketchPage />} />
