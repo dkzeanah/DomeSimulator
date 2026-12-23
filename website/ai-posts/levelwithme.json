@@ -2,7 +2,7 @@
  "slug": "levelwithme",
  "title": "Level With Me: a cartoon made with AI-written code",
  "stack": "Python · three.js · headless Chrome · ffmpeg · TypeScript + React · Cloudflare · YouTube API · an AI coding agent",
- "summary": "I made a ten-episode animated series without drawing a single frame. It's a nineties-style family sitcom (think Home Improvement): a dad with a home improvement show, a family that never agrees, and a geodesic dome going up in the backyard. It's basically a kids show. AI wrote the program that makes every episode. Here is how I did it, in plain English, so you can do something like it too.",
+ "summary": "I made a ten-episode animated series without drawing a single frame. It's a family sitcom inspired by Home Improvement, the nineties show it follows: a dad with a home improvement show, a family that never agrees, and a geodesic dome going up in the backyard. It's basically a kids show. AI wrote the program that makes every episode. Here is how I did it, in plain English, so you can do something like it too.",
  "image": "/img/level-with-me-finished-dome.jpg",
  "caption": "The Hardwicks in front of the finished dome, from the last episode of Level With Me.",
  "youtube": "https://www.youtube.com/playlist?list=PLQ90OyhSV4tU",
