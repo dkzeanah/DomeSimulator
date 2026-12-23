@@ -71,6 +71,7 @@ VIEWS = {
     "dome_jig": ((-560.0, -260.0, 160.0), (-560.0, 0.0, 30.0)),
     "zome_jig": ((640.0, -640.0, 140.0), (640.0, -430.0, 30.0)),
     "alt_dome": ((-190.0, 880.0, 160.0), (0.0, 640.0, 50.0)),     # the lit side
+    "all_domes": ((-330.0, -420.0, 230.0), (240.0, 300.0, 10.0)),  # all three domes in one frame
 }
 
 
@@ -405,6 +406,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--still")
     ap.add_argument("--view", default="overview", choices=list(VIEWS))
     ap.add_argument("--select")
+    ap.add_argument("--size", default="1600x900", help="still size, WIDTHxHEIGHT")
+    ap.add_argument("--no-panel", action="store_true", help="a still without the layer and info panels")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--frames", type=int, default=0)
     ap.add_argument("--band", type=int, help="the alternating dome up to this band (a still)")
@@ -435,7 +438,8 @@ def main(argv: list[str] | None = None) -> int:
         w.build_band = a.band
         if a.band or a.view == "alt_dome":
             w.message = w.alt_line()
-        print(render_still(Path(a.still), a.view, w))
+        size = tuple(int(n) for n in a.size.lower().split("x"))
+        print(render_still(Path(a.still), a.view, w, size=size, panel=not a.no_panel))
         return 0
     from .window import App
     App(view=a.view,cover_options=st.COVER if changes else None).run(a.frames)

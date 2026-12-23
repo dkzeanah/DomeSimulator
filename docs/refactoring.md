@@ -228,7 +228,7 @@ open.
 | P6 | **Contributor files.** `CONTRIBUTING.md`, `SECURITY.md`, issue forms, PR template, `.editorconfig` | done |
 | P7 | **Root tidy.** Personal launch and AutoHotkey scripts moved to `tools/personal/` (paths fixed); scratch files, a stale backup and stray downloads untracked into a gitignored `scratch/`; `geodesic_2v_multiview (1).py` renamed (its launcher updated); the second single-file solver variant moved to `archive/` | done |
 | P8 | **Private data.** The owner's voice recordings (`my-voice/`, `voice1/`, 135 files) are no longer tracked and are gitignored. They remain on disk, and in old commits until a history purge | done |
-| P9 | **GitHub page.** Description, website link and twelve topics set on 2026-12-22. Still open: a social preview image (Settings → General → Social preview; GitHub has no API for it) | description and topics done; preview image open |
+| P9 | **GitHub page.** Description, website link and twelve topics set on 2026-12-22. The social preview is `assets/images/readme/all-domes-social-preview.jpg`, rendered by `py -3.12 -m world3d --still <png> --view all_domes --size 1280x640 --no-panel`; GitHub only accepts it through Settings → General → Social preview | done |
 | P10 | **Purge voice data from history** with `git filter-repo`, then force-push. Rewrites every commit hash; coordinate with open PRs and other clones | open: owner's decision |
 | P11 | **Untrack `tmp/`** (165 tracked scratch files) after checking nothing reads them from git | open |
 | P12 | **Source texts at the root** (`2trees.txt`, `discovering-the-wedge.txt`, `dome-spec-wedges.txt`, the concept inventories, `presentation.txt`, `prompt.txt`) move to `docs/sources/`, with the code that reads them updated | open |
