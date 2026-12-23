@@ -120,6 +120,16 @@ export class Stage extends Base {
       out.dist = c[2] * 1.3;          // the web lens is narrower than the moderngl one
       out.drift = 0;
     }
+    // a phone frame is narrow: fit the middle of a wide shot, not all of it (as the other stages do),
+    // and keep the fog behind the subject, since a tall frame still stands the camera well back
+    if (this.orient === "phone") {
+      out.half = out.halfPhone;
+      const sc = this.root && this.root.parent;
+      if (sc && sc.fog) {
+        const reach = Math.max(out.dist, out.half * 3.4);
+        sc.fog.near = Math.max(70, reach * 2.5); sc.fog.far = Math.max(230, reach * 6);
+      }
+    }
     return out;
   }
 
