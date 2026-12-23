@@ -3,6 +3,8 @@ import { setSetting, audit } from "./ops";
 
 const seed = {
   youtube: "",
+  body: "",           // an optional write-up under the summary: paragraphs, "## " headings, "- " lists
+  promptLabel: "",    // the gated text's heading; empty means "The original prompt"
   published: true,
   slug: "porch",
   title: "Porch Builder",
@@ -23,11 +25,17 @@ include step by step instructions for commercial grade building process fundamen
 
 function videoURL(value: string | null) {
   if (!value) return "";
-  const invalid = new HttpError(400, "Paste a YouTube video, Shorts or youtu.be link.");
+  const invalid = new HttpError(400, "Paste a YouTube video, Shorts, playlist or youtu.be link.");
   let url: URL;
   try { url = new URL(value); } catch { throw invalid; }
   if (url.protocol !== "https:" || url.username || url.password || url.port) throw invalid;
   const host = url.hostname.replace(/^(www|m)\./, "");
+  // a playlist plays whole on the page (the embed's videoseries player)
+  if (host === "youtube.com" && url.pathname === "/playlist") {
+    const list = url.searchParams.get("list");
+    if (!list || !/^[\w-]{10,64}$/.test(list)) throw invalid;
+    return "https://www.youtube.com/playlist?list=" + list;
+  }
   const id = host === "youtu.be" ? url.pathname.slice(1)
     : host !== "youtube.com" ? null
     : url.pathname === "/watch" ? url.searchParams.get("v")
@@ -38,7 +46,7 @@ function videoURL(value: string | null) {
 
 export async function catalogueAI(ctx: Ctx) {
   const rows = await ctx.env.DB.prepare("SELECT value FROM settings WHERE key LIKE 'ai.project.%' ORDER BY updated_at DESC").all<{value:string}>();
-  const entries = rows.results.map(r => ({youtube:"", ...JSON.parse(r.value)}) as typeof seed);
+  const entries = rows.results.map(r => ({youtube:"", body:"", promptLabel:"", ...JSON.parse(r.value)}) as typeof seed);
   if (!entries.some(p => p.slug === seed.slug)) entries.push(seed);
   return entries;
 }
@@ -63,6 +71,7 @@ export async function saveAI(ctx: Ctx) {
     youtube: videoURL(text(b, "youtube", {max: 1000})),
     slug, title: field("title", 100), stack: field("stack", 120), summary: field("summary", 1000),
     image, caption: image ? field("caption", 300) : "", prompt: field("prompt", 30000),
+    body: text(b, "body", {max: 20000}) || "", promptLabel: text(b, "promptLabel", {max: 80}) || "",
     published: b.published === true,
   };
   await setSetting(ctx, "ai.project." + slug, JSON.stringify(item));

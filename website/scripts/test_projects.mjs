@@ -54,7 +54,7 @@ assert.equal((await (await call("/projects/example/unlock", {email})).json()).pr
 assert.ok(!(await (await call("/projects")).text()).includes(next.prompt));
 const video = {videoOnly:true, slug:"example", youtube:"https://youtu.be/abcdefghijk?si=abc"};
 await assert.rejects(call(admin,video),{status:401});
-for (const youtube of ["https://youtube.com.fake/watch?v=abcdefghijk","javascript:alert(1)","https://youtube.com/@someone"]) {
+for (const youtube of ["https://youtube.com.fake/watch?v=abcdefghijk","javascript:alert(1)","https://youtube.com/@someone","https://www.youtube.com/playlist?list=<x>"]) {
   await assert.rejects(call(admin,{...video,youtube},owner),{status:400});
 }
 for (const youtube of [video.youtube,"https://www.youtube.com/shorts/abcdefghijk","https://www.youtube.com/watch?v=abcdefghijk&t=3"]) {
@@ -62,6 +62,9 @@ for (const youtube of [video.youtube,"https://www.youtube.com/shorts/abcdefghijk
   assert.equal(saved.prompt,next.prompt);
   assert.equal((await (await call("/projects")).json())[0].youtube,"https://www.youtube.com/watch?v=abcdefghijk");
 }
+// a playlist is kept as a playlist, so the page plays it whole
+await call(admin,{...video,youtube:"https://www.youtube.com/playlist?list=PLQ90OyhSV4tU&si=x"},owner);
+assert.equal((await (await call("/projects")).json())[0].youtube,"https://www.youtube.com/playlist?list=PLQ90OyhSV4tU");
 await call(admin,{...video,youtube:""},owner);
 assert.equal((await (await call("/projects")).json())[0].youtube,"");
 console.log("Project editor, YouTube links and gate passed");

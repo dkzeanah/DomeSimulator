@@ -4,8 +4,11 @@ import AdminNav from "../components/AdminNav";
 import { api } from "../lib/api";
 import { useSession } from "../lib/session";
 
-const blank = {slug:"", title:"", stack:"", summary:"", image:"", caption:"", prompt:"", published:false, youtube:""};
-const fields = {slug:"Link ending", title:"Project title", stack:"Tools used", summary:"Public introduction", image:"Optional image path under /img/", caption:"Image caption", prompt:"Prompt shown after email entry"};
+const blank = {slug:"", title:"", stack:"", summary:"", body:"", image:"", caption:"", promptLabel:"", prompt:"", published:false, youtube:""};
+const fields = {slug:"Link ending", title:"Project title", stack:"Tools used", summary:"Public introduction",
+  body:"Optional write-up (blank lines between paragraphs; ## for a heading, - for a list)",
+  image:"Optional image path under /img/", caption:"Image caption",
+  promptLabel:"Optional heading for the prompt (default: The original prompt)", prompt:"Prompt shown after email entry"};
 type Entry = typeof blank;
 
 export default function AdminAI() {
@@ -70,8 +73,8 @@ export default function AdminAI() {
       <fieldset disabled={busy} className="grid gap-4">
         {(Object.keys(fields) as (keyof typeof fields)[]).map(key =>
           <label key={key} className="grid gap-1">{fields[key]}
-            <textarea className="field" rows={key === "prompt" ? 10 : key === "summary" ? 3 : 1}
-              required={key !== "image" && (key !== "caption" || !!item.image)}
+            <textarea className="field" rows={key === "prompt" || key === "body" ? 10 : key === "summary" ? 3 : 1}
+              required={!["image", "body", "promptLabel"].includes(key) && (key !== "caption" || !!item.image)}
               readOnly={key === "slug" && !!selected} value={item[key]}
               onChange={e => { setItem({...item, [key]: e.target.value}); setStatus(""); }} />
           </label>)}

@@ -158,8 +158,8 @@ api.post("/admin/ai", async ctx => {
   return json(await saveAI(ctx));
 });
 
-api.get("/projects", async ctx => json((await catalogueAI(ctx)).filter(p => p.published).map(({ slug, title, summary, image, caption, stack, youtube }) =>
-  ({ slug, title, summary, image, caption, stack, youtube }))));
+api.get("/projects", async ctx => json((await catalogueAI(ctx)).filter(p => p.published).map(({ slug, title, summary, image, caption, stack, youtube, body, promptLabel }) =>
+  ({ slug, title, summary, image, caption, stack, youtube, body, promptLabel }))));
 
 api.post("/projects/:slug/unlock", async (ctx) => {
   const project = (await catalogueAI(ctx)).find(p => p.published && p.slug === ctx.params.slug);

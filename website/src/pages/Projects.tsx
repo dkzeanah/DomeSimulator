@@ -4,9 +4,37 @@ import { api } from "../lib/api";
 import { useMeta } from "../lib/meta";
 import { ErrorLine, Honeypot, Panel } from "../components/ui";
 
-type Project = { slug: string; title: string; summary: string; image: string; caption: string; stack: string; youtube: string };
+type Project = { slug: string; title: string; summary: string; image: string; caption: string; stack: string; youtube: string;
+  body?: string; promptLabel?: string };
 
-function Unlock({ slug }: { slug: string }) {
+/** The player's address: a playlist plays whole (videoseries), a video on its own. */
+function embedOf(link: string) {
+  const u = new URL(link);
+  const list = u.pathname === "/playlist" ? u.searchParams.get("list") : null;
+  return list ? "https://www.youtube-nocookie.com/embed/videoseries?list=" + list
+    : "https://www.youtube-nocookie.com/embed/" + u.searchParams.get("v");
+}
+
+/** Plain text with links: every https:// address becomes one. */
+function Linked({ text }: { text: string }) {
+  return <>{text.split(/(https:\/\/[^\s)]+)/g).map((part, i) =>
+    /^https:\/\//.test(part) ? <a key={i} className="accent underline break-all" href={part}>{part.replace(/^https:\/\/(www\.)?/, "")}</a> : part)}</>;
+}
+
+/** The write-up: blank lines between paragraphs, "## " a heading, "- " a list item. */
+function Body({ text }: { text: string }) {
+  return <div className="grid gap-4 leading-relaxed">
+    {text.trim().split(/\n\s*\n/).map((block, i) => {
+      const lines = block.split("\n");
+      if (block.startsWith("## ")) return <h2 key={i} className="text-2xl font-bold mt-2">{block.slice(3)}</h2>;
+      if (lines.every(l => l.startsWith("- "))) return <ul key={i} className="list-disc pl-6 grid gap-1">
+        {lines.map((l, j) => <li key={j}><Linked text={l.slice(2)} /></li>)}</ul>;
+      return <p key={i}><Linked text={block} /></p>;
+    })}
+  </div>;
+}
+
+function Unlock({ slug, label }: { slug: string; label?: string }) {
   const [trap, setTrap] = useState("");
   const [prompt, setPrompt] = useState("");
   const [busy, setBusy] = useState(false);
@@ -36,7 +64,7 @@ function Unlock({ slug }: { slug: string }) {
     }
   }
 
-  return <Panel title="The original prompt">
+  return <Panel title={label || "The original prompt"}>
     {prompt ? <div className="grid gap-3">
       <textarea aria-label="Original prompt" ref={area} readOnly rows={13} className="field font-mono text-sm" value={prompt} />
       <button className="btn" onClick={copy}>Copy prompt</button>
@@ -77,16 +105,17 @@ export default function Projects() {
         <h1 className="text-4xl font-bold">{p.title}</h1>
         {p.youtube && <>
           <iframe className="aspect-video w-full rounded-lg" title={p.title}
-            src={"https://www.youtube-nocookie.com/embed/" + new URL(p.youtube).searchParams.get("v")}
+            src={embedOf(p.youtube)}
             allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
           <a href={p.youtube} className="accent">Watch on YouTube ↗</a>
         </>}
-        <p>{p.summary}</p>
+        <p className="text-lg">{p.summary}</p>
+        {p.body && <Body text={p.body} />}
         {!p.youtube && p.image && <figure><img className="rounded-lg" src={p.image} alt={p.caption} />
           <figcaption className="muted mt-2 text-sm">{p.caption}</figcaption></figure>}
         {slug === "porch" && <p className="muted text-sm">Use the model for planning. Have a qualified local professional review any real build.</p>}
       </div>
-      <Unlock key={slug} slug={slug} />
+      <div className="md:sticky md:top-20"><Unlock key={slug} slug={slug} label={p.promptLabel} /></div>
     </div>}
   </div>;
 }
