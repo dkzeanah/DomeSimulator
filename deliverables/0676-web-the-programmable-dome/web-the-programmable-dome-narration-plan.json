@@ -1,0 +1,52 @@
+{
+  "engine": "web (sketch_claude/lesson_web.py)",
+  "lesson": "smart_dome",
+  "voice": {
+    "name": "en-US-AndrewMultilingualNeural",
+    "rate": "-3%",
+    "pitch": "-2Hz"
+  },
+  "speech_delay": 0.55,
+  "tail_padding": 0.85,
+  "club_promo": true,
+  "chapter_durations": [
+    37.0,
+    33.1538,
+    28.9231,
+    42.0,
+    37.0,
+    35.4707,
+    35.506,
+    28.9231,
+    26.6154,
+    32.0,
+    17.6067
+  ],
+  "chapter_starts": [
+    0.0,
+    37.0,
+    70.1538,
+    99.0769,
+    141.0769,
+    178.0769,
+    213.5477,
+    249.0536,
+    277.9767,
+    304.5921,
+    336.5921
+  ],
+  "speech_durations": [
+    31.0765,
+    26.9034,
+    21.833,
+    36.602,
+    30.219,
+    34.0707,
+    34.106,
+    23.0875,
+    24.9872,
+    21.2431,
+    16.2067
+  ],
+  "total_duration": 354.1988
+}

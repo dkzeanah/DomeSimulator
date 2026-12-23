@@ -1,9 +1,11 @@
 # The library
 
-674 outputs of 446 concepts, 42.22 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+676 outputs of 448 concepts, 42.55 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
+| 0677 | [web-the-programmable-dome-teaser](0677-web-the-programmable-dome-teaser/web-the-programmable-dome-teaser.mp4) | v1 | 2026-12-23 | video | 38.1 MB |
+| 0676 | [web-the-programmable-dome](0676-web-the-programmable-dome/web-the-programmable-dome.mp4) | v1 | 2026-12-23 | video | 296.3 MB |
 | 0675 | [web-attempt-v1-byod_polished-teaser](0675-web-attempt-v1-byod_polished-teaser/web-attempt-v1-byod_polished-teaser.mp4) | v1 | 2026-12-23 | video | 46.7 MB |
 | 0674 | [web-attempt-v1-byod_polished](0674-web-attempt-v1-byod_polished/web-attempt-v1-byod_polished.mp4) | v1 | 2026-12-23 | video | 1.30 GB |
 | 0673 | [web-attempt-v1-deepseek-teaser](0673-web-attempt-v1-deepseek-teaser/web-attempt-v1-deepseek-teaser.mp4) | v1 | 2026-12-23 | video | 46.7 MB |

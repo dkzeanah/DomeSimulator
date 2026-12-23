@@ -1,0 +1,79 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-23T14:07:25",
+  "lesson": "teaser_smart_dome",
+  "engine": "web",
+  "title": "The Programmable Dome: the teaser",
+  "chapters": [
+    {
+      "slug": "panels",
+      "title": "The missing triangle",
+      "narration": [
+        "If 40 triangles could talk, could you hear one go quiet?"
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 4.6265
+    },
+    {
+      "slug": "bus",
+      "title": "One shared wire pair",
+      "narration": [
+        "A missing report might mean a broken wire. It doesn't mean a cold roof."
+      ],
+      "equations": [],
+      "start": 4.6265,
+      "end": 10.1752
+    },
+    {
+      "slug": "floor",
+      "title": "A map underfoot",
+      "narration": [
+        "A damp patch near the door? Show me where to look."
+      ],
+      "equations": [],
+      "start": 10.1752,
+      "end": 13.849
+    },
+    {
+      "slug": "flood",
+      "title": "Getting hot? Flood that triangle",
+      "narration": [
+        "Getting hot? Flood just that triangle."
+      ],
+      "equations": [],
+      "start": 13.8489,
+      "end": 17.5398
+    },
+    {
+      "slug": "vision",
+      "title": "Where did I leave the saw?",
+      "narration": [
+        "Could my workshop remember where I left the saw?"
+      ],
+      "equations": [],
+      "start": 17.5398,
+      "end": 20.9818
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "Explore the design at Zeanah Lab dot com slash club."
+      ],
+      "equations": [],
+      "start": 20.9817,
+      "end": 26.1189
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "What would you teach your workshop to remember?"
+      ],
+      "equations": [],
+      "start": 26.1189,
+      "end": 31.1189
+    }
+  ]
+}

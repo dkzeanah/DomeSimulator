@@ -22,7 +22,7 @@
 # render; `py -3.12 -m film show <lesson>` says what a make will do without rendering anything.
 
 #==================================================================================================
-# 1. The films, as they shipped (57)
+# 1. The films, as they shipped (58)
 # Each also makes its phone cut, its release folder (thumbnails, captions, descriptions) and its teaser.
 #==================================================================================================
 # sketch_gpt_pilot: Nearly Level: S01E01 / Shelf Esteem; about 66 s; made before: 0584 (2026-10-19)
@@ -135,6 +135,8 @@ py -3.12 -m film make cabin_sky_web
 py -3.12 -m film make cabin_panel_method
 # cabin_shop: The Shop the Campaign Buys: A 10 x 5 Plasma Table and Its Router; about 9 min; made before: 0410 (2026-10-03), 0416 (2026-10-03)
 py -3.12 -m film make cabin_shop
+# smart_dome: The Programmable Dome; about 6 min; made before: 0676 (2026-12-23), 0677 (2026-12-23)
+py -3.12 -m film make smart_dome
 # rings: Why a Wedge Stays True; about 8 min; made before: 0610 (2026-11-09)
 py -3.12 -m film make rings
 # concept_wedge_coverage: How Much Tree Closes a Dome; about 2 min; made before: 0554 (2026-10-14)
@@ -286,14 +288,12 @@ py -3.12 -m film make cabin_hype5
 py -3.12 -m film make cabin_kick
 
 #==================================================================================================
-# 7. Written, never rendered yet (4)
+# 7. Written, never rendered yet (3)
 #==================================================================================================
 # byod_snarky: Bring Your Own Dome (snarky); about 24 min; not rendered yet
 py -3.12 -m film make byod_snarky
 # cabin_wedge_grammar: The Wedge as a Structural Member; about 4 min; not rendered yet
 py -3.12 -m film make cabin_wedge_grammar
-# smart_dome: The Programmable Dome; about 6 min; not rendered yet
-py -3.12 -m film make smart_dome
 # concept_example_molecular_sieve_fridge: The fridge with no compressor; about 3 min; not rendered yet
 py -3.12 -m film make concept_example_molecular_sieve_fridge
 
