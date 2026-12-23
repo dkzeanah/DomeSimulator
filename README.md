@@ -119,6 +119,7 @@ geometry solvers ──► costing ──► Dome Sketch (cut cards, plans, expo
 
 - [User guide](docs/user-guide.md): the full tour of every tool, its controls and its options
 - [Documentation index](docs/README.md): every guide in one list
+- [Gallery](docs/gallery.md): what the tools draw, and the command for each picture
 - [Wedge-building methodology](docs/wedge-building-methodology.md): the core timber arithmetic
 - [Build specification](docs/project-overview-spec.md): how the whole system is put together
 - [Refactoring roadmap](docs/refactoring.md): what is being improved next

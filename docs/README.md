@@ -1,6 +1,7 @@
 # Documentation
 
-Start with the [project README](../README.md) for installation and a quick start. Everything
+Start with the [project README](../README.md) for installation and a quick start, and the
+[gallery](gallery.md) for what the tools draw. Everything
 else is listed here by what you want to do.
 
 ## Using the tools
