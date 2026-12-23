@@ -2,7 +2,7 @@
 
 Standardized financing is one of the six requirements for a dome to
 work as a manufactured product (see dome_case_manufacturing.py), and
-one of presentation.txt's explicit "what must be solved" items. This
+one of docs/sources/presentation.txt's explicit "what must be solved" items. This
 argument shows it's not an open question for this project — it's a
 computed number, for every product tier the software sells.
 """

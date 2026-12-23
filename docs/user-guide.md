@@ -1090,7 +1090,7 @@ Thirteen built-in demos ship in `presentations/`:
   and the resilience claims this project refuses to make),
   `case_financing` (real BHPH financing math across every product
   tier), `case_utility_core` (the curved-wall objection and the rest of
-  presentation.txt's "what must be solved" list), and
+  [presentation.txt](sources/presentation.txt)'s "what must be solved" list), and
   `case_market_fit` (honest market fit — where this is, and is not, the
   right product, closing the ten-part series). All numbers in every one
   of the ten come from `presentations/_numbers.py`, computed once from

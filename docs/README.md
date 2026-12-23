@@ -41,6 +41,7 @@ else is listed here by what you want to do.
 |---|---|
 | [Book structure](totality-book-outline.md) | The three-part book |
 | [KDP layout mapping](kdp-layout-mapping.md) | How the print layout follows the publisher's guidance |
+| [Source notes](sources/README.md) | The owner's original notes, specs and research the books and films grew from |
 | [Kickstarter materials](kickstarter/README.md) | The campaign outline, tiers, FAQ and asset list |
 | [Portal World](portal-world.md) | The website's explorable world |
 | [Website setup](../website/SETUP.md) | Putting the site online |

@@ -10,7 +10,7 @@ a hardcoded marketing figure; if the underlying model changes, this
 presentation's captions and narration change with it.
 
 The argument itself converges three source documents (grok, gemini, and
-chatgpt's independent cases for 2V geodesic domes in ``presentation.txt``)
+chatgpt's independent cases for 2V geodesic domes in ``docs/sources/presentation.txt``)
 into one narrative: proven-by-this-project's-own-math, then the honestly
 hedged engineering case, then the contingent market/manufacturing case,
 closing with an explicit list of claims this project refuses to make.
