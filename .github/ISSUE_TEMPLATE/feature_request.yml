@@ -1,0 +1,16 @@
+name: Idea or improvement
+description: A new dome kind, a better cut, a clearer explanation, a missing feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should DomeSim do, and who is it for?
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: The numbers behind it
+      description: If it involves a figure, where would it come from? (A solver, a measurement, a declared estimate.)

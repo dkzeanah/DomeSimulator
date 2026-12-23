@@ -336,6 +336,10 @@ PRESETS: tuple[RenderPreset, ...] = (
            "round duct), the key as a spacer and what that costs, printed half-keys, "
            "and where the channels meet. Every figure from channel_facts."),
 
+    _video("seam", "seam", "the-seam-does-four-jobs.mp4",
+           "THE SEAM DOES FOUR JOBS. What one wedge seam does at once: holds the panels "
+           "true, carries the load, keeps the weather out and leaves a channel for services."),
+
     _video("cabin_seam_climate", "cabin_seam_climate", "which-way-the-seam-breathes.mp4",
            "WHICH WAY THE SEAM BREATHES. The seam channel as the dome's climate "
            "system, in the Cabin World: dew points, a Peltier on each skin, seven "
@@ -695,5 +699,8 @@ def validate_render_presets() -> None:
 
     covered = {preset.applied()["lesson"] for preset in PRESETS}
     archival = {"hype", "hype2", "hype3", "hype4", "hype5", "kick"}
-    missing = {item.lesson for item in DELIVERABLES} - covered - archival
+    # A web-engine film (Lesson.engine == "web") is made by `py -3.12 -m film make <key>`,
+    # not by a launcher preset, so it needs none.
+    web = {key for key, lesson in LESSONS.items() if getattr(lesson, "engine", "any") == "web"}
+    missing = {item.lesson for item in DELIVERABLES} - covered - archival - web
     assert not missing, f"deliverables with no render preset: {sorted(missing)}"

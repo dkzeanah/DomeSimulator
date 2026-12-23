@@ -23,12 +23,13 @@ cd DomeSimulator
 
 ## 3. Install core dependencies and run
 
-This covers the main dome creator, the assembly line, the 2V masterclass,
-Dome Forge, and Presenter Studio:
+`requirements.txt` covers the solvers, Dome Sketch, the 3-D world, the simulators, the
+film engine and the books:
 
 ```bash
-py -3.12 -m pip install pygame moderngl numpy
+py -3.12 -m pip install -r requirements.txt
 py -3.12 launcher.py
+py -3.12 -m pytest -m "not slow"     # optional: confirms everything installed
 ```
 
 `launcher.py` is the front door — a GUI with a tab for every tool, no
@@ -40,13 +41,7 @@ works and falls back to that tool's default fullscreen app.
 
 ### 2V Masterclass video export
 
-Needs its own requirements plus `ffmpeg`:
-
-```bash
-py -3.12 -m pip install -r two_v_demo/requirements.txt
-```
-
-Then install **ffmpeg** (which includes `ffprobe`) and make sure both are on
+`requirements.txt` already includes the Python side. Install **ffmpeg** (which includes `ffprobe`) and make sure both are on
 your PATH, or set their paths in the launcher's 2V Masterclass tab. Video
 export will not work without it.
 
@@ -86,7 +81,7 @@ to restore the libraries. It is **not** needed to run any of the Python tools.
 # install Python 3.12, then:
 git clone https://github.com/dkzeanah/DomeSimulator.git
 cd DomeSimulator
-py -3.12 -m pip install pygame moderngl numpy
+py -3.12 -m pip install -r requirements.txt
 py -3.12 launcher.py
 ```
 

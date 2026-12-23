@@ -209,3 +209,29 @@ each split needs the owner's sign-off.
 **Fix.** For each charter rule marked `manual`, either write a check or record why it can
 only be judged by eye. Shorten `CLAUDE.md` so it points at the checks instead of
 restating them.
+
+---
+
+# Polish: professional open-source standard
+
+Work that makes the repository easy to trust, install and use for someone arriving from
+GitHub. Items P1–P9, P11–P13 and P16 were done in the first polish pull request (2026-12-22).
+
+| # | Item | Status |
+|---|---|---|
+| P1 | **License.** `LICENSE` is PolyForm Noncommercial 1.0.0: free for personal, research, teaching and nonprofit use; commercial use needs a separate license | done |
+| P2 | **README.** Rewritten to ~150 lines: what it is, images from the real 3-D world, quick start, common tasks, layout, principles, docs. The previous 1,800-line README is now `docs/user-guide.md` with its links fixed | done |
+| P3 | **Docs index.** `docs/README.md` lists every guide by task | done |
+| P4 | **Dependencies.** `requirements.txt` (with versions known to work), `.python-version`; `SETUP.md` updated to use them | done |
+| P5 | **Tests and CI.** `tests/test_validators.py` runs every module's own validator under pytest (19 checks); `.github/workflows/checks.yml` runs the fast ones on every push and PR. Found and fixed a real failure: `render_presets` refused the `seam` and `rings` films (seam had no preset; web-engine films need none) | done |
+| P6 | **Contributor files.** `CONTRIBUTING.md`, `SECURITY.md`, issue forms, PR template, `.editorconfig` | done |
+| P7 | **Root tidy.** Personal launch and AutoHotkey scripts moved to `tools/personal/` (paths fixed); scratch files, a stale backup and stray downloads untracked into a gitignored `scratch/`; `geodesic_2v_multiview (1).py` renamed (its launcher updated); the second single-file solver variant moved to `archive/` | done |
+| P8 | **Private data.** The owner's voice recordings (`my-voice/`, `voice1/`, 135 files) are no longer tracked and are gitignored. They remain on disk, and in old commits until a history purge | done |
+| P9 | **GitHub page.** Description, website link and twelve topics set on 2026-12-22. The social preview is `assets/images/readme/every-dome-style-social-preview.jpg`, all twelve Dome Creator designs (one of every style) from the All Domes film, rendered by `py -3.12 tools/social_preview.py`; GitHub only accepts it through Settings → General → Social preview | done |
+| P10 | **Purge voice data from history** with `git filter-repo`, then force-push. Rewrites every commit hash; coordinate with open PRs and other clones | open: owner's decision |
+| P11 | **Untrack `tmp/`.** 165 files (59 MB) of render logs, review stills and draft PDFs left git; `tmp/` is ignored. The code only writes there | done |
+| P12 | **Source texts at the root** moved to `docs/sources/` with an index: the five notes, the presentation and both concept inventories. `two_v_band_table.md` stays, because its script writes it beside itself | done |
+| P13 | **Per-tool READMEs** for `sketch_claude/`, `world3d/`, `infill/`, `wedge_zome/`, `wedge_builder/` and `website/` (`two_v_demo/`, `local_voice_studio/` and `project_agent/` already had one) | done |
+| P14 | **Cross-platform.** CI runs on Ubuntu and Windows; the book builder runs the solver with `sys.executable`. Still open: the launcher `.bat` files and docs say `py -3.12`, which is Windows-only; a macOS run has not been tried | partly done |
+| P15 | **A small public API.** `import domesim` with `geodesic`, `wedge`, `costing`, `export` entry points, so others can use the solvers as a library (see R3, R4) | open |
+| P16 | **Gallery.** `docs/gallery.md`: renders from the 3-D world, the zome world and the All Domes film, each with the command that makes it | done |

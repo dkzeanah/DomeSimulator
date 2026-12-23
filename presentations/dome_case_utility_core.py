@@ -2,7 +2,7 @@
 
 The single most common objection to a curved-wall house — where do the
 straight-line things go — and this project's specific answer, plus the
-rest of presentation.txt's "what must be solved" table: leaks, fire,
+rest of docs/sources/presentation.txt's "what must be solved" table: leaks, fire,
 code and insurance unfamiliarity. Solved with details and paperwork,
 not with the shape.
 """

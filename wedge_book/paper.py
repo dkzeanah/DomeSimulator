@@ -35,6 +35,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -109,7 +110,7 @@ def render_figures(keys: set[str], timeout: int = 3600) -> dict:
     spec.write_text(json.dumps({"shots": shots}, indent=2), encoding="utf-8")
     print(f"  solver: {len(shots)} figures", flush=True)
     result = subprocess.run(
-        ["py", "-3.12", str(figures.SOLVER), "--figures", str(spec)],
+        [sys.executable, str(figures.SOLVER), "--figures", str(spec)],
         cwd=str(figures.ROOT), capture_output=True, text=True, timeout=timeout)
     made = [f.key for f in chosen if (PRINT_DIR / f"{f.key}.png").is_file()]
     failed = [] if result.returncode == 0 else [result.stderr[-400:]]

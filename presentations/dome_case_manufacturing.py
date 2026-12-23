@@ -1,6 +1,6 @@
 """Argument 1 of 10: the standardized-product / manufacturing case.
 
-Built around chatgpt's own framing from ``presentation.txt`` — the
+Built around chatgpt's own framing from ``docs/sources/presentation.txt`` — the
 strongest defensible case for a 2V dome is not "a house shaped like a
 dome," it's a standardized manufactured product: minimal geometry,
 factory repetition, rapid assembly, low operating demand, resilience

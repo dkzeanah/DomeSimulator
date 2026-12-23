@@ -135,3 +135,16 @@ mysketch/
 # this machine's paths: kept local
 .mcp.json
 Start-Atlas-Control.cmd
+
+# scratch work: kept on disk, never in the repository
+scratch/
+
+# the owner's voice recordings and clone data stay on this machine
+my-voice/
+voice1/
+
+# backups the project agent leaves beside a file it is editing
+*.agent-bak-pristine
+
+# Working output of renders, drafts and reviews (stills, logs, voice caches). Regenerated on demand.
+tmp/
