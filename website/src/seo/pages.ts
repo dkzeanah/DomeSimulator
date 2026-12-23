@@ -59,6 +59,7 @@ export const PUBLIC_PAGES: PublicPage[] = [
   page("/kit", 0.5),
   page("/card", 0.4),
   page("/privacy", 0.2, "yearly"),
+  page("/terms", 0.2, "yearly"),
 ];
 
 /** Addresses that answer with another page's content, sent on with a permanent redirect so each

@@ -80,6 +80,64 @@ export function Privacy() {
           To delete your account and everything tied to it, use the Profile page, or email donovan@zeanahlab.com.
         </p>
       </Panel>
+      <Panel title="Social accounts">
+        <p className="muted">
+          This project posts its own films to its own YouTube, Facebook, Instagram and TikTok accounts with its own tools. Those tools sign
+          in only to this project's accounts. No visitor's social account is ever connected, and nothing is read from anyone else's.
+        </p>
+      </Panel>
+      <p className="muted">
+        See also the <Link to="/terms">terms of use</Link>.
+      </p>
+    </div>
+  );
+}
+
+export function Terms() {
+  useMeta("Terms of use", "The plain rules for using zeanahlab.com, its films, books and software.", "/terms");
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12 grid gap-6">
+      <h1 className="text-4xl font-bold">Terms of use</h1>
+      <p className="muted">
+        zeanahlab.com is run by Zeanah Lab (Donovan Zeanah). Using the site, its films, books and software means you accept these terms.
+        Questions go to donovan@zeanahlab.com.
+      </p>
+      <Panel title="Building is at your own risk">
+        <p className="muted">
+          The films, books, plans and software show how one person builds domes and works with chainsaws, timber and tools. They are
+          teaching material, not engineering sign-off. Check your local building code, have a qualified person check anything people
+          will live in, and follow the safety steps shown for every tool. You are responsible for what you build and how you build it.
+          Zeanah Lab is not liable for injury, damage or loss that comes from using this material.
+        </p>
+      </Panel>
+      <Panel title="What you may do with it">
+        <p className="muted">
+          You may watch, read and share links to anything here, and build from it for yourself. The films, books and pictures stay
+          Zeanah Lab's: do not re-upload or sell them. The source code is published under the{" "}
+          <a href="https://github.com/dkzeanah/DomeSimulator/blob/main/LICENSE">PolyForm Noncommercial licence</a>, which allows
+          non-commercial use only.
+        </p>
+      </Panel>
+      <Panel title="Accounts, purchases and paid software">
+        <p className="muted">
+          Keep your password to yourself; you are responsible for what is done with your account. Payments are taken by Stripe. Paid
+          software and books are licensed to the buyer for their own use, not for resale. If something you bought does not work, email
+          donovan@zeanahlab.com.
+        </p>
+      </Panel>
+      <Panel title="What you post here">
+        <p className="muted">
+          If you post on a pad, profile or the network, you keep what you wrote and let this site show it. Do not post anything unlawful,
+          anyone else's private details, or anything you do not have the right to share. Posts that break these terms can be removed, and
+          accounts that keep breaking them can be closed.
+        </p>
+      </Panel>
+      <Panel title="Changes">
+        <p className="muted">
+          These terms can change as the site grows; the version on this page is the one that applies. Read how your data is handled on the{" "}
+          <Link to="/privacy">privacy page</Link>.
+        </p>
+      </Panel>
     </div>
   );
 }

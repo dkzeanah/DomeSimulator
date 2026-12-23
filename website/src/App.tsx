@@ -34,6 +34,7 @@ const Admin = lazy(() => import("./pages/Admin"));
 const Confirm = lazy(() => import("./pages/Mailbox").then((m) => ({ default: m.Confirm })));
 const Unsubscribe = lazy(() => import("./pages/Mailbox").then((m) => ({ default: m.Unsubscribe })));
 const Privacy = lazy(() => import("./pages/Mailbox").then((m) => ({ default: m.Privacy })));
+const Terms = lazy(() => import("./pages/Mailbox").then((m) => ({ default: m.Terms })));
 const AdminList = lazy(() => import("./pages/AdminList"));
 const AdminAnalytics = lazy(() => import("./pages/AdminAnalytics"));
 const AdminUsers = lazy(() => import("./pages/AdminUsers"));
@@ -143,6 +144,7 @@ export default function App() {
             <Route path="confirm" element={<Confirm />} />
             <Route path="unsubscribe" element={<Unsubscribe />} />
             <Route path="privacy" element={<Privacy />} />
+            <Route path="terms" element={<Terms />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

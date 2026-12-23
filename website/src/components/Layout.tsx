@@ -121,6 +121,7 @@ export default function Layout() {
             <Link to="/kit">Press &amp; letters</Link>
             <Link to="/card">Contact</Link>
             <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
             <a href="https://github.com/dkzeanah/DomeSimulator">The code</a>
           </p>
         </div>
