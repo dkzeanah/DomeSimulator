@@ -78,6 +78,12 @@ HASHTAG_BANK: dict[str, tuple[str, ...]] = {
         "#modularhousing", "#openbuilding", "#kickstarter", "#housingcrisis",
         "#diy", "#domehome", "#alternativehousing", "#homestead",
     ),
+    "byod": (
+        "#bringyourownhome", "#domepark", "#geodesicdome", "#tinyhome",
+        "#starterhome", "#affordablehousing", "#offgrid", "#solar",
+        "#modularhousing", "#rvpark", "#kickstarter", "#housingcrisis",
+        "#diy", "#domehome", "#alternativehousing", "#seminomadic",
+    ),
     "byod_deepseek": (
         "#bringyourownhome", "#domepark", "#geodesicdome", "#tinyhome",
         "#starterhome", "#affordablehousing", "#offgrid", "#solar",

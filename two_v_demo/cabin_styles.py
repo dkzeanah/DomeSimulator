@@ -259,7 +259,8 @@ def validate_cabin_styles() -> None:
     f = facts()
     assert abs(f["radius_m"] - cabin_radius_m()) < 1e-3
     assert f["struts"] == 120 and f["panels"] == 40, (f["struts"], f["panels"])
-    assert len(f["styles"]) == 12 and len(f["by_panel"]) == 15 and len(f["by_frame"]) == 8
+    # one row per Creator panel and frame material (the Creator's catalogue grows; the sweep follows it)
+    assert len(f["styles"]) == 12 and len(f["by_panel"]) >= 15 and len(f["by_frame"]) >= 8
     fp = f["frame_panel"]
     assert len(fp["cost"]) == len(fp["frames"]) * len(fp["panels"])
     # A sweep row and its matrix cell are the same build.

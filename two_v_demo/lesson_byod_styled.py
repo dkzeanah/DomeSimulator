@@ -184,7 +184,7 @@ def styled_chapters(moods: bool, mascot: bool, pace: float):
 
 
 def _lesson(key: str, title: str, profile_key: str, moods: bool, mascot: bool,
-            brand: str = "BRING YOUR OWN DOME") -> Lesson:
+            brand: str = "BRING YOUR OWN DOME", engine: str = "any") -> Lesson:
     profile = style_profiles.profile_for(profile_key)
     return Lesson(
         key=key, brand=brand, title=title,
@@ -202,17 +202,22 @@ def _lesson(key: str, title: str, profile_key: str, moods: bool, mascot: bool,
         camera_fn=style_profiles.camera_fn(profile),
         audio_bed=BYOD_DEEPSEEK_LESSON.audio_bed,
         audio_bed_gain=BYOD_DEEPSEEK_LESSON.audio_bed_gain,
+        engine=engine,
     )
 
 
 BYOD_POLISHED = _lesson("byod_polished", "Bring Your Own Dome (polished)",
-                        "polished", moods=True, mascot=False)
+                        "polished", moods=True, mascot=False, engine="web")
 """The presentation cut. Moods are on -- they cost nothing without a character
-on screen -- and the camera drifts in slowly over each chapter."""
+on screen -- and the camera drifts in slowly over each chapter. Made on the web engine,
+on the deepseek cut's stage (its painters are the same)."""
 
 BYOD_SNARKY = _lesson("byod_snarky", "Bring Your Own Dome (snarky)",
                       "snarky", moods=True, mascot=True)
-"""The social cut. Handheld, vignetted, leaning in whenever the jelly speaks."""
+"""The social cut. Handheld, vignetted, leaning in whenever the jelly speaks.
+
+Stays on the moderngl engine: the jelly (two_v_demo/mascot.py) is the cut, and the web cast has
+no jelly yet. Porting it to sketch_claude/static/cast.js is what would move this cut."""
 
 STYLED_LESSONS = (BYOD_POLISHED, BYOD_SNARKY)
 

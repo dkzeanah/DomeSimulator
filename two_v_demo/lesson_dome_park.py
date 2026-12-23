@@ -1106,8 +1106,44 @@ CHAPTERS: tuple[Chapter, ...] = (
 )
 
 
+#: What moves in each chapter on the web engine (two_v_demo/web_port.py replays the painters):
+#: the builder's action, the processes, and the camera's move. The film charter asks for all three.
+MOTION = {
+    "open": ("wave", ("assemble",), "crane"),
+    "legend": ("point", ("glow",), "pan"),
+    "declared": ("think", ("glow",), "push"),
+    "pad_build": ("hammer", ("assemble",), "orbit"),
+    "landing": ("wave", ("drop_in",), "crane"),
+    "fit": ("measure", ("glow",), "track"),
+    "pad_detail": ("point", ("glow",), "orbit"),
+    "pad_cost": ("think", ("glow",), "push"),
+    "two_sides": ("point", ("glow",), "pan"),
+    "exposure": ("think", ("glow",), "pull"),
+    "foundation": ("point", ("assemble",), "track"),
+    "math_foundation": ("measure", ("glow",), "push"),
+    "stay": ("think", ("glow",), "orbit"),
+    "crossover": ("think", ("glow",), "pan"),
+    "move": ("carry", ("drop_in",), "track"),
+    "hardware": ("measure", ("assemble",), "pan"),
+    "math_hardware": ("point", ("glow",), "push"),
+    "layers": ("strap", ("rise", "rain"), "orbit"),
+    "math_layers": ("think", ("glow",), "pull"),
+    "solar": ("crank", ("glow", "rain"), "orbit"),
+    "math_solar": ("point", ("glow",), "push"),
+    "shared": ("wave", ("assemble",), "crane"),
+    "network": ("vision", ("assemble",), "pull"),
+    "ask": ("talk", ("glow",), "push"),
+    "close": ("wave", ("glow",), "crane"),
+}
+
+
+def _motion(slug: str) -> dict:
+    does, also, camera = MOTION[slug]
+    return {"actor": "builder", "does": does, "also": list(also), "camera": camera}
+
+
 CHAPTERS = tuple(
-    replace(chapter, number=f"{index + 1:02d}")
+    replace(chapter, number=f"{index + 1:02d}", motion=_motion(chapter.slug))
     for index, chapter in enumerate(CHAPTERS)
 )
 
@@ -1292,4 +1328,20 @@ DOME_PARK_LESSON = Lesson(
     voice_rate="+2%",
     label_layout="declutter",
     ground="off",
+    engine="web",
 )
+
+
+def web_stage() -> dict:
+    """The web engine's stage: every painter's Creator draws and labels, replayed with motion
+    (two_v_demo/web_port.py, sketch_claude/static/stage_port.js). The chapters' cameras are
+    (yaw, pitch, distance) in degrees and metres."""
+    from . import web_port
+    data = web_port.stage(DOME_PARK_LESSON, world="field")
+    data["cameraForm"] = "yaw_pitch_dist"
+    return data
+
+
+def web_equations() -> dict[str, list[str]]:
+    from . import web_port
+    return web_port.equations(DOME_PARK_LESSON)

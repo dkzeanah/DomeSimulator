@@ -11,7 +11,13 @@ declared unit price multiplied by a quantity its model measured.
 The book's plates for the styling chapters are taken from this lesson; it is a
 short narrated film in its own right.
 
-    py -3.12 -m rerender stills cabin_styles
+The film is made on the web engine (``sketch_claude/static/stage_styles.js`` on
+:func:`web_stage`'s data): every chapter builds its cabin in the Creator's own
+construction order (motion.js ``assemble``), the builder working at each step, the
+camera moving. The moderngl painters above stay for the book's plates.
+
+    py -3.12 -m film stills cabin_styles
+    py -3.12 -m film make cabin_styles
 """
 
 from __future__ import annotations
@@ -97,10 +103,23 @@ MOVES = _moves()
 camera = shots.by_chapter(MOVES)
 
 
+#: The camera's move for each style, in turn, so no two chapters in a row move alike.
+_CAMERAS = ("orbit", "crane", "push", "track", "orbit", "pull", "pan")
+
+
+def _motion(n: int) -> dict:
+    """What moves: the cabin goes up in the Creator's construction order (the bare cabin from its pad,
+    each style from its standing frame), and the builder does the step under way."""
+    if n == 1:
+        return {"actor": "builder", "does": "hammer", "also": ["assemble", "glow"], "camera": "crane"}
+    return {"actor": "builder", "does": "lift", "also": ["assemble", "drop_in"],
+            "camera": _CAMERAS[(n - 2) % len(_CAMERAS)]}
+
+
 def _ch(n: int, slug: str, title: str, promise: str, narration: str, equations=()) -> Chapter:
     seconds = max(8.0, len(narration.split()) / 2.5 + 1.5)
     return Chapter(slug, f"{n:02d}", title, promise, (narration,), tuple(equations), seconds,
-                   (0.0, 0.0, 0.0), slug, None)
+                   (0.35, -0.9, 0.32), slug, None, motion=_motion(n))
 
 
 def _chapters() -> tuple[Chapter, ...]:
@@ -127,6 +146,65 @@ def _chapters() -> tuple[Chapter, ...]:
 
 
 CHAPTERS = _chapters()
+
+
+# ----------------------------------------------------------------------
+# The web engine's stage: each chapter's Creator mesh and construction record
+# ----------------------------------------------------------------------
+
+def _style_of(slug: str) -> str | None:
+    return next((n for n, sl in SLUGS.items() if sl == slug), None)
+
+
+def _mesh(build) -> dict:
+    """The Creator's mesh for the browser: positions, normals and colours (metres, z up, the pad's
+    centre at the origin), its index lists, and the construction record as index counts."""
+    v = np.asarray(build.mesh.vertices, dtype=np.float64)
+    r = lambda a, d: [round(float(x), d) for x in a.ravel()]
+    steps = []
+    for e in build.events:
+        label = str(e["label"])
+        kind = ("pad" if any(w in label.lower() for w in ("site", "pad", "footing", "foundation", "slab", "pier", "platform"))
+                else "strut" if "strut" in label.lower() else "panel")
+        steps.append([int(e["opaque"]), int(e["transparent"]), kind, [round(float(x), 3) for x in e["pos"]],
+                      round(float(e["hours"]), 2)])
+    frame_done = max((i for i, st in enumerate(steps) if st[2] == "strut"), default=0)
+    return {"pos": r(v[:, 0:3], 3), "nrm": r(v[:, 3:6], 2), "col": r(v[:, 6:9], 3),
+            "opaque": [int(i) for i in build.mesh.opaque], "transparent": [int(i) for i in build.mesh.transparent],
+            "steps": steps, "frameDone": frame_done, "apex": round(float(build.apex), 3),
+            "radius": round(float(build.radius), 3)}
+
+
+def web_stage() -> dict:
+    """The film's stage data: the Cabin World's landmarks and pines, and each chapter's cabin."""
+    import math as _m
+    from . import cabin_stage as cst
+    M = cw.landmarks()
+    pines = sorted(cst.pines(), key=lambda t: _m.hypot(t[0], t[1]))[:46]
+    b = F["base"]
+    cabins, labels = {}, {}
+    for ch in CHAPTERS:
+        name = _style_of(ch.slug)
+        cfg = cs.style_config(name) if name else cs.base_config()
+        cabins[ch.slug] = _mesh(creator.build(cfg, name or "Bare cabin"))
+        if name:
+            r = _row(name)
+            labels[ch.slug] = [name.upper(), f"${r['total']:,.0f}", f"{r['weight_kg'] * cs.LB:,.0f} LB",
+                               f"{r['hours']:.0f} H"]
+        else:
+            labels[ch.slug] = ["THE CABIN, BARE", f"${b['total']:,.0f}", f"{F['struts']} STRUTS",
+                               f"{F['panels']} PANELS"]
+    lm = {k: ([round(float(x), 4) for x in v] if hasattr(v, "__len__") else float(v)) for k, v in vars(M).items()}
+    return {"module": "/static/stage_styles.js", "lm": lm,
+            "pines": [[round(float(p[0]), 2), round(float(p[1]), 2), round(float(p[3]), 2)] for p in pines],
+            "cabins": cabins, "labels": labels}
+
+
+def web_equations() -> dict[str, list[str]]:
+    return {c.slug: list(c.equations) for c in CHAPTERS if c.equations}
+
+
+SHEET_TITLES = {"bare": "THE CREATOR'S PRICE", **{SLUGS[n]: n.upper() for n in STYLES}}
 
 
 def validate_cabin_styles_film() -> None:
@@ -159,7 +237,7 @@ CABIN_STYLES_LESSON = Lesson(
     chapters=CHAPTERS, scenes=SCENES, selftest=validate_cabin_styles_film,
     snapshot_prefix="cabin_styles", camera_fn=camera, ground="off",
     backdrop=cw.backdrop, light=cw.LIGHT, label_layout="declutter",
-    audio_bed="beds/cabin-explained", audio_bed_gain=0.12,
+    audio_bed="beds/cabin-explained", audio_bed_gain=0.12, engine="web",
 )
 
 del math

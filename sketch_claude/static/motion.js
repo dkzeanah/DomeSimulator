@@ -27,6 +27,7 @@ export const PROCESSES = {
   flip: "a wedge turns end for end about its own axis",
   glow: "parts light up one after another as they are named",
   drive: "a wedge, key or shim is driven into a gap blow by blow, sinking until it bites; a wider gap takes it deeper",
+  assemble: "a building goes up piece by piece in its own construction order: pad, struts, panels, cladding",
 };
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -441,6 +442,49 @@ export function glow(meshes, weights, color = [1.0, 0.72, 0.25]) {
     const ms = Array.isArray(m.material) ? m.material : [m.material];
     for (const mt of ms) if (mt && mt.emissive) mt.emissive.setRGB(color[0] * 0.6 * w, color[1] * 0.6 * w, color[2] * 0.6 * w);
   });
+}
+
+// ------------------------------------------------------------------ assemble: a building going up
+
+/** A building drawn from its own mesh and construction record, going up piece by piece.
+ *  `m` = { pos, nrm, col: flat arrays; opaque, transparent: index lists;
+ *          steps: [[opaque count, transparent count, kind, [x, y, z], hours], ...] }.
+ *  pose(k) shows it k of the way through its steps (from step `from`) and returns the step under way:
+ *  { i, kind, at: Vector3, hours, k } -- where the builder should be, and what they are doing. */
+export class Assemble {
+  constructor(T, parent, m, { from = 0 } = {}) {
+    this.T = T; this.m = m; this.from = from;
+    const geo = (idx) => {
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(m.pos, 3));
+      g.setAttribute("normal", new T.Float32BufferAttribute(m.nrm, 3));
+      g.setAttribute("color", new T.Float32BufferAttribute(m.col, 3));
+      g.setIndex(idx); g.computeBoundingSphere(); return g;
+    };
+    this.solid = new T.Mesh(geo(m.opaque), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.78, metalness: 0.04, side: T.DoubleSide }));
+    this.solid.castShadow = true; this.solid.receiveShadow = true; parent.add(this.solid);
+    this.glass = null;
+    if (m.transparent && m.transparent.length) {
+      this.glass = new T.Mesh(geo(m.transparent), new T.MeshStandardMaterial({ vertexColors: true, transparent: true, opacity: 0.42,
+        roughness: 0.1, metalness: 0.1, side: T.DoubleSide, depthWrite: false }));
+      parent.add(this.glass);
+    }
+    this.hours = []; let h = 0; for (const st of m.steps) { h += st[4]; this.hours.push(h); }
+    this._at = new T.Vector3();
+  }
+  pose(k) {
+    const st = this.m.steps, n = st.length;
+    if (!n) return { i: 0, kind: "", at: this._at, hours: 0, k };
+    const i = Math.min(n - 1, this.from + Math.floor(clamp(k) * (n - this.from)));
+    // within a step the newest piece slides in: show its triangles as the step's fraction grows
+    const prev = i > 0 ? st[i - 1] : [0, 0], f = clamp(k) * (n - this.from) - (i - this.from);
+    const o = Math.floor((prev[0] + (st[i][0] - prev[0]) * clamp(f)) / 3) * 3;
+    const tr = Math.floor((prev[1] + (st[i][1] - prev[1]) * clamp(f)) / 3) * 3;
+    this.solid.geometry.setDrawRange(0, k >= 1 ? this.m.opaque.length : o);
+    if (this.glass) this.glass.geometry.setDrawRange(0, k >= 1 ? this.m.transparent.length : tr);
+    this._at.set(...st[i][3]);
+    return { i, kind: st[i][2], at: this._at, hours: this.hours[i], k };
+  }
 }
 
 // ------------------------------------------------------------------ the camera's moves

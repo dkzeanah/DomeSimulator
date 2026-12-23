@@ -188,12 +188,66 @@ def equations_pumpkin_suit() -> dict[str, list[str]]:
     return lp.web_equations()
 
 
+def stage_styles() -> dict:
+    """The 40 Hour Cabin, Styled Twelve Ways: the Creator's cabins going up (static/stage_styles.js)."""
+    from two_v_demo import lesson_cabin_styles as ls
+    return ls.web_stage()
+
+
+def equations_styles() -> dict[str, list[str]]:
+    from two_v_demo import lesson_cabin_styles as ls
+    return ls.web_equations()
+
+
+def stage_dome_park() -> dict:
+    """Dome Park: the painters' Creator scenes, replayed with motion (static/stage_port.js)."""
+    from two_v_demo import lesson_dome_park as ld
+    return ld.web_stage()
+
+
+def equations_dome_park() -> dict[str, list[str]]:
+    from two_v_demo import lesson_dome_park as ld
+    return ld.web_equations()
+
+
+def stage_byod() -> dict:
+    """Bring Your Own Dome, the first script: its painters replayed with motion (static/stage_port.js)."""
+    from two_v_demo import lesson_bring_your_own_dome as lb
+    return lb.web_stage()
+
+
+def stage_byod_deepseek() -> dict:
+    """Bring Your Own Dome, the deepseek script (and the polished cut, which shares its painters)."""
+    from two_v_demo import lesson_byod_deepseek as ld
+    return ld.web_stage()
+
+
+def _equations_of(lesson) -> dict[str, list[str]]:
+    from two_v_demo import web_port
+    return web_port.equations(lesson)
+
+
+def equations_byod() -> dict[str, list[str]]:
+    from two_v_demo import lesson_bring_your_own_dome as lb
+    return _equations_of(lb.BYOD_LESSON)
+
+
+def equations_byod_deepseek() -> dict[str, list[str]]:
+    from two_v_demo import lesson_byod_deepseek as ld
+    return _equations_of(ld.BYOD_DEEPSEEK_LESSON)
+
+
 #: Lessons with a web stage of their own: (stage data, equations). Add a lesson here to give it one.
 #: A stage whose data names a ``module`` is drawn by that module's own Stage (and world).
 WEB_STAGES = {"2v": (stage_2v, equations_2v), "rings": (stage_rings, equations_rings),
               "cabin_ten_thousand_days": (stage_ten_thousand, equations_ten_thousand),
               "cabin_cloth_and_ground": (stage_cloth_ground, equations_cloth_ground),
-              "cabin_pumpkin_suit": (stage_pumpkin_suit, equations_pumpkin_suit)}
+              "cabin_pumpkin_suit": (stage_pumpkin_suit, equations_pumpkin_suit),
+              "cabin_styles": (stage_styles, equations_styles),
+              "dome_park": (stage_dome_park, equations_dome_park),
+              "byod": (stage_byod, equations_byod),
+              "byod_deepseek": (stage_byod_deepseek, equations_byod_deepseek),
+              "byod_polished": (stage_byod_deepseek, equations_byod_deepseek)}
 
 
 def _meta(key: str) -> dict:
@@ -214,6 +268,13 @@ def _meta(key: str) -> dict:
     if key == "cabin_pumpkin_suit":
         from two_v_demo import lesson_pumpkin_suit as lp
         return {"computedBy": "dome_cover/jacket, skin_coat", "sheetTitles": dict(lp.SHEET_TITLES)}
+    if key in ("byod", "byod_deepseek", "byod_polished"):
+        return {"computedBy": "two_v_demo/byod_facts.py, park_model.py (the Dome Creator's model)", "sheetTitles": {}}
+    if key == "dome_park":
+        return {"computedBy": "dome_park.py, two_v_demo/park_facts.py (the Dome Creator's model)", "sheetTitles": {}}
+    if key == "cabin_styles":
+        from two_v_demo import lesson_cabin_styles as ls
+        return {"computedBy": "two_v_demo/cabin_styles.py (the Dome Creator's model)", "sheetTitles": dict(ls.SHEET_TITLES)}
     return {"computedBy": "two_v_demo/geometry.py", "sheetTitles": {}}
 
 

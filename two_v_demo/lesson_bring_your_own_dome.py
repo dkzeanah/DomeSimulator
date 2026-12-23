@@ -240,7 +240,41 @@ CHAPTERS = (
     *OUTRO.chapters,
 )
 
-CHAPTERS = tuple(replace(c, number=f"{i + 1:02d}") for i, c in enumerate(CHAPTERS))
+#: What moves in each chapter on the web engine, for both scripts of this film (this one and
+#: lesson_byod_deepseek): the builder's action, the processes, the camera's move. The painters are
+#: replayed by two_v_demo/web_port.py, so the picture is theirs; this adds who does what in it.
+MOTION = {
+    "title": ("wave", ("assemble",), "crane"), "open": ("wave", ("assemble",), "crane"),
+    "why_host": ("talk", ("glow",), "pan"), "why_owner": ("hammer", ("assemble",), "orbit"),
+    "arrive": ("wave", ("drop_in",), "crane"), "legend": ("point", ("glow",), "pan"),
+    "storage": ("carry", ("glow",), "push"), "center": ("point", ("glow",), "crane"),
+    "rooms": ("hammer", ("rise",), "orbit"), "pad_build": ("hammer", ("assemble",), "orbit"),
+    "decks": ("measure", ("assemble",), "track"), "iris": ("crank", ("glow",), "crane"),
+    "rotation": ("crank", ("glow",), "orbit"), "channels": ("point", ("glow",), "push"),
+    "panel_lip": ("lift", ("glow",), "orbit"), "veins": ("point", ("glow",), "pan"),
+    "floor": ("stomp", ("drop_in",), "crane"), "catalog": ("measure", ("glow",), "track"),
+    "host_scope": ("point", ("glow",), "orbit"), "starter": ("hammer", ("assemble",), "orbit"),
+    "target": ("think", ("glow",), "push"), "line": ("point", ("glow",), "pan"),
+    "operating": ("think", ("glow",), "pull"), "host_design": ("measure", ("glow",), "orbit"),
+    "deluxe": ("point", ("glow",), "orbit"), "foundation": ("point", ("assemble",), "track"),
+    "stay": ("think", ("glow",), "push"), "crossover": ("think", ("glow",), "pan"),
+    "my_story": ("talk", ("glow",), "push"), "little_guy": ("wave", ("glow",), "orbit"),
+    "move": ("carry", ("drop_in",), "track"), "hardware": ("measure", ("assemble",), "pan"),
+    "growth": ("measure", ("rise",), "orbit"), "layers": ("strap", ("rise", "rain"), "orbit"),
+    "r_value": ("think", ("glow",), "pull"), "solar": ("crank", ("glow", "rain"), "orbit"),
+    "solar_range": ("point", ("glow",), "push"), "shared": ("wave", ("assemble",), "crane"),
+    "network": ("vision", ("assemble",), "pull"), "ask": ("talk", ("glow",), "push"),
+    "rewards": ("wave", ("glow",), "orbit"), "close": ("wave", ("glow",), "crane"),
+    "share": ("saw", ("rip",), "push"), "outro": ("wave", ("glow",), "pull"),
+}
+
+
+def motion(slug: str) -> dict:
+    does, also, camera = MOTION[slug]
+    return {"actor": "builder", "does": does, "also": list(also), "camera": camera}
+
+
+CHAPTERS = tuple(replace(c, number=f"{i + 1:02d}", motion=motion(c.slug)) for i, c in enumerate(CHAPTERS))
 
 
 def scene_lip(app, opaque, transparent, p):
@@ -281,5 +315,12 @@ BYOD_LESSON = Lesson(
     key="byod", brand="BRING YOUR OWN DOME", title="Bring Your Own Dome",
     chapters=CHAPTERS, scenes=SCENES, selftest=validate_byod,
     report=facts.report, snapshot_prefix="byod", style="hype", voice_rate="+2%",
-    label_layout="declutter", ground="off", frame_fit="off",
+    label_layout="declutter", ground="off", frame_fit="off", engine="web",
 )
+
+
+def web_stage() -> dict:
+    """The web engine's stage: the painters' Creator draws, triangles and labels, replayed with
+    motion (two_v_demo/web_port.py, sketch_claude/static/stage_port.js)."""
+    from . import web_port
+    return {**web_port.stage(BYOD_LESSON), "cameraForm": "yaw_pitch_dist"}

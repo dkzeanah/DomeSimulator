@@ -365,7 +365,11 @@ CHAPTERS = (
     *OUTRO.chapters,
 )
 
-CHAPTERS = tuple(replace(c, number=f"{i + 1:02d}") for i, c in enumerate(CHAPTERS))
+# What moves in each chapter on the web engine: the same table as the first script
+# (lesson_bring_your_own_dome.MOTION), so a chapter both scripts share moves the same way.
+from .lesson_bring_your_own_dome import motion as _motion  # noqa: E402
+
+CHAPTERS = tuple(replace(c, number=f"{i + 1:02d}", motion=_motion(c.slug)) for i, c in enumerate(CHAPTERS))
 
 
 # ----------------------------------------------------------------------
@@ -512,4 +516,12 @@ BYOD_DEEPSEEK_LESSON = Lesson(
     # out of re-framing; this cut has not, and the portrait framing is
     # checked with a still before anything is exported.
     frame_fit="auto",
+    engine="web",
 )
+
+
+def web_stage() -> dict:
+    """The web engine's stage: the painters' Creator draws, triangles and labels, replayed with
+    motion (two_v_demo/web_port.py, sketch_claude/static/stage_port.js)."""
+    from . import web_port
+    return {**web_port.stage(BYOD_DEEPSEEK_LESSON), "cameraForm": "yaw_pitch_dist"}
