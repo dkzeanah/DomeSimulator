@@ -18,6 +18,10 @@ THE WORLD (as in the dome and zome worlds)
     Shift                 faster      R  camera back to the start        L  camera to the next jig
     Left click            select the piece under the crosshair: length, section, board feet
     G  ground grid    V  wood on / off    P  skins on / off    T  jigs on / off
+THE CLOTH COVER
+    H  camera to the flat pattern beside the dome
+    C  coverage target 37 / 36 / 35 / 34 faces (bottom three door faces stay open)
+    Ctrl+E  export the verified pattern study, coordinates and fit report
 THE ALTERNATING DOME (wedges pointing in and out, panel by panel)
     N  build it up one band at a time, from the ground (N again past the top: the whole dome)
     M  the next pattern: ground ring alternating / lower ring of twenty / least angle
@@ -58,6 +62,7 @@ TRANSPARENT = {"dome_skin", "zome_skin"}
 BANDED = {"alt_dome", "alt_keys"}
 
 VIEWS = {
+    "cover": ((-1200.0,-1300.0,1050.0),(-380.0,-170.0,25.0)),
     "overview": ((-700.0, -1150.0, 620.0), (260.0, 0.0, 60.0)),
     "foundation": ((0.0, -520.0, 360.0), (0.0, 0.0, 10.0)),
     "dome": ((-260.0, -420.0, 170.0), (0.0, 0.0, 110.0)),
@@ -169,6 +174,9 @@ class World:
                  f"grid {self.step:g} in   edits: {len(self.doc.ops)}", self.message]
         p = self.doc.find(self.selected) if self.selected else None
         if p:
+            if p.kind == 'cloth':
+                lines += [p.name,f"Area: {p.meta.get('cloth_area_in2',0)/144:.3f} sq ft; pick the matching ID in the exported pattern."]
+                return lines+self.cover_lines()
             L, w1, w2 = p.extents()
             lines += [f"{p.name}  [{p.pid}, {p.layer}]",
                       f"length {ftin(L)} ({L:.1f} in)   across {max(w1, w2):.1f} x {min(w1, w2):.1f} in   "
@@ -176,7 +184,26 @@ class World:
             for k in ("centreline_in", "cut_in", "stock_in", "length_in"):
                 if p.meta.get(k):
                     lines.append(f"{k.replace('_in', '').replace('_', ' ')}: {p.meta[k]} in (from the solver)")
-        return lines
+        return lines+self.cover_lines()
+
+    def cover_lines(self):
+        if not any(self.doc.visible.get(k) for k in ('dome_cover','cloth_pattern')):return []
+        p=st.cover_plan();o=p['options']
+        return [f"CLOTH STUDY: {o['covered_faces']}/40 faces; bottom 3 of the door's 6-face section open; timber unchanged",
+                f"Actual reference R {p['actual_radius_in']/12:.3f} ft; cover R {o['cover_radius_in']/12:g} ft; grow room {p['grow_room_in']:.2f} in",
+                f"Declared roll {o['roll_width_in']:g} x {o['roll_length_in']:g} in; seam {o['seam_allowance_in']:g} in; hem {o['hem_allowance_in']:g} in; shrinkage {100*o['shrinkage']:g}%",
+                f"{len(p['pieces'])} cut pieces ({sum(bool(part.get('splice')) for part in p['pieces'])} from offcuts): {p['cut_area_ft2']:.1f} sq ft / available {p['roll_area_ft2']:.1f}; packing {100*p['nesting_efficiency']:.1f}%",
+                f"Joining seams {p['sewing']['join_length_in']/12:.1f} ft; perimeter hem {p['sewing']['hem_length_in']/12:.1f} ft (extra stitch passes excluded)",
+                (f"VERIFIED FIT: {p['used_length_in']/12:.1f} ft used" if p['fits'] else f"NOT A FIT: study needs {p['used_length_in']/12:.1f} ft vs {o['roll_length_in']/12:g}; red ground area is missing fabric"),
+                'H: cloth view   C: next face target   Ctrl+E: pattern / dimensions / fit report']
+
+    def next_cover(self):
+        from dataclasses import replace
+        counts=(37,36,35,34)
+        st.COVER=replace(st.COVER,covered_faces=counts[(counts.index(st.COVER.covered_faces)+1)%len(counts)])
+        self.doc.base.update({k:st.BUILDERS[k]() for k in ('dome_cover','cloth_pattern')})
+        self.doc.replay()
+        self.message='Coverage study changed. Check the fabric-fit readout before cutting.'
 
     # -- doing ----------------------------------------------------------------
     def click(self, origin, direction) -> None:
@@ -332,6 +359,9 @@ def render_still(path: Path, view: str = "overview", world: World | None = None,
         renderer.render_overlay("info", w * ss, h * ss, 24, h * ss - i.get_height() - 24)
     img = Image.frombytes("RGBA", (w * ss, h * ss), fbo.read(components=4)).transpose(Image.FLIP_TOP_BOTTOM)
     path = Path(path)
+    if path.exists():
+        from two_v_demo.deliverables import next_version_path
+        path=next_version_path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     img.resize((w, h), Image.LANCZOS).convert("RGB").save(path)
     renderer.release()
@@ -379,12 +409,26 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--frames", type=int, default=0)
     ap.add_argument("--band", type=int, help="the alternating dome up to this band (a still)")
     ap.add_argument("--pattern", choices=st.ALT_PATTERNS, help="the alternating dome's pattern")
+    ap.add_argument('--cover-faces',type=int,choices=(34,35,36,37))
+    ap.add_argument('--cover-seam',type=float,help='per-edge sewing allowance, inches')
+    ap.add_argument('--cover-hem',type=float,help='perimeter hem allowance, inches')
+    ap.add_argument('--cover-shrinkage',type=float,help='measured shrinkage percent, independent of grow room')
+    ap.add_argument('--cover-grouping',choices=('pairs','triangles','optimized','large'))
+    ap.add_argument('--export-cover',action='store_true')
     a = ap.parse_args(argv)
+    from dataclasses import replace
+    changes={k:v for k,v in {'covered_faces':a.cover_faces,'seam_allowance_in':a.cover_seam,'hem_allowance_in':a.cover_hem,'grouping':a.cover_grouping}.items() if v is not None}
+    if a.cover_shrinkage is not None:changes['shrinkage']=a.cover_shrinkage/100
+    if changes:st.COVER=replace(st.COVER,**changes)
     if a.pattern:
         st.ALT["pattern"] = a.pattern
     if a.selftest:
         selftest()
         return 0
+    if a.export_cover:
+        from .cover import export
+        print(export(st.cover_plan()))
+        if not a.still:return 0
     if a.still:
         w = World()
         w.selected = a.select
@@ -394,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
         print(render_still(Path(a.still), a.view, w))
         return 0
     from .window import App
-    App().run(a.frames)
+    App(view=a.view,cover_options=st.COVER if changes else None).run(a.frames)
     return 0
 
 
