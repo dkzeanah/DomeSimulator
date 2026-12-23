@@ -5,10 +5,21 @@
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const WEB = window.BOOK_STUDIO_CONFIG || {};
+const revisions = new Map(), assetPaths = new Map();
+const imageUrl = (src) => WEB.remote ? (String(src).startsWith('/api/admin/books/assets/') ? src : assetPaths.get(src) || '') : '/file/' + src;
 const api = async (path, opts = {}) => {
-  const r = await fetch(path, { method: opts.method || (opts.body ? "POST" : "GET"), headers: { "Content-Type": "application/json" }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const u = new URL(path, location.origin);
+  const docKey = opts.body?.book && opts.body?.path ? opts.body.book + ':' + opts.body.path : u.searchParams.has('book') && u.searchParams.has('path') ? u.searchParams.get('book') + ':' + u.searchParams.get('path') : path;
+  const headers = { 'Content-Type': 'application/json' };
+  if (WEB.remote && revisions.has(docKey)) {
+    headers['If-Match'] = String(revisions.get(docKey));
+    if (opts.body?.book && opts.body?.path) opts.body = { ...opts.body, revision: revisions.get(docKey) };
+  }
+  const r = await fetch(WEB.remote ? path.replace('/api/studio', WEB.apiBase) : path, { method: opts.method || (opts.body ? "POST" : "GET"), headers, credentials: 'same-origin', body: opts.body ? JSON.stringify(opts.body) : undefined });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || r.statusText);
+  if (WEB.remote && (r.headers.get('ETag') || j.revision)) revisions.set(docKey, Number(r.headers.get('ETag') || j.revision));
   return j;
 };
 const toast = (t, ms = 2600) => { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), ms); };
@@ -87,7 +98,7 @@ function frameEl(f, scale = 1) {
     el.style.cssText += ";" + styleCss({ ...st, size: st.size * scale });
     el.innerHTML = textHtml(f.text);
   } else if (f.kind === "image" && f.src) {
-    el.innerHTML = `<img src="/file/${esc(f.src)}" style="object-fit:${f.fit || "cover"};object-position:${f.focus || "50% 50%"}" draggable="false">`;
+    el.innerHTML = `<img src="${esc(imageUrl(f.src))}" style="object-fit:${f.fit || "cover"};object-position:${f.focus || "50% 50%"}" draggable="false">`;
   } else if (f.kind === "shape") {
     el.style.background = f.fill || "transparent";
     el.style.borderRadius = f.shape === "ellipse" ? "50%" : `${(f.radius || 0) * PX * scale}px`;
@@ -313,7 +324,7 @@ async function library() {
   const g = $("#libgrid"); g.innerHTML = "";
   for (const e of S.lib) {
     const it = document.createElement("div"); it.className = "libitem"; it.title = `${e.name}\n${e.prompt || e.note || ""}\n(${e.origin}, ${e.category})`;
-    it.innerHTML = `<img src="/file/${esc(e.file)}" loading="lazy"><span>${esc(e.name)}</span>${e.origin && e.origin !== "author" ? `<b class="org">${esc(e.origin)}</b>` : ""}`;
+    it.innerHTML = `<img src="${esc(imageUrl(e.file))}" loading="lazy"><span>${esc(e.name)}</span>${e.origin && e.origin !== "author" ? `<b class="org">${esc(e.origin)}</b>` : ""}`;
     it.onclick = () => place(e);
     g.appendChild(it);
   }
@@ -387,7 +398,7 @@ async function loadBooks() {
 }
 $("#book").onchange = async (e) => {
   const v = e.target.value;
-  if (S.dirty && !confirm("Leave without saving?")) { e.target.value = S.current; return; }
+  if ((S.dirty || S.ms.dirty) && !confirm("Leave without saving?")) { e.target.value = S.current; return; }
   const [kind, id] = v.split(":");
   if (kind === "import") { const r = await api("/api/studio/layout", { body: { import: id } }); await loadBooks(); return open("layout:" + r.slug); }
   if (kind === "new") {
@@ -413,7 +424,7 @@ $("#save").onclick = async () => {
 };
 $("#export").onclick = async () => {
   finishEdit(); const b = $("#export"); b.disabled = true; b.textContent = "Printing...";
-  try { const r = await api(`/api/studio/layout/${S.slug}/export`, { body: { doc: S.doc } }); toast("Printed: " + r.path, 6000); } catch (e) { toast(e.message, 6000); }
+  try { const r = await api(`/api/studio/layout/${S.slug}/export`, { body: { doc: S.doc } }); toast((r.queued ? "Queued: " : "Printed: ") + r.path, 6000); } catch (e) { toast(e.message, 6000); }
   b.disabled = false; b.textContent = "PDF";
 };
 
@@ -470,7 +481,10 @@ async function openMs(key) {
   $("#ms-text").value = ""; $("#ms-text").disabled = true; $("#ms-save").disabled = true;
   $("#mschat").innerHTML = ""; $("#proposals").innerHTML = "";
   chatLine($("#mschat"), "agent", `I can read ${b.title}'s chapters and propose exact replacements. You apply each one.`);
-  chapters(); showView("proof"); reader(); picsList(); dirty(false); $("#status").textContent = "";
+  chapters(); showView(WEB.remote ? 'chapter' : 'proof');
+  if (WEB.remote) { rtabMs('build'); if (r.chapters[0]) await openChapter(r.chapters[0].path); }
+  else { reader(); picsList(); }
+  dirty(false); $("#status").textContent = "";
 }
 function chapters() {
   const box = $("#chapters"); box.innerHTML = ""; const q = ($("#ms-filter").value || "").toLowerCase();
@@ -584,7 +598,7 @@ async function picsList() {
   if (!pics.length) { box.innerHTML = '<p class="muted">This chapter has no pictures.</p>'; return; }
   for (const p of pics) {
     const d = document.createElement("div"); d.className = "pic";
-    d.innerHTML = `${p.file ? `<img src="/file/${esc(p.file)}">` : '<div class="none">not drawn yet: left out of the book</div>'}
+    d.innerHTML = `${p.file ? `<img src="${esc(imageUrl(p.file))}">` : '<div class="none">not drawn yet: left out of the book</div>'}
       <div><b>${esc(p.name)}</b><div class="muted">${esc(p.alt)}</div><div class="row"><button>Swap...</button></div></div>`;
     $("button", d).onclick = () => pick(p);
     box.appendChild(d);
@@ -601,7 +615,7 @@ async function pkGrid() {
   const g = $("#pk-grid"); g.innerHTML = "";
   for (const e of items.filter((e) => /\.(png|svg|jpe?g)$/i.test(e.file))) {
     const it = document.createElement("div"); it.className = "libitem"; it.title = `${e.name}\n${e.prompt || e.note || ""}`;
-    it.innerHTML = `<img src="/file/${esc(e.file)}" loading="lazy"><span>${esc(e.name)}</span>`;
+    it.innerHTML = `<img src="${esc(imageUrl(e.file))}" loading="lazy"><span>${esc(e.name)}</span>`;
     it.onclick = () => swap(e.file);
     g.appendChild(it);
   }
@@ -634,7 +648,7 @@ $("#bd-run").onclick = async () => {
     $("#bd-log").textContent = `${j.state}${j.code != null ? ` (exit ${j.code})` : ""}\n\n${j.log || ""}`; $("#bd-log").scrollTop = 1e9;
     if (j.state === "running") return setTimeout(poll, 1500);
     $("#bd-run").disabled = false;
-    if (j.state === "done") { const r = await api("/api/studio/chapters?book=" + S.ms.key); S.ms.pdf = r.latest; S.ms.pages = 0; S.ms.n = 1; reader(); toast("Built: " + (r.latest || "")); }
+    if (j.state === "done") { if (WEB.remote && j.url) window.open(j.url, '_blank', 'noopener'); else { const r = await api("/api/studio/chapters?book=" + S.ms.key); S.ms.pdf = r.latest; S.ms.pages = 0; S.ms.n = 1; reader(); } toast('New proof is ready.'); }
   };
   poll();
 };
@@ -663,7 +677,11 @@ function proposal(p) {
 
 // ------------------------------------------------------------------ start
 (async () => {
+  if (WEB.remote) for (const a of await api('/api/studio/library')) if (a.source && !assetPaths.has(a.source)) assetPaths.set(a.source, a.file);
   await loadBooks();
+  if (WEB.remote && !S.books.layouts.length && !S.books.manuscripts.length) { $('#status').textContent = 'Choose + A new layout book, or import your books from Book management.'; return; }
+  const requested = new URLSearchParams(location.search).get('book');
+  if (requested && [...$('#book').options].some(o => o.value === requested)) return open(requested);
   const last = localStorage.getItem("studio.book");
   const first = S.books.layouts[0] ? "layout:" + S.books.layouts[0].slug : S.books.importable[0] ? null : "ms:" + S.books.manuscripts[0].key;
   if (last && [...$("#book").options].some((o) => o.value === last)) open(last);
