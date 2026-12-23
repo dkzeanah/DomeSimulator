@@ -499,5 +499,59 @@
  },
  "zome-construction-masterclass": {
   "id": "c5hWlxIG09Q"
+ },
+ "web-the-programmable-dome": {
+  "id": "DShMEZVZDX8",
+  "title": "The Programmable Dome",
+  "description": "If 40 triangles could talk, could you hear one go quiet?\n\nBuild along at https://zeanahlab.com/club\n\nThe dynamic house. The programmable house. The mechanical house. The smart home of smart homes. It starts with one idea.",
+  "chapters": [
+   {
+    "t": 0,
+    "title": "The missing triangle"
+   },
+   {
+    "t": 37,
+    "title": "One shared wire pair"
+   },
+   {
+    "t": 70,
+    "title": "A map underfoot"
+   },
+   {
+    "t": 99,
+    "title": "Getting hot? Flood that triangle"
+   },
+   {
+    "t": 141,
+    "title": "Smoke or carbon monoxide"
+   },
+   {
+    "t": 178,
+    "title": "One house, many programs"
+   },
+   {
+    "t": 214,
+    "title": "Rules it can't break"
+   },
+   {
+    "t": 249,
+    "title": "Follow the afternoon sun"
+   },
+   {
+    "t": 278,
+    "title": "When the alarm sounds"
+   },
+   {
+    "t": 305,
+    "title": "Where did I leave the saw?"
+   },
+   {
+    "t": 337,
+    "title": "Join me at Zeanah Lab"
+   }
+  ],
+  "duration": 354.2,
+  "made": "2026-12-23",
+  "series": "Films"
  }
 }
