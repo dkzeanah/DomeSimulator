@@ -204,7 +204,7 @@ py -3.12 presenter_studio.py export accessibility
 py -3.12 -m wedge_book.cold_open
 # brush_reel: The brush reel: every drawable element for ten frames, its music and the outro; made before: 0621 (2026-11-28), 0624 (2026-11-28), 0625 (2026-11-28)
 py -3.12 -m brushset reel
-# level_with_me_ai_reel: Level With Me, the AI reel: 2:59 of the season for Instagram, in the owner's voice (needs local_voice_studio); made before: 0666 (2026-12-23), 0668 (2026-12-23)
+# level_with_me_ai_reel: Level With Me, the AI reel: 2:59 of the season for Instagram, in the owner's voice (needs local_voice_studio); made before: 0666 (2026-12-23), 0668 (2026-12-23), 0670 (2026-12-23)
 py -3.12 -m sketch_claude.reel_ai make
 
 #==================================================================================================
