@@ -563,6 +563,11 @@ PRESETS: tuple[RenderPreset, ...] = (
         },
     ),
 
+    _video("smart_dome", "smart_dome", "the-programmable-dome.mp4",
+           "The Programmable Dome. A CAN bus for the panels, a map of the floor "
+           "and a workshop vision experiment. Web engine, film make smart_dome.",
+           compose_segments=True),
+
     _video("dome_park", "dome_park", "dome-park-bring-your-own-home.mp4",
            "DOME PARK. The Kickstarter cut: an RV park for houses. A host "
            "builds a serviced pad, a dome owner brings the home and plugs in. "

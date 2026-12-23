@@ -60,6 +60,10 @@ HASHTAG_BANK: dict[str, tuple[str, ...]] = {
         "#watercapture", "#tinyhome", "#construction", "#dometech",
         "#passivehouse", "#rainwater", "#selfbuild", "#stemcelldome",
     ),
+    "smart_dome": (
+        "#geodesicdome", "#smarthome", "#canbus", "#homeautomation", "#tinyhome",
+        "#embeddedengineering", "#computervision", "#workshop", "#zeanahlab",
+    ),
     "dome_park": (
         "#domepark", "#geodesicdome", "#tinyhome", "#offgrid", "#homestead",
         "#nomad", "#vanlife", "#rvlife", "#kickstarter", "#opensource",
@@ -203,6 +207,20 @@ def _plan_path(video: Path) -> Path:
     return direct
 
 
+def _club_lines(video: Path | None) -> list[str]:
+    if video is None:
+        return []
+    # Only link a tour that actually played, even when rebuilding a historical cut.
+    try:
+        recorded = json.loads(_plan_path(video).read_text(encoding="utf-8"))
+        if recorded.get("club_promo"):
+            from .segments import CLUB_URL
+            return [f"Build along at https://{CLUB_URL}", ""]
+    except (OSError, ValueError, AttributeError):
+        pass
+    return []
+
+
 def chapter_marks(lesson, video: Path) -> list[tuple[float, str, str]]:
     """(start seconds, title, promise) for every chapter of the finished cut.
 
@@ -241,8 +259,8 @@ def chapter_marks(lesson, video: Path) -> list[tuple[float, str, str]]:
         # entries than the lesson does. Rebuild the same composition and the
         # counts line up again, segment titles included.
         try:
-            from .segments import compose
-            composed = compose(lesson)
+            from .segments import compose, compose_web
+            composed = compose_web(lesson) if data.get("club_promo") else compose(lesson)
             if len(composed.chapters) == len(starts):
                 chapters = composed.chapters
         except (ImportError, ValueError):
@@ -328,7 +346,7 @@ def hashtags(lesson_key: str) -> tuple[str, ...]:
 def youtube_description(lesson, video: Path) -> str:
     marks = chapter_marks(lesson, video)
     tags = hashtags(lesson.key)
-    lines = [lesson.chapters[0].promise.strip(), ""]
+    lines = [lesson.chapters[0].promise.strip(), "", *_club_lines(video)]
     lines.append(lesson.chapters[0].narration[0].strip())
     lines.extend(["", "In this film:", ""])
     lines.extend(f"- {beat}" for beat in _beats(lesson))
@@ -346,10 +364,10 @@ def youtube_description(lesson, video: Path) -> str:
     return "\n".join(lines)
 
 
-def short_description(lesson, limit: int = 2200) -> str:
+def short_description(lesson, limit: int = 2200, *, video: Path | None = None) -> str:
     """Facebook: the opening, the beats, the tags. No timestamps."""
     tags = hashtags(lesson.key)
-    lines = [lesson.chapters[0].promise.strip(), ""]
+    lines = [lesson.chapters[0].promise.strip(), "", *_club_lines(video)]
     lines.append(lesson.chapters[0].narration[0].strip())
     lines.extend(["", *[f"- {beat}" for beat in _beats(lesson, 4)], ""])
     lines.append(" ".join(tags))
@@ -357,10 +375,10 @@ def short_description(lesson, limit: int = 2200) -> str:
     return text[:limit].rstrip()
 
 
-def caption(lesson, limit: int = 2200) -> str:
+def caption(lesson, limit: int = 2200, *, video: Path | None = None) -> str:
     """Instagram: one hook, a few lines, tags in a block at the end."""
     tags = hashtags(lesson.key)
-    lines = [lesson.chapters[0].promise.strip(), ""]
+    lines = [lesson.chapters[0].promise.strip(), "", *_club_lines(video)]
     lines.extend(f"{beat}" for beat in _beats(lesson, 3))
     lines.extend(["", "Full film in bio.", "", " ".join(tags)])
     return "\n".join(lines)[:limit].rstrip()
@@ -408,13 +426,13 @@ def description_document(lesson, video: Path) -> str:
         "## Facebook",
         "",
         "```",
-        short_description(lesson),
+        short_description(lesson, video=video),
         "```",
         "",
         "## Instagram",
         "",
         "```",
-        caption(lesson),
+        caption(lesson, video=video),
         "```",
         "",
     ]

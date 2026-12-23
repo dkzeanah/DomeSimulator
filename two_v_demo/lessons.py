@@ -168,6 +168,10 @@ class Lesson:
     (``sketch_claude/static/lessonstage.js``): ``film make`` renders it there
     without being told, and it gets no moderngl Cabin World re-render."""
 
+    club_promo: bool = True
+    """New web dome films close with the club tour. A non-dome feature can opt out.
+    Existing scripts keep their original cuts (segments.compose_web)."""
+
     def validate(self) -> None:
         """Fail loudly at load time rather than mid-render."""
         if not self.chapters:

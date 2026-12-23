@@ -395,6 +395,20 @@
       "note": ""
     },
     {
+      "id": "club-promo",
+      "group": "release",
+      "title": "Invite viewers to Zeanah Lab",
+      "rule": "Every new full dome lesson closes with the narrated club tour. Show zeanahlab.com/club, highlight the lessons, calculators, book preview and workshop AI, and include the link in the platform copy.",
+      "why": "Give a viewer a place to try the project and find the next lesson.",
+      "source": "owner, 2026-12-23",
+      "added": "2026-12-23",
+      "enforce": "code",
+      "enabled": true,
+      "block": false,
+      "params": {},
+      "note": "segments.compose_web appends the moving tour before speech and captions are timed. Reserve Lesson(club_promo=False) for non-dome projects."
+    },
+    {
       "id": "teaser",
       "group": "release",
       "title": "A hand-written teaser",
@@ -499,6 +513,19 @@
       ],
       "choice": 0,
       "answer": "Proposed by Claude: not posted (made the same day); re-cut as a new numbered version."
+    },
+    {
+      "id": "club-short-cuts",
+      "film": "web dome lessons",
+      "status": "open",
+      "question": "Should the club invitation also appear on teasers and re-renders of earlier scripts?",
+      "options": [
+        "Keep the original timings and add the tour only to new full lessons (proposed)",
+        "Also add a short URL badge to teasers",
+        "Also append the tour to future re-renders of earlier dome lessons"
+      ],
+      "choice": 0,
+      "answer": "Proposed for this branch. New full lessons get the tour and earlier scripts and teasers keep their timing."
     },
     {
       "id": "byod-hook-number",

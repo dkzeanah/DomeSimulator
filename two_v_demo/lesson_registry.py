@@ -64,6 +64,7 @@ from .lesson_world_chatgpt import WORLD_CHATGPT_LESSON
 from .lesson_zome import ZOME_LESSON
 from .lesson_pvtwo import PVTWO_LESSON
 from .lesson_rings import RINGS_LESSON
+from .lesson_smart_dome import SMART_DOME_LESSON
 from .lessons import TWO_V_LESSON, Lesson
 from .lesson_sketch_gpt_episode import SKETCH_GPT_EPISODE
 
@@ -97,7 +98,7 @@ LESSONS: dict[str, Lesson] = {
                    WEDGE_BEYOND_LESSON, WEDGE_GRAMMAR_LESSON,
                    STAPLE_LESSON, PROMO_LESSON,
                    TRIANGLE_FILL_LESSON, SKETCH_GPT_EPISODE,
-                   RINGS_LESSON)
+                   RINGS_LESSON, SMART_DOME_LESSON)
 }
 
 # Every earlier film, re-staged in the Cabin World (two_v_demo/cabin_stage.py):

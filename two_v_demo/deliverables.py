@@ -446,6 +446,11 @@ DELIVERABLES: tuple[Deliverable, ...] = (
                 "vessel, a 3V dome in plate sized to the sheet, and the router head "
                 "on the same frame -- paid, quoted and estimated prices kept apart.",
                 compose=True),
+    Deliverable("smart_dome", "the-programmable-dome.mp4",
+                "A design study in the Cabin World. Listen for a missing panel on a CAN bus, "
+                "map the floor, test a cooling loop and find a tool with computer vision. "
+                "Fire protection and alarms remain independent of the prototype.",
+                compose=True),
     Deliverable("rings", "why-a-wedge-stays-true.mp4",
                 "Which way the rings run, on the web engine: wood shrinks more round "
                 "the rings than across them, so a face on a radius or a ring stays "
@@ -460,7 +465,7 @@ DELIVERABLES: tuple[Deliverable, ...] = (
 # Films made on the web engine (Lesson(engine="web")): lesson_registry does not re-stage them in
 # the Cabin World, so they get no cabin_ deliverable. Named here rather than read from the registry,
 # which imports lessons that import this module. validate_deliverables checks the list is whole.
-WEB_FILMS = ("rings", "dome_park", "byod", "byod_deepseek", "byod_polished")
+WEB_FILMS = ("smart_dome", "rings", "dome_park", "byod", "byod_deepseek", "byod_polished")
 
 # The Cabin World re-renders (rerender/ queue): one per film above, never
 # replacing it. Named "cabin-<original stem>.mp4", as the queue's blueprints say.

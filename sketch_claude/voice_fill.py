@@ -23,8 +23,8 @@ from pathlib import Path
 def _lines(key: str) -> list[tuple[str, str, str, str, str]]:
     """(chapter number, text, voice, rate, pitch) for every line the web render will voice."""
     from two_v_demo import audio as A
-    from two_v_demo.lesson_registry import get_lesson
-    lesson = get_lesson(key)
+    from .lesson_web import _lesson
+    lesson = _lesson(key)
     speak_promise = getattr(lesson, "style", "teaching") != "hype"
     rate = lesson.voice_rate or A.DEFAULT_RATE
     return [(ch.number, A.spoken_chapter_text(i, lesson.chapters, speak_promise), A.DEFAULT_VOICE, rate, A.DEFAULT_PITCH)

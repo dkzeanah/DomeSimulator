@@ -585,6 +585,42 @@ def compose(
     return replace(lesson, chapters=renumbered, scenes=scenes)
 
 
+# Web lessons have their own scene modules, so a GL painter from SEGMENTS
+# cannot be dropped into one. The club tour uses the web master's assembly
+# look and its solver, including on lessons with their own stage.
+CLUB_URL = "zeanahlab.com/club"
+CLUB_HIGHLIGHTS = (
+    ("Video lessons", "Watch a dome come together in the video lessons."),
+    ("Dome calculators", "Try your own dimensions in the calculators."),
+    ("Book preview", "Read a sample of my book."),
+    ("AI in the workshop", "See how I use AI in the workshop."),
+)
+CLUB = Chapter(
+    "web_club", "00", "Join me at Zeanah Lab", "What would you build?",
+    tuple(line for _, line in CLUB_HIGHLIGHTS) + (
+        "Visit Zeanah Lab dot com slash club and open a post for a free bonus.",
+    ),
+    (), 12.0, (1.2, -2.3, 1.3), "assembly",
+    motion={"actor": "dome", "does": "assemble", "camera": "orbit"},
+)
+
+# Frozen at the introduction of the tour. Never infer this from the local
+# deliverables folder: a fresh clone must reproduce the same films.
+_PRE_CLUB_WEB = frozenset({
+    "rings", "cabin_ten_thousand_days", "cabin_cloth_and_ground", "cabin_pumpkin_suit",
+    "cabin_styles", "dome_park", "byod", "byod_deepseek", "byod_polished",
+})
+
+
+def compose_web(lesson: Lesson) -> Lesson:
+    """Append the tour once to a new full web film, leaving each source beat intact."""
+    if (lesson.engine != "web" or not lesson.club_promo or lesson.key.startswith("teaser_")
+            or lesson.key in _PRE_CLUB_WEB or any(c.slug == CLUB.slug for c in lesson.chapters)):
+        return lesson
+    end = replace(CLUB, number=f"{len(lesson.chapters) + 1:02d}")
+    return replace(lesson, chapters=(*lesson.chapters, end))
+
+
 def segment_menu() -> str:
     lines = [f"{len(SEGMENTS)} reusable segments:"]
     for segment in SEGMENTS.values():

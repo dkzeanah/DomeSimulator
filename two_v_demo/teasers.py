@@ -125,6 +125,20 @@ def kind_of(key: str) -> str:
 # ----------------------------------------------------------------------
 
 SPECS: dict[str, TeaserSpec] = {
+    "smart_dome": TeaserSpec(
+        hook=Beat("panels", window=(0.14, 0.7)),
+        beats=(
+            Beat("bus", "A missing report might mean a broken wire. It doesn't mean a cold roof."),
+            Beat("floor", "A damp patch near the door? Show me where to look."),
+            Beat("comfort", "Could I cool just the patch above my desk?"),
+            Beat("vision", "Could my workshop remember where I left the saw?"),
+        ),
+        cta="Explore the design at Zeanah Lab dot com slash club.",
+        cta_words="zeanahlab.com/club",
+        outreach="What would you teach your workshop to remember?",
+        outreach_words="What should your workshop remember?",
+    ),
+
     # The campaign film. Hand-written rather than auto-picked, because the
     # automatic spec chose "the shell is a boat hull" and "the top of the
     # dome is a socket" -- true, and not what the campaign is about any

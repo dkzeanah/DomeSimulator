@@ -50,8 +50,9 @@ SEGMENT = 4500            # frames one browser page draws before a fresh one tak
 
 
 def _lesson(key: str):
-    from two_v_demo.lesson_registry import get_lesson
-    return get_lesson(key)
+    from two_v_demo.lesson_loader import get_lesson
+    from two_v_demo.segments import compose_web
+    return compose_web(get_lesson(key))
 
 
 def _duration(path: Path) -> float:
@@ -142,6 +143,16 @@ def equations_2v() -> dict[str, list[str]]:
         "verify": ["check: length -> triangle -> ring -> radius -> height", f"expected dome height = R = {f.best_fit_radius:.2f} in"],
         "finale": ["phi -> icosahedron -> 2V subdivision -> projection -> SHORT + LONG -> scale"],
     }
+
+
+def stage_smart_dome() -> dict:
+    from two_v_demo import lesson_smart_dome
+    return lesson_smart_dome.web_stage()
+
+
+def equations_smart_dome() -> dict[str, list[str]]:
+    from two_v_demo import lesson_smart_dome
+    return lesson_smart_dome.web_equations()
 
 
 def stage_rings() -> dict:
@@ -240,6 +251,7 @@ def equations_byod_deepseek() -> dict[str, list[str]]:
 #: Lessons with a web stage of their own: (stage data, equations). Add a lesson here to give it one.
 #: A stage whose data names a ``module`` is drawn by that module's own Stage (and world).
 WEB_STAGES = {"2v": (stage_2v, equations_2v), "rings": (stage_rings, equations_rings),
+              "smart_dome": (stage_smart_dome, equations_smart_dome),
               "cabin_ten_thousand_days": (stage_ten_thousand, equations_ten_thousand),
               "cabin_cloth_and_ground": (stage_cloth_ground, equations_cloth_ground),
               "cabin_pumpkin_suit": (stage_pumpkin_suit, equations_pumpkin_suit),
@@ -254,6 +266,9 @@ def _meta(key: str) -> dict:
     """What the sheet says about where its numbers come from, and any sheet with its own heading."""
     if key.startswith("teaser_"):
         key = key[len("teaser_"):]
+    if key == "smart_dome":
+        from two_v_demo import lesson_smart_dome
+        return {"computedBy": "cell_wall.bus, lesson_smart_dome", "sheetTitles": dict(lesson_smart_dome.SHEET_TITLES)}
     if key == "rings":
         from two_v_demo import grain_shrink as gs
         return {"computedBy": "two_v_demo/grain_shrink.py", "sheetTitles": dict(gs.SHEET_TITLES)}
@@ -307,6 +322,7 @@ def spec(key: str, quick: bool = False) -> dict:
     its words instead of voiced, so the pictures can be looked at before the voice exists."""
     from two_v_demo import audio as A
     from . import episode_server as E
+    from two_v_demo.segments import CLUB, CLUB_HIGHLIGHTS, CLUB_URL
     lesson = _lesson(key)
     speak_promise = getattr(lesson, "style", "teaching") != "hype"
     rate = lesson.voice_rate or A.DEFAULT_RATE
@@ -336,6 +352,12 @@ def spec(key: str, quick: bool = False) -> dict:
                          # what moves in the shot (the film charter): the actor, the action, the camera move
                          "motion": dict(ch.motion) if getattr(ch, "motion", None) else None,
                          "speechStart": round(t + A.SPEECH_DELAY, 4), "speech": round(spoken, 4)})
+        if ch.slug == CLUB.slug:
+            # The mini-tour is independent of the parent film's geometry or Stage.
+            # Its labels follow the same short sentences as the caption track.
+            chapters[-1].update(stage=ch.stage, note="", club={
+                "url": CLUB_URL, "labels": [label for label, _ in CLUB_HIGHLIGHTS], "stage": stage_2v(),
+            })
         durations.append(dur)
         speech.append(spoken)
         clips.append(str(clip) if clip else "")
@@ -450,6 +472,7 @@ def finish(rid: str, meta: dict) -> dict:
         Path(f"{base}-narration-plan.json").write_text(json.dumps({
             "engine": "web (sketch_claude/lesson_web.py)", "lesson": key, "voice": s["voice"],
             "speech_delay": A.SPEECH_DELAY, "tail_padding": A.TAIL_PADDING,
+            "club_promo": "club" in s["chapters"][-1],
             "chapter_durations": list(durations), "chapter_starts": [c["start"] for c in s["chapters"]],
             "speech_durations": list(speech), "total_duration": s["total"]}, indent=2), encoding="utf-8")
         Path(f"{base}-review.json").write_text(json.dumps({

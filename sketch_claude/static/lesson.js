@@ -89,20 +89,29 @@ function chapterAt(t) {
 
 function drawFrame(t) {
   const { i, c, p } = chapterAt(t);
-  L.stage.chapter = c;                 // the chapter's timing, for anything cued to its words
-  L.stage.orient = ORIENT;             // a stage may frame a phone shot tighter than a wide one
+  // A dedicated stage keeps the tour independent of the lesson's own world.
+  // Use the masterclass assembly, including when scrubbing straight to this beat.
+  if (c.club && !L.club) {
+    const scene = new THREE.Scene();
+    buildWorld(scene);
+    L.club = { scene, stage: new Stage(THREE, scene, c.club.stage) };
+  }
+  const { scene, stage } = c.club ? L.club : L;
+  stage.chapter = c;                 // the chapter's timing, for anything cued to its words
+  stage.orient = ORIENT;             // a stage may frame a phone shot tighter than a wide one
   // a teaser's beat plays only a window of its chapter (motion.window): past the set-up, into the payoff
   const win = c.motion && c.motion.window;
-  L.stage.set(c.stage, win ? win[0] + (win[1] - win[0]) * p : p, t);
+  const progress = win ? win[0] + (win[1] - win[0]) * p : p;
+  stage.set(c.stage, c.club ? 0.15 + 0.85 * p : progress, t);
   // the chapter's own camera direction (the moderngl film's), the stage's framing, a slow drift
-  const f = L.stage.frame(c.stage);
+  const f = stage.frame(c.stage);
   const dir = (f.dir ? f.dir.clone() : new THREE.Vector3(...c.camera).normalize());
   const drift = (t - c.start) * (f.drift ?? (f.dir ? 0.012 : 0.035));
   dir.applyAxisAngle(new THREE.Vector3(0, 0, 1), drift);
   // the room the graphics leave: the sheet takes the right third of a wide frame, the lower
   // half of a phone frame. Put the subject in the middle of what is left, and stand back far
   // enough for its width to fit there (the phone-cut lesson: frame for the frame you have).
-  const phone = ORIENT === "phone", sheet = (c.equations || []).length > 0;
+  const phone = ORIENT === "phone", sheet = c.club || (c.equations || []).length > 0;
   const fx = phone ? 0.5 : sheet ? 0.33 : 0.5, fy = phone ? 0.34 : 0.48, room = phone ? 0.86 : sheet ? 0.6 : 0.86;
   const hfov = 2 * Math.atan(Math.tan((L.cam.fov * Math.PI) / 360) * L.cam.aspect);
   const fit = f.half / Math.tan(hfov / 2) / room;
@@ -119,7 +128,7 @@ function drawFrame(t) {
   } else {
     L.cam.position.copy(from); L.cam.lookAt(f.target);
   }
-  L.renderer.render(L.scene, L.cam);
+  L.renderer.render(scene, L.cam);
   const g = L.pg, W = L.W, H = L.H;
   g.drawImage(L.renderer.domElement, 0, 0, W, H);
   overlays(g, W, H, t, i, c, p);
@@ -140,7 +149,7 @@ function overlays(g, W, H, t, i, c, p) {
   g.fillStyle = "rgba(10,13,20,0.72)"; rr(g, bx, by, bw, bh, 14 * k); g.fill();
   g.fillStyle = GOLD; g.textBaseline = "middle"; g.fillText(c.number, bx + 18 * k, by + bh / 2 + 2 * k);
   g.font = `600 ${18 * k}px Inter, Segoe UI, sans-serif`; g.fillStyle = MUTED; g.fillText(`/ ${n}`, bx + 74 * k, by + bh / 2 + 4 * k);
-  if (local > L.spec.titleHold) {
+  if (c.club || local > L.spec.titleHold) {
     g.font = `600 ${24 * k}px Inter, Segoe UI, sans-serif`; g.fillStyle = INK;
     g.fillText(c.title, bx + bw + 16 * k, by + bh / 2);
   }
@@ -155,7 +164,8 @@ function overlays(g, W, H, t, i, c, p) {
   g.textAlign = "left";
   // the title card
   const hold = L.spec.titleHold, a = local < hold ? Math.min(1, local / 0.35, (hold - local) / 0.45 + 0.0) : 0;
-  if (a > 0) {
+  if (c.club) clubTour(g, W, H, t, c, phone);
+  else if (a > 0) {
     g.globalAlpha = Math.max(0, Math.min(1, a));
     const ty = phone ? H * 0.17 : H * 0.62, tw = phone ? W - 80 * k : W * 0.56;
     g.fillStyle = "rgba(10,13,20,0.78)"; rr(g, 40 * k, ty, tw, 168 * k, 18 * k); g.fill();
@@ -213,6 +223,36 @@ function overlays(g, W, H, t, i, c, p) {
 }
 
 function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+// One row per short sentence. Highlight it as its own subtitle begins, then
+// keep the address on screen during the spoken invitation and the tail.
+function clubTour(g, W, H, t, c, phone) {
+  const { url, labels } = c.club;
+  const cues = L.spec.captions.filter(([a]) => a >= c.start);
+  const x = phone ? 52 : W * 0.615, y = phone ? H * 0.54 : H * 0.235;
+  const w = W - x - 52, row = phone ? 72 : 62, h = 140 + labels.length * row;
+  g.save();
+  g.translate(x, y);
+  g.fillStyle = "rgba(10,13,20,0.90)"; rr(g, 0, 0, w, h, 20); g.fill();
+  g.fillStyle = GOLD; g.font = "800 " + (phone ? 72 : 56) + "px Segoe UI, sans-serif";
+  g.fillText(url, 36, 63, w - 72);
+  g.fillStyle = "rgba(255,210,122,0.35)"; g.fillRect(36, 110, w - 72, 2);
+  const active = cues.findIndex(([a, b]) => a <= t && t < b);
+  labels.forEach((label, j) => {
+    const index = cues.findIndex(([, , text]) => text === c.narration[j]);
+    const elapsed = t - (cues[index]?.[0] ?? c.start);
+    const on = index >= 0 && index === active;
+    const reveal = Math.max(0, Math.min(1, elapsed / 0.28));
+    const cy = 122 + row * (j + 0.5);
+    g.globalAlpha = 0.52 + 0.48 * reveal;
+    g.fillStyle = on ? GOLD : INK;
+    g.font = (on ? "700 " : "500 ") + (phone ? 47 : 38) + "px Segoe UI, sans-serif";
+    g.fillText(label, 78 + 12 * (1 - reveal), cy, w - 115);
+    g.fillStyle = reveal > 0 ? GOLD : MUTED;
+    g.beginPath(); g.arc(47, cy, 6 + (on ? 5 * reveal : 0), 0, 2 * Math.PI); g.fill();
+  });
+  g.restore();
+}
+
 function split(g, text, maxW) {
   const words = String(text).split(/\s+/), out = [];
   let line = "";
