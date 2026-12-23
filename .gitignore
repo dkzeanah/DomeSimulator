@@ -145,3 +145,6 @@ voice1/
 
 # backups the project agent leaves beside a file it is editing
 *.agent-bak-pristine
+
+# Working output of renders, drafts and reviews (stills, logs, voice caches). Regenerated on demand.
+tmp/
