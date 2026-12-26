@@ -22,9 +22,11 @@
 # render; `py -3.12 -m film show <lesson>` says what a make will do without rendering anything.
 
 #==================================================================================================
-# 1. The films, as they shipped (58)
+# 1. The films, as they shipped (60)
 # Each also makes its phone cut, its release folder (thumbnails, captions, descriptions) and its teaser.
 #==================================================================================================
+# domesim_tour: DomeSim in practice | From model to workshop; about 12 min; made before: 0686 (2026-12-24)
+py -3.12 -m film make domesim_tour
 # sketch_gpt_pilot: Nearly Level: S01E01 / Shelf Esteem; about 66 s; made before: 0584 (2026-10-19)
 py -3.12 -m film make sketch_gpt_pilot
 # 2v: 2V Geodesic Masterclass; about 3 min; made before: 0002 (2026-07-27), 0080 (2026-09-12)
@@ -109,6 +111,8 @@ py -3.12 -m film make cabin_irori
 py -3.12 -m film make cabin_ten_thousand_days
 # cabin_cloth_and_ground: One Roll, One Door, One Ring: Skinning and Seating the Wedge Dome; about 11 min; made before: 0632 (2026-12-14), 0633 (2026-12-14)
 py -3.12 -m film make cabin_cloth_and_ground
+# cabin_mark_out: Mark It Out: Lengths, Not Angles, for the Dome's Cloth Jacket; about 8 min; made before: 0684 (2026-12-24), 0685 (2026-12-24)
+py -3.12 -m film make cabin_mark_out
 # cabin_pumpkin_suit: The Pumpkin Suit: One Removable Jacket for the Wedge Dome; about 6 min; made before: 0635 (2026-12-14), 0636 (2026-12-14)
 py -3.12 -m film make cabin_pumpkin_suit
 # cabin_wedge_explained: The Wedge Dome, Explained; about 9 min; made before: 0279 (2026-09-28), 0284 (2026-09-28), 0286 (2026-09-28)

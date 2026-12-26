@@ -44,6 +44,7 @@ from .lesson_loader import get_lesson
 RELEASE_DIR = Path("deliverables/releases")
 
 HASHTAG_BANK: dict[str, tuple[str, ...]] = {
+    "domesim_tour": ("#DomeSim", "#DomeSketch", "#GeodesicDome", "#Woodworking", "#MacroAutomate"),
     "sketch_gpt_pilot": ("#NearlyLevel", "#SketchGPT", "#FamilyComedy", "#DomeLife", "#DIYComedy", "#AnimatedSitcom"),
     "seed_pitch": (
         # The owner's own five come first, in their order.
@@ -117,6 +118,10 @@ HASHTAG_BANK: dict[str, tuple[str, ...]] = {
     "cabin_cloth_and_ground": (
         "#geodesicdome", "#domehome", "#canvas", "#waterproofing", "#siliconecoating",
         "#chainsawmilling", "#foundation", "#offgrid", "#buildyourowncabin", "#diy",
+    ),
+    "cabin_mark_out": (
+        "#geodesicdome", "#domehome", "#canvas", "#sailmaking", "#layout", "#measuring",
+        "#offgrid", "#buildyourowncabin", "#diy",
     ),
     "cabin_pumpkin_suit": (
         "#geodesicdome", "#domehome", "#canvas", "#sailmaking", "#waterproofing", "#layering",

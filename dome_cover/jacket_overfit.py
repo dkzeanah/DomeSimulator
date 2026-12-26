@@ -366,12 +366,44 @@ def _piece_marks(ax, q, edge, big=False):
     for a, b in g["folds"]:
         ax.plot([a[0], b[0]], [a[1], b[1]], color="#7a5a2a", lw=1.0, ls=(0, (5, 3)))
         _txt(ax, a, b, f"{np.linalg.norm(b - a):.2f} fold", "#7a5a2a", fs * 0.85)
+    check_marks(ax, net, g["folds"], fs, big, _txt)
     m = len(cut)
     for i in range(m):
         a, b = cut[i], cut[(i + 1) % m]
         L = float(np.linalg.norm(b - a))
         if L >= (0.8 if big else 3.0):
             _txt(ax, a, b, f"{L:.2f}", TAB, fs * 0.9, off=1.8 if big else 2.6, side=1)
+
+
+CHECK = "#1b7f3a"
+
+
+def check_marks(ax, net, folds, fs, big, txt, avoid=()) -> None:
+    """The check diagonals (:func:`dome_cover.jacket.checks`), green dotted, each labelled at the
+    point along it farthest from the other labels (strut and fold midpoints, hubs, earlier checks)."""
+    net = [np.asarray(p, float) for p in net]
+    n = len(net)
+    taken = [(net[k] + net[(k + 1) % n]) / 2 for k in range(n)] + list(net)
+    taken += [(np.asarray(a, float) + np.asarray(b, float)) / 2 for a, b in folds]
+    others = [np.asarray(p, float) for p in avoid]          # other labels' centres
+    labels = []
+    for i, j, L in J.checks(net, folds):
+        a, b = net[i], net[j]
+        ax.plot([a[0], b[0]], [a[1], b[1]], color=CHECK, lw=1.3 if big else 0.8, ls=(0, (1, 2.2)))
+        label = f"CHECK H{i + 1}-H{j + 1}: {L:.2f} ({J.tape(L)})" if big else f"check {L:.2f}"
+        def room(t):                                 # a label is long: keep check labels a label-length apart
+            q = a + (b - a) * t
+            return min([np.linalg.norm(q - p) for p in taken] + [np.linalg.norm(q - p) - 9.0 for p in others]
+                       + [np.linalg.norm(q - p) - 14.0 for p in labels])
+        t = max((0.25, 0.32, 0.39, 0.46, 0.54, 0.61, 0.68, 0.75), key=room)
+        at = a + (b - a) * t
+        labels.append(at)
+        half = (b - a) / np.linalg.norm(b - a)          # txt writes at the midpoint of the segment it is given
+        txt(ax, at - half, at + half, label, CHECK, fs * 0.85)
+
+
+def check_lines(net, folds) -> list[str]:
+    return [f"H{i + 1} to H{j + 1}:  {L:7.2f}  ({J.tape(L)})" for i, j, L in J.checks(net, folds)]
 
 
 def corner_table(q) -> list[tuple[str, float, float]]:
@@ -429,7 +461,8 @@ def draw(lay: dict, path, title: str) -> None:
             f"blue: the cut line, each of its edges' length in blue; 'tab' = how far the cut line stands out from the strut "
             f"line ({J.C['hem_in']:g} in hem; {J.C['hem_in'] + C['lap_in']:g} in = hem + shingle lap on the downhill edges); "
             f"yellow: each end line's distance from the start of the roll; hatch: the strip sewn on top, overlapping "
-            f"{C['seam_in']:g} in. Per-piece sheets give every corner's position.", fontsize=10)
+            f"{C['seam_in']:g} in; green dotted: check diagonals, hub to hub, to tape before cutting. "
+            f"Per-piece sheets give every corner's position.", fontsize=10)
     ax.set_xlim(-14, L + 8); ax.set_ylim(-46, top + 12); ax.set_aspect("equal"); ax.axis("off")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
@@ -478,10 +511,18 @@ def draw_piece(lay: dict, q: dict, path) -> None:
     for k, (n, x, y) in enumerate(rows):
         tx.text(0.0, 0.9 - k * 0.042, f"{n:>4}   x {x:7.2f}   y {y:6.2f}", fontsize=11.5, family="monospace", va="top",
                 color=TAB if n.startswith("C") else "#111")
+    k += 2
+    tx.text(0.0, 0.9 - k * 0.042, "CHECK before cutting (tape, hub to hub)\nwithin 1/8 in good, 1/4 in acceptable",
+            fontsize=11, va="top", fontweight="bold", color=CHECK)
+    for line in check_lines(q["geo"]["net"], q["geo"]["folds"]):
+        k += 1
+        tx.text(0.0, 0.9 - (k + 1) * 0.042, line, fontsize=11.5, family="monospace", va="top", color=CHECK)
     fig.text(0.02, 0.06, "H: hubs, the strut corners (black). C: the cut line's corners (blue); join C to C in order to cut. "
              f"Black edges: strut lines, red the long ones. Brown dashed: folds, never cut. 'tab' = cut line's distance from the "
              f"strut line: {J.C['hem_in']:g} in hem, {J.C['hem_in'] + C['lap_in']:g} in on a downhill edge (hem + shingle lap). "
-             f"Where a tab would run past {CLIP:g} tab widths beyond its hub it is trimmed square across (two C points).",
+             f"Where a tab would run past {CLIP:g} tab widths beyond its hub it is trimmed square across (two C points). "
+             "Green dotted: CHECK diagonals, hub to hub across the piece. A check that is off means a corner came from the "
+             "wrong crossing of its two arcs, the cloth crept between marks, or small errors added up: re-swing the corners it runs to.",
              fontsize=11, wrap=True)
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
@@ -516,6 +557,8 @@ def points_md(lay: dict) -> str:
         out.append("\n| Edge | strut length | tab |\n|---|---|---|")
         out += [f"| H{i + 1}-H{(i + 1) % n_ + 1} | {np.linalg.norm(g['net'][(i + 1) % n_] - g['net'][i]):.2f} | {g['tab'][i]:g} |"
                 for i in range(n_)]
+        out.append("\n| Check (hub to hub, before cutting) | length | on the tape |\n|---|---|---|")
+        out += [f"| H{i + 1}-H{j + 1} | {L:.2f} | {J.tape(L)} |" for i, j, L in J.checks(g["net"], g["folds"])]
     return "\n".join(out)
 
 
@@ -530,6 +573,7 @@ def validate_overfit() -> None:
         g = q["geo"]
         assert min(p[1] for p in g["cut"]) >= -1e-6 and max(p[1] for p in g["cut"]) <= q["height"] + 1e-6
         assert q["strip_n"] * (W - C["seam_in"]) + C["seam_in"] >= q["length"] - 1e-6
+        assert len(J.checks(g["net"], g["folds"])) == {3: 3, 2: 1}[q["count"]], q["name"]
     assert len(f["design"]["pieces"]) == 7 and sum(q["count"] for q in f["design"]["pieces"]) == 20
     print(f"jacket_overfit OK: cut for {f['design_in']:.0f} in of layers (most {f['max_in']} in)")
 

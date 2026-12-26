@@ -1,9 +1,20 @@
 # The library
 
-676 outputs of 448 concepts, 42.55 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
+687 outputs of 453 concepts, 43.18 GB. One folder per output, numbered in the order it was made, every file of it inside. Rebuilt by `py -3.12 -m medialib`.
 
 | # | output | iteration | made | kind | size |
 |---|---|---|---|---|---|
+| 0688 | [web-domesim-guided-tour-teaser](0688-web-domesim-guided-tour-teaser/web-domesim-guided-tour-teaser.mp4) | v1 | 2026-12-24 | video | 7.9 MB |
+| 0687 | [domesim-field-guide](0687-domesim-field-guide/domesim-field-guide.html) | v1 | 2026-12-24 | page | 0.3 MB |
+| 0686 | [web-domesim-guided-tour](0686-web-domesim-guided-tour/web-domesim-guided-tour.mp4) | v1 | 2026-12-24 | video | 176.0 MB |
+| 0685 | [web-mark-it-out-lengths-not-angles-teaser](0685-web-mark-it-out-lengths-not-angles-teaser/web-mark-it-out-lengths-not-angles-teaser.mp4) | v1 | 2026-12-24 | video | 37.4 MB |
+| 0684 | [web-mark-it-out-lengths-not-angles](0684-web-mark-it-out-lengths-not-angles/web-mark-it-out-lengths-not-angles.mp4) | v1 | 2026-12-24 | video | 380.5 MB |
+| 0683 | [duck-cloth-jacket-owner-cut](0683-duck-cloth-jacket-owner-cut-v5/01-top-cap-piece-a.pdf) | v5 | 2026-12-24 | document | 3.9 MB |
+| 0682 | [duck-cloth-jacket-original-cut-72](0682-duck-cloth-jacket-original-cut-72-v4/00-whole-roll.pdf) | v4 | 2026-12-23 | document | 4.6 MB |
+| 0681 | [duck-cloth-jacket-owner-cut](0681-duck-cloth-jacket-owner-cut-v4/01-top-cap-piece-a.pdf) | v4 | 2026-12-23 | document | 3.9 MB |
+| 0680 | [duck-cloth-jacket-original-cut-72](0680-duck-cloth-jacket-original-cut-72-v3/00-whole-roll.pdf) | v3 | 2026-12-23 | document | 4.7 MB |
+| 0679 | [duck-cloth-jacket-owner-cut](0679-duck-cloth-jacket-owner-cut-v3/01-top-cap-piece-a.pdf) | v3 | 2026-12-23 | document | 3.9 MB |
+| 0678 | [duck-cloth-jacket-original-cut-72](0678-duck-cloth-jacket-original-cut-72-v2/00-whole-roll.pdf) | v2 | 2026-12-23 | document | 4.7 MB |
 | 0677 | [web-the-programmable-dome-teaser](0677-web-the-programmable-dome-teaser/web-the-programmable-dome-teaser.mp4) | v1 | 2026-12-23 | video | 38.1 MB |
 | 0676 | [web-the-programmable-dome](0676-web-the-programmable-dome/web-the-programmable-dome.mp4) | v1 | 2026-12-23 | video | 296.3 MB |
 | 0675 | [web-attempt-v1-byod_polished-teaser](0675-web-attempt-v1-byod_polished-teaser/web-attempt-v1-byod_polished-teaser.mp4) | v1 | 2026-12-23 | video | 46.7 MB |

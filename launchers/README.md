@@ -8,6 +8,7 @@ its window open if something goes wrong so you can read the error.
 | `00 DomeSim Launcher (every tool).bat` | The main launcher: one window with a tab for every tool. |
 | `01 Intelligence Dashboard.bat` | What the observer learned, playbooks, DeepSeek and the agent, in your browser. |
 | `02 Project Agent (chat).bat` | Chat with the project's automation agent in a console. |
+| `03 DomeSim Guided Tour.bat` | [Watch the automated tour](../docs/showcase.md) or step through the examples at your own pace. |
 | `Two Trees Codex Launcher.bat` | The launcher with the extra book tab. |
 | `Raw Wedge Simulator.bat` | The live raw-wedge solver and 3-D dome. |
 | `Raw Wedge Simulator (older single file).bat` | The earlier single-file solver. |

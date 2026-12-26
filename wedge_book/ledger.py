@@ -143,6 +143,7 @@ FILMS: tuple[FilmPlan, ...] = (
     FilmPlan("cabin_every_piece", "teach", "tools"),
     FilmPlan("cabin_cloth_and_ground", "teach", "skin"),
     FilmPlan("cabin_pumpkin_suit", "teach", "skin"),
+    FilmPlan("cabin_mark_out", "teach", "skin"),
     FilmPlan("cabin_ten_thousand_days", "teach", "economics"),
     FilmPlan("cabin_wedge_grammar", "teach", "grammar"),
     FilmPlan("rings", "teach", "stick"),

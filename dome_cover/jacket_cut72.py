@@ -10,8 +10,9 @@ Here nothing may be wider than the roll. Each piece is its strut lines pushed ou
 (a 1 in hem; hem and shingle lap on a downhill edge, :func:`dome_cover.jacket_overfit.outline`),
 turned to the shortest length that lies within 72 in. A piece whose full lap will not fit gets the
 largest lap that does, in quarter inches, and the drawing says so. Each piece then sits centred in
-a section of its own: a ``margin_in`` at each end, and what is left of the 72 in split above and
-below it.
+a section of its own: the roll the pieces do not use shared out evenly as the margin at each end
+(:func:`margin_in`, the owner's choice of 2026-12-23), and what is left of the 72 in split above
+and below it.
 
     py -3.12 -m dome_cover.jacket_cut72 --draw     # whole roll + one sheet per piece, new numbered folder
 
@@ -35,7 +36,7 @@ CONSTANTS = (
     ("roll_w_in", J.C["roll_w_in"], "in", OWNER, "The most any piece may be across: the roll, nothing sewn on."),
     ("lap_in", J.C["lap_in"], "in", OWNER, "The shingle lap wanted on every downhill edge."),
     ("lap_step_in", 0.25, "in", STANDARD, "A lap that must shrink to fit shrinks in quarter inches, to mark with a tape."),
-    ("margin_in", 1.0, "in", STANDARD, "Cloth left at each end of a section, between one piece's cut and the next."),
+    ("margin_in", 1.0, "in", STANDARD, "The least cloth at each end of a section; the spare roll, shared out, is usually more."),
     ("edge_in", 72.0, "in", OWNER, "The bare frame's long edge: the original cut, not grown for layers."),
 )
 C = {k: v for k, v, *_ in CONSTANTS}
@@ -83,30 +84,42 @@ def _triangles(sec, start, count, ang, dx, dy):
     return out
 
 
+def margin_in(lengths) -> float:
+    """The end margin: every inch of roll the pieces do not use, shared out evenly, the same at both
+    ends of every piece (the owner, 2026-12-23), but never less than :data:`C`'s ``margin_in``."""
+    return max(C["margin_in"], (J.C["roll_l_in"] - sum(lengths)) / (2 * len(lengths)))
+
+
+def _turned(sec, start, count):
+    lap, o, f = _lap_that_fits(sec, start, count)
+    a0 = f[0]
+    up = [p for p, u in zip(O._place(o["net"], a0, 0, 0), o["uphill"]) if u]
+    rest = [p for p, u in zip(O._place(o["net"], a0, 0, 0), o["uphill"]) if not u]
+    ang = a0 if np.mean([p[1] for p in up]) >= np.mean([p[1] for p in rest]) else a0 + 180.0
+    cut0 = O._place(o["cut"], ang, 0, 0)
+    bx0, by0 = min(p[0] for p in cut0), min(p[1] for p in cut0)
+    return lap, o, ang, bx0, by0, max(p[0] for p in cut0) - bx0, max(p[1] for p in cut0) - by0
+
+
 @lru_cache(maxsize=1)
 def layout() -> dict:
     W = C["roll_w_in"]
+    turned = [(_turned(sec, start, count), (name, sec, start, count)) for name, sec, start, count in O.PIECES]
+    m = margin_in([t[5] for t, _ in turned])
     x, pieces = 0.0, []
-    for name, sec, start, count in O.PIECES:
-        lap, o, f = _lap_that_fits(sec, start, count)
-        a0 = f[0]
-        up = [p for p, u in zip(O._place(o["net"], a0, 0, 0), o["uphill"]) if u]
-        rest = [p for p, u in zip(O._place(o["net"], a0, 0, 0), o["uphill"]) if not u]
-        ang = a0 if np.mean([p[1] for p in up]) >= np.mean([p[1] for p in rest]) else a0 + 180.0
-        cut0 = O._place(o["cut"], ang, 0, 0)
-        bx0, by0 = min(p[0] for p in cut0), min(p[1] for p in cut0)
-        L = max(p[0] for p in cut0) - bx0; H = max(p[1] for p in cut0) - by0
-        sec_len = L + 2 * C["margin_in"]
-        dx, dy = x + C["margin_in"] - bx0, (W - H) / 2 - by0
+    for (lap, o, ang, bx0, by0, L, H), (name, sec, start, count) in turned:
+        sec_len = L + 2 * m
+        dx, dy = x + m - bx0, (W - H) / 2 - by0
         geo = {"net": O._place(o["net"], ang, dx, dy), "cut": O._place(o["cut"], ang, dx, dy),
                "folds": [tuple(O._place(fd, ang, dx, dy)) for fd in o["folds"]], "tab": o["tab"],
                "tris": _triangles(sec, start, count, ang, dx, dy)}
         pieces.append({"name": name, "section": sec, "count": count, "lap": lap, "short_lap": lap < C["lap_in"],
-                       "sec_x0": x, "sec_len": sec_len, "x0": x + C["margin_in"], "length": L, "height": H,
+                       "sec_x0": x, "sec_len": sec_len, "x0": x + m, "length": L, "height": H, "margin_x": m,
                        "y0": (W - H) / 2, "margin_y": (W - H) / 2, "geo": geo,
                        "cut_ft2": o["poly"].area / 144.0, "net_ft2": o["net_poly"].area / 144.0})
         x += sec_len
-    return {"pieces": pieces, "used_in": x, "left_in": J.C["roll_l_in"] - x, "fits": x <= J.C["roll_l_in"],
+    return {"pieces": pieces, "used_in": x, "left_in": J.C["roll_l_in"] - x, "fits": x <= J.C["roll_l_in"] + 1e-6,
+            "margin_in": m,
             "edge_long": C["edge_in"], "edge_short": O._short(C["edge_in"])}
 
 
@@ -176,6 +189,9 @@ def _piece(ax, q, big):
         d = b - a; m = (a + b) / 2
         _lab(ax, *(m + np.array([-d[1], d[0]]) / np.linalg.norm(d) * (2.0 if big else 2.6)),
              f"FOLD {np.linalg.norm(d):.2f}", fs * 0.85, FOLD, _rot(d))
+    O.check_marks(ax, net, g["folds"], fs, big,
+                  lambda ax_, a, b, s, c, size: _lab(ax_, *((np.asarray(a) + np.asarray(b)) / 2), s, size, c, _rot(np.asarray(b) - np.asarray(a))),
+                  avoid=[(t["apex"] + t["foot"]) / 2 for t in g["tris"]])
     # every cut-line edge's length, outside it
     m_ = len(cut)
     for i in range(m_):
@@ -218,8 +234,8 @@ def _section(ax, q, big, W):
     if big:
         xr = x0 + L + 3.5
         _dim(ax, (xr, q["y0"]), (xr, q["y0"] + q["height"]), f"piece {q['height']:.2f} high", 0, fs, "#444")
-        _dim(ax, (x0, W * 0.5), (q["x0"], W * 0.5), f"margin {C['margin_in']:.2f}", 0, fs, "#444")
-        _dim(ax, (q["x0"] + q["length"], W * 0.42), (x0 + L, W * 0.42), f"margin {C['margin_in']:.2f}", 0, fs, "#444")
+        _dim(ax, (x0, W * 0.5), (q["x0"], W * 0.5), f"margin {q['margin_x']:.2f}", 0, fs, "#444")
+        _dim(ax, (q["x0"] + q["length"], W * 0.42), (x0 + L, W * 0.42), f"margin {q['margin_x']:.2f}", 0, fs, "#444")
         mx = q["x0"] + q["length"] * 0.5
         _lab(ax, mx, W - q["margin_y"] / 2 + 0.9, f"top margin {q['margin_y']:.2f}", fs * 0.9, "#444")
         _lab(ax, mx, q["margin_y"] / 2 - 0.9, f"bottom margin {q['margin_y']:.2f}", fs * 0.9, "#444")
@@ -239,7 +255,8 @@ def _legend(fig, y, size):
              "BOLD RED = CUT LINE (cut here). Bold black box = a section of the roll; each piece is cut inside its own section. "
              "Black = strut lines (red number: a long edge); brown dashed = FOLD over a strut inside a piece, never cut; "
              "blue band and arrows = the TAB between strut line and cut line (1 in hem; hem + shingle lap on downhill edges); "
-             "dotted = a triangle's height (h); purple = corner angles; dashed grey box = the piece's extent, with its margins. "
+             "dotted = a triangle's height (h); purple = corner angles; dashed grey box = the piece's extent, with its margins; "
+             "green dotted = CHECK diagonals, hub to hub, to tape before cutting. "
              "All lengths in inches.", fontsize=size, wrap=True)
 
 
@@ -259,8 +276,9 @@ def draw_roll(lay, path, title):
              f"tab on downhill edges {1 + q['lap']:g} (lap {q['lap']:g})" + ("  ← LAP CUT SHORT TO FIT 72" if q["short_lap"] else ""),
              8.5, CUT if q["short_lap"] else "#111", box=False)
     x = lay["used_in"]
-    ax.add_patch(Rectangle((x, 0), lay["left_in"], W, facecolor="#ece4cf", edgecolor=SECT, lw=2.0, hatch=".."))
-    _lab(ax, x + lay["left_in"] / 2, W / 2, f"REMAINING CLOTH\n{lay['left_in']:.2f} x {W:.0f}", 11, SECT, weight="bold")
+    if lay["left_in"] > 0.5:
+        ax.add_patch(Rectangle((x, 0), lay["left_in"], W, facecolor="#ece4cf", edgecolor=SECT, lw=2.0, hatch=".."))
+        _lab(ax, x + lay["left_in"] / 2, W / 2, f"REMAINING CLOTH\n{lay['left_in']:.2f} x {W:.0f}", 11, SECT, weight="bold")
     _lab(ax, Lr, -3.0, f"{Lr:.2f}", 7, SECT, weight="bold")
     _dim(ax, (0, W), (0, 0), f"roll {W:.0f}", 6, 9, SECT)
     ax.set_xlim(-12, Lr + 4); ax.set_ylim(-22, W + 12); ax.set_aspect("equal"); ax.axis("off")
@@ -299,7 +317,13 @@ def draw_sheet(lay, q, path):
                 va="top", color=CUT if n.startswith("C") else STRUT)
     k += 2
     tx.text(0, 0.88 - k * 0.04, f"Tabs: hem {J.C['hem_in']:g}; downhill {J.C['hem_in'] + q['lap']:g} (lap {q['lap']:g})\n"
-            f"Margins: ends {C['margin_in']:.2f}, top and bottom {q['margin_y']:.2f}", fontsize=11, va="top")
+            f"Margins: ends {q['margin_x']:.2f}, top and bottom {q['margin_y']:.2f}", fontsize=11, va="top")
+    k += 3
+    tx.text(0, 0.88 - k * 0.04, "CHECK before cutting (tape, hub to hub)\nwithin 1/8 in good, 1/4 in acceptable",
+            fontsize=11, va="top", fontweight="bold", color=O.CHECK)
+    for line in O.check_lines(q["geo"]["net"], q["geo"]["folds"]):
+        k += 1
+        tx.text(0, 0.88 - (k + 1) * 0.04, line, fontsize=11, family="monospace", va="top", color=O.CHECK)
     _legend(fig, 0.03, 10.5)
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
@@ -308,7 +332,7 @@ def draw_sheet(lay, q, path):
 def report(lay=None) -> str:
     lay = lay or layout()
     lines = [f"The owner's original cut within {C['roll_w_in']:.0f} in (bare frame, edges {lay['edge_long']:.2f} / "
-             f"{lay['edge_short']:.2f}); each piece centred in its own section, {C['margin_in']:g} in margins at the ends."]
+             f"{lay['edge_short']:.2f}); each piece centred in its own section, {lay['margin_in']:.2f} in margins at the ends (the spare roll shared out evenly)."]
     for q in lay["pieces"]:
         lines.append(f"  {q['name']:24s} section {q['sec_x0']:7.2f}-{q['sec_x0'] + q['sec_len']:7.2f} ({q['sec_len']:6.2f}); "
                      f"piece {q['length']:6.2f} x {q['height']:5.2f}; lap {q['lap']:g}{' (SHORT)' if q['short_lap'] else ''}; "
@@ -323,6 +347,9 @@ def points_md(lay) -> str:
         out.append(f"\n## {q['name']}: section {q['sec_x0']:.2f} to {q['sec_x0'] + q['sec_len']:.2f} in along the roll\n")
         out.append("| Point | x from the section's left line | y up from the lower edge | x from the roll's start |\n|---|---|---|---|")
         out += [f"| {n} | {xs:.2f} | {y:.2f} | {xr:.2f} |" for n, xs, y, xr in corner_rows(q)]
+        g = q["geo"]
+        out.append("\n| Check (hub to hub, before cutting) | length | on the tape |\n|---|---|---|")
+        out += [f"| H{i + 1}-H{j + 1} | {L:.2f} | {J.tape(L)} |" for i, j, L in J.checks(g["net"], g["folds"])]
     return "\n".join(out)
 
 
@@ -333,7 +360,7 @@ def token_values() -> dict[str, str]:
     ca, mid, cb = by["Top cap piece A"], by["Middle band section 1"], by["Top cap piece B"]
     val = {"cap_a_lap": f"{ca['lap']:g}", "cap_a_tab": f"{J.C['hem_in'] + ca['lap']:g}", "lap": f"{C['lap_in']:g}",
            "cap_a_len": f"{ca['length']:.2f}", "mid_len": f"{mid['length']:.2f}", "cap_b_len": f"{cb['length']:.2f}",
-           "margin": f"{C['margin_in']:g}", "used": f"{lay['used_in']:.2f}", "left": f"{lay['left_in']:.2f}",
+           "margin": f"{lay['margin_in']:.2f}", "used": f"{lay['used_in']:.2f}", "left": f"{lay['left_in']:.2f}",
            "short": str(sum(q["short_lap"] for q in lay["pieces"]))}
     return {f"jc.{k}": v for k, v in val.items()}
 
@@ -345,8 +372,11 @@ def validate_cut72() -> None:
         ys = [p[1] for p in q["geo"]["cut"]]
         assert min(ys) >= -1e-6 and max(ys) <= C["roll_w_in"] + 1e-6, q["name"]
         xs = [p[0] for p in q["geo"]["cut"]]
-        assert min(xs) >= q["sec_x0"] + C["margin_in"] - 1e-6 and max(xs) <= q["sec_x0"] + q["sec_len"] - C["margin_in"] + 1e-6
+        assert min(xs) >= q["sec_x0"] + q["margin_x"] - 1e-6 and max(xs) <= q["sec_x0"] + q["sec_len"] - q["margin_x"] + 1e-6
         assert abs(q["margin_y"] - (C["roll_w_in"] - q["height"]) / 2) < 1e-9
+        ch = sorted(round(L, 2) for *_, L in J.checks(q["geo"]["net"], q["geo"]["folds"]))
+        assert ch == {"crown": {3: [118.77, 118.77, 123.93], 2: [118.77]}, "middle": {3: [114.87, 114.87, 126.96]}}[
+            q["section"]][q["count"]], (q["name"], ch)
     assert sum(q["count"] for q in lay["pieces"]) == 20
     print(f"jacket_cut72 OK: 7 pieces within {C['roll_w_in']:.0f} in, {lay['left_in']:.2f} in of roll left")
 

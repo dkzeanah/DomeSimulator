@@ -387,7 +387,7 @@ CHECKS = {
 
 def check(key: str, charter: dict | None = None) -> list[dict]:
     """Every enabled rule against one film: its status and why."""
-    from two_v_demo.lesson_registry import get_lesson
+    from two_v_demo.lesson_loader import get_lesson
     charter = charter or load()
     lesson = get_lesson(key)
     seen = charter.get("validations", {}).get(key, {})

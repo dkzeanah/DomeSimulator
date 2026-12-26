@@ -199,6 +199,17 @@ def equations_pumpkin_suit() -> dict[str, list[str]]:
     return lp.web_equations()
 
 
+def stage_mark_out() -> dict:
+    """Mark It Out: the jacket's pieces laid out with lengths, not angles (static/stage_markout.js)."""
+    from two_v_demo import lesson_mark_out as lm
+    return lm.web_stage()
+
+
+def equations_mark_out() -> dict[str, list[str]]:
+    from two_v_demo import lesson_mark_out as lm
+    return lm.web_equations()
+
+
 def stage_styles() -> dict:
     """The 40 Hour Cabin, Styled Twelve Ways: the Creator's cabins going up (static/stage_styles.js)."""
     from two_v_demo import lesson_cabin_styles as ls
@@ -255,6 +266,7 @@ WEB_STAGES = {"2v": (stage_2v, equations_2v), "rings": (stage_rings, equations_r
               "cabin_ten_thousand_days": (stage_ten_thousand, equations_ten_thousand),
               "cabin_cloth_and_ground": (stage_cloth_ground, equations_cloth_ground),
               "cabin_pumpkin_suit": (stage_pumpkin_suit, equations_pumpkin_suit),
+              "cabin_mark_out": (stage_mark_out, equations_mark_out),
               "cabin_styles": (stage_styles, equations_styles),
               "dome_park": (stage_dome_park, equations_dome_park),
               "byod": (stage_byod, equations_byod),
@@ -283,6 +295,9 @@ def _meta(key: str) -> dict:
     if key == "cabin_pumpkin_suit":
         from two_v_demo import lesson_pumpkin_suit as lp
         return {"computedBy": "dome_cover/jacket, skin_coat", "sheetTitles": dict(lp.SHEET_TITLES)}
+    if key == "cabin_mark_out":
+        from two_v_demo import lesson_mark_out as lm
+        return {"computedBy": "dome_cover/marking, jacket_cut72", "sheetTitles": dict(lm.SHEET_TITLES)}
     if key in ("byod", "byod_deepseek", "byod_polished"):
         return {"computedBy": "two_v_demo/byod_facts.py, park_model.py (the Dome Creator's model)", "sheetTitles": {}}
     if key == "dome_park":

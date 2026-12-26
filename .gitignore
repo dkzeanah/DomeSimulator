@@ -148,3 +148,7 @@ voice1/
 
 # Working output of renders, drafts and reviews (stills, logs, voice caches). Regenerated on demand.
 tmp/
+
+# >>> repopublisher: files kept out of the repository
+/deliverables/0686-web-domesim-guided-tour/DomeSim-tour.zip
+# <<< repopublisher

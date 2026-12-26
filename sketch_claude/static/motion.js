@@ -28,6 +28,8 @@ export const PROCESSES = {
   glow: "parts light up one after another as they are named",
   drive: "a wedge, key or shim is driven into a gap blow by blow, sinking until it bites; a wider gap takes it deeper",
   assemble: "a building goes up piece by piece in its own construction order: pad, struts, panels, cladding",
+  swing: "a trammel stick pinned at one point swings, its far end scribing an arc; where two arcs cross is a corner",
+  tape: "a tape measure runs out from one point to another, its blade lying flat between them",
 };
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -484,6 +486,60 @@ export class Assemble {
     if (this.glass) this.glass.geometry.setDrawRange(0, k >= 1 ? this.m.transparent.length : tr);
     this._at.set(...st[i][3]);
     return { i, kind: st[i][2], at: this._at, hours: this.hours[i], k };
+  }
+}
+
+// ------------------------------------------------------------------ swing: a trammel scribes an arc
+
+/** A stick of fixed length pinned at `centre` (a nail), its far end scribing an arc on a flat surface
+ *  from angle `from` to angle `to` (radians, in its parent's xy plane, at height z). pose(k) swings it
+ *  k of the way and draws the arc that far; returns the tip (in the parent's frame). The arc stays
+ *  drawn after the stick has gone: `stick` false hides the stick, leaving the scribed line. */
+export class Swing {
+  constructor(T, { centre, radius, from, to, z = 0.006, color = 0x2a2218, stickColor = 0xc89a64, width = 0.018, steps = 64 }) {
+    this.T = T; this.g = new T.Group();
+    this.c = V3(T, centre); this.r = radius; this.a0 = from; this.a1 = to; this.z = z;
+    const pts = [];
+    for (let i = 0; i <= steps; i++) { const a = from + (to - from) * (i / steps); pts.push(this.c.x + radius * Math.cos(a), this.c.y + radius * Math.sin(a), z); }
+    const geo = new T.BufferGeometry(); geo.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
+    this.arc = new T.Line(geo, new T.LineBasicMaterial({ color })); this.arc.frustumCulled = false; this.g.add(this.arc);
+    this.n = steps + 1;
+    this.stick = new T.Mesh(new T.BoxGeometry(1, width, 0.012), mat(T, stickColor)); this.stick.castShadow = true; this.g.add(this.stick);
+    this.nail = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, 0.05, 8), mat(T, 0x8e969f, { metalness: 0.6 }));
+    this.nail.rotation.x = Math.PI / 2; this.nail.position.copy(this.c).setZ(z + 0.02); this.g.add(this.nail);
+    this.pencil = new T.Mesh(new T.ConeGeometry(0.012, 0.05, 8), mat(T, 0xffd27a)); this.pencil.rotation.x = -Math.PI / 2; this.g.add(this.pencil);
+  }
+  angle(k) { return this.a0 + (this.a1 - this.a0) * clamp(k); }
+  tip(k) { const a = this.angle(k); return new this.T.Vector3(this.c.x + this.r * Math.cos(a), this.c.y + this.r * Math.sin(a), this.z); }
+  pose(k, stick = true) {
+    const e = clamp(k), a = this.angle(e), tip = this.tip(e);
+    this.arc.geometry.setDrawRange(0, Math.max(0, Math.round(e * (this.n - 1)) + 1)); this.arc.visible = e > 0.001;
+    this.stick.visible = this.nail.visible = this.pencil.visible = stick && e > 0.001;
+    this.stick.scale.set(this.r, 1, 1); this.stick.position.copy(this.c).lerp(tip, 0.5).setZ(this.z + 0.012); this.stick.rotation.z = a;
+    this.pencil.position.copy(tip).setZ(this.z + 0.03);
+    return tip;
+  }
+}
+
+// ------------------------------------------------------------------ tape: a tape measure run out
+
+/** A tape measure's blade run from `a` toward `b` in its parent's frame (flat, at a's height),
+ *  the case riding at the far end. pose(k) runs it k of the way; returns the case's point. */
+export class Tape {
+  constructor(T, { a, b, width = 0.025, color = 0xffd84a, caseColor = 0x30363e }) {
+    this.T = T; this.g = new T.Group(); this.a = V3(T, a); this.b = V3(T, b);
+    this.blade = new T.Mesh(new T.BoxGeometry(1, width, 0.003), mat(T, color, { roughness: 0.45 })); this.g.add(this.blade);
+    this.box = new T.Mesh(new T.BoxGeometry(0.08, 0.08, 0.05), mat(T, caseColor)); this.box.castShadow = true; this.g.add(this.box);
+    this.hook = new T.Mesh(new T.BoxGeometry(0.01, width * 1.4, 0.02), mat(T, 0x8e969f, { metalness: 0.6 })); this.hook.position.copy(this.a); this.g.add(this.hook);
+  }
+  pose(k) {
+    const e = clamp(k), end = this.a.clone().lerp(this.b, e), ang = Math.atan2(this.b.y - this.a.y, this.b.x - this.a.x);
+    this.g.visible = e > 0.001;
+    this.blade.scale.set(Math.max(1e-3, this.a.distanceTo(end)), 1, 1); this.blade.position.copy(this.a).lerp(end, 0.5).setZ(this.a.z + 0.004);
+    this.blade.rotation.z = ang;
+    this.box.position.copy(end).setZ(this.a.z + 0.03); this.box.rotation.z = ang;
+    this.hook.rotation.z = ang;
+    return end;
   }
 }
 

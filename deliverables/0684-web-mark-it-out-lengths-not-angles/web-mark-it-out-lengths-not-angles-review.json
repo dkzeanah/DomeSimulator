@@ -1,0 +1,169 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-24T01:07:02",
+  "lesson": "cabin_mark_out",
+  "engine": "web",
+  "title": "Mark It Out: Lengths, Not Angles, for the Dome's Cloth Jacket",
+  "chapters": [
+    {
+      "slug": "degree",
+      "title": "A degree is an inch and a quarter",
+      "narration": [
+        "Lay a 72.00-inch edge off by one degree, and its far end lands 1.26 inches from where it belongs. That is about as close as a protractor reads on cloth, and it is more than the hem meant to hide it. So these pieces are marked with lengths, never angles. Every triangle is fixed by its three edges. Swing two lengths from two marks, and where the arcs cross is the corner: nothing to read, and no error that grows with distance."
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 38.9002
+    },
+    {
+      "slug": "inputs",
+      "title": "What is given, and who decided it",
+      "narration": [
+        "Before a single mark, what this method takes as given. The roll: 72 inches wide and 30 yards long, the owner's. The edges: 72.00 and 63.67 inches, the solver's frame, bare, nothing sewn on. The lap: 4.5 inches on every downhill edge, the owner's, over a 1-inch hem, which is standard. And two tolerances that are ours, not measured: within 1/8 of an inch is good, and within 1/4 is acceptable, because the 1-inch hem takes it up."
+      ],
+      "equations": [
+        "Roll: 72 in x 30 yd                     OWNER",
+        "Edges: 72.00 / 63.67 in, bare frame            SOLVER",
+        "Lap: 4.5 in downhill; hem 1 in        OWNER / STANDARD",
+        "Good: within 1/8 in; acceptable: 1/4 in     ASSUMPTION",
+        "One degree off at 72.00 in: 1.26 in          COMPUTED"
+      ],
+      "start": 38.9002,
+      "end": 80.7902
+    },
+    {
+      "slug": "dry",
+      "title": "Dry, flat, and not drum-tight",
+      "narration": [
+        "The tape seemed not to line up, and wet cloth is the first suspect. Cotton duck changes size as it wets and dries, and that change is not measured here, so do not guess it: let the cloth dry right through, and mark it dry, the same day you cut it. Lay it flat. Pin the edges with an even, light pull, never drum-tight, because cloth stretched one way comes up short the other. Then leave it alone. Cloth pulled again halfway through is different cloth."
+      ],
+      "equations": [],
+      "start": 80.7902,
+      "end": 116.6902
+    },
+    {
+      "slug": "sticks",
+      "title": "Two sticks, not one tape",
+      "narration": [
+        "Make two measuring sticks: straight strips of wood with a nail hole near each end, one at exactly 72 inches between the holes, one at 63 11/16. Check each against the tape once, carefully, and from then on the stick is the measure. A stick does not sag, does not stretch, and has no hook to slide. When you do use the tape, read it from the ten-inch mark, not the hook, and take ten off. Every edge of this jacket is one stick or the other."
+      ],
+      "equations": [],
+      "start": 116.6902,
+      "end": 154.0682
+    },
+    {
+      "slug": "sections",
+      "title": "Seven sections, the whole roll",
+      "narration": [
+        "Down the roll, each piece gets a section of its own. The pieces take what they take, and the rest of the 1080 inches is shared out evenly: 11 3/4 inches at each end of every piece, so the 7 sections use all of it and the spare sits right where a mistake would need it. Mark every section line square across the roll, measured from the start of the roll each time, never from the last line, so one error cannot carry down the whole roll."
+      ],
+      "equations": [],
+      "start": 154.0682,
+      "end": 190.3682
+    },
+    {
+      "slug": "first_edge",
+      "title": "Two points from the sheet",
+      "narration": [
+        "In each piece, only two points come from the sheet's coordinates: the two ends of the middle triangle's outside edge. On a middle ring piece that is the top edge, 72.00 inches. Measure each one along the section from its own line and up from the roll's edge, mark it, and lay the long stick across both marks. If the stick will not reach both, one mark is wrong: find it now. Everything else hangs from this edge, and it is the middle one so that errors spread both ways instead of piling up at one end."
+      ],
+      "equations": [],
+      "start": 190.3682,
+      "end": 230.6682
+    },
+    {
+      "slug": "swing",
+      "title": "Where two arcs cross",
+      "narration": [
+        "Pin the long stick at one end of that edge and swing an arc. Pin it at the other end and swing again. Where the arcs cross is the bottom of the middle triangle: 72.00 on all three sides. Now the short stick: from that point and from one top corner, two arcs of 63 11/16 give a bottom corner, and the same from the other side gives the last. Two arcs always cross twice. Take the crossing away from the triangle you already have; the other one folds the new triangle back over it."
+      ],
+      "equations": [],
+      "start": 230.6682,
+      "end": 270.1682
+    },
+    {
+      "slug": "bottom",
+      "title": "The bottom is not a straight line",
+      "narration": [
+        "Here is one place the tape seems not to line up. A middle ring piece's bottom edge is two 63.67-inch edges, and they meet at an angle. Run a tape from one bottom corner to the other and it reads 126 15/16, not 127.34, and the middle corner stands 4.9 inches out from the tape. Draw that bottom as one straight line and nothing closes. Draw it as two edges, from the arcs, and every piece will."
+      ],
+      "equations": [],
+      "start": 270.1682,
+      "end": 304.6907
+    },
+    {
+      "slug": "cap",
+      "title": "The cap pieces, the same way",
+      "narration": [
+        "The cap pieces are fans: triangles round the hub that sits under the dome's top. The same rule marks them. The middle triangle's outside edge first, 72.00 inches, from the sheet. The hub where two short arcs cross. Then each rim point: one short arc from the hub, one long arc from the corner beside it. Cap piece B is the same, with two triangles."
+      ],
+      "equations": [],
+      "start": 304.6907,
+      "end": 332.1907
+    },
+    {
+      "slug": "short_lap",
+      "title": "The number that does not help",
+      "narration": [
+        "One number does not help. Inside a 72-inch roll, with nothing sewn on, cap piece A cannot carry the full lap. Its downhill tab is 2.75 inches, a lap of 1.75, against 4.5 on every other piece. So along A's edges the cap laps the middle ring short. The owner chose to cut it that way rather than sew on a strip. It is marked on the sheet in red, and it is the first place to look after a storm."
+      ],
+      "equations": [],
+      "start": 332.1907,
+      "end": 368.6966
+    },
+    {
+      "slug": "check",
+      "title": "Check before the knife",
+      "narration": [
+        "Now certify it. Every strut line first, each one against its stick. Then the check diagonals, corner to corner across the piece, the lines nobody draws: on a middle ring piece 114 7/8 twice and 126 15/16; on cap A 118 3/4 twice and 123 15/16; on cap B 118 3/4. Within 1/8 of an inch is good, 1/4 is acceptable. Take a corner from the wrong crossing and its check reads 9 13/16 instead of 114 7/8. A check off by a little means the cloth crept or small errors added up: re-swing the corners it runs to. The two sides are mirror images, so their checks must match each other too."
+      ],
+      "equations": [],
+      "start": 368.6965,
+      "end": 428.9039
+    },
+    {
+      "slug": "frame",
+      "title": "Measure the frame you built",
+      "narration": [
+        "The sheets are drawn for the solver's frame: 72.00 and 63.67 inches, hub to hub. The frame on the hill was built by hand. Run the tape hub to hub along a few of its struts, long and short. If they read the same as the sticks, the sheets stand. If they do not, make the sticks to the frame and swing the same arcs, and take the checks from the frame's own numbers, not these."
+      ],
+      "equations": [],
+      "start": 428.9039,
+      "end": 460.8039
+    },
+    {
+      "slug": "cut",
+      "title": "Tabs, then the cut, then a pattern",
+      "narration": [
+        "Only now the cut line. Stand every edge out by its tab: 1 inch on a hem, 5.5 on a downhill edge where the lap goes, measured square off the strut line at two points along it, then joined. Over the folds the cloth is never cut. Cut on the outer line. Then the first middle ring piece, checked and cut, is the pattern for the other 4: weight it down on the next section, trace round it, and check the copy the same way."
+      ],
+      "equations": [],
+      "start": 460.8039,
+      "end": 496.3039
+    },
+    {
+      "slug": "challenge",
+      "title": "Beat it",
+      "narration": [
+        "Housing is death by a thousand cuts, over ten thousand days. This jacket is 7 cuts on one roll, and every one is checked before the knife touches the cloth. Bare minimums: two sticks, a tape and a pencil, and every part doing two jobs. The sticks are the measure and the check. The spare at each end is cutting room and patch stock. The first piece is a piece and the pattern. If you can mark it faster and truer, show us. Please do."
+      ],
+      "equations": [],
+      "start": 496.3039,
+      "end": 531.8039
+    },
+    {
+      "slug": "web_club",
+      "title": "Join me at Zeanah Lab",
+      "narration": [
+        "Watch a dome come together in the video lessons.",
+        "Try your own dimensions in the calculators.",
+        "Read a sample of my book.",
+        "See how I use AI in the workshop.",
+        "Visit Zeanah Lab dot com slash club and open a post for a free bonus."
+      ],
+      "equations": [],
+      "start": 531.8039,
+      "end": 549.4106
+    }
+  ]
+}

@@ -68,6 +68,7 @@ class Deliverable:
 # they were rendered before the label layout became configurable, and
 # they default to ``raw`` so a re-render reproduces what shipped.
 DELIVERABLES: tuple[Deliverable, ...] = (
+    Deliverable("domesim_tour", "domesim-guided-tour.mp4", "MacroAutomate walkthrough of the design and workshop tools."),
     Deliverable("sketch_gpt_pilot", "sketch-gpt-nearly-level-s01e01.mp4",
                 "Original PG-13 family comedy animatic. Five articulated characters, "
                 "editable cinematic shots and captions, in the solver's Cabin World. "
@@ -312,6 +313,9 @@ DELIVERABLES: tuple[Deliverable, ...] = (
                 "coverage and the unsafe naphtha-in-an-electric-sprayer with the safe ways beside it, coats "
                 "that stack, and a foundation ring of the same wedges that the door makes necessary.",
                 compose=True),
+    Deliverable("cabin_mark_out", "mark-it-out-lengths-not-angles.mp4",
+                "Laying the jacket's pieces out on the cloth: a degree off is an inch and a quarter at a long edge, so every corner is found where two arcs of two measuring sticks cross, centre first; sections measured from the roll's start with the spare shared out evenly; the middle ring's bottom that is not a straight line; cap A's short lap; the check diagonals that certify a piece before the knife, and what a corner from the wrong crossing reads.",
+                compose=True),
     Deliverable("cabin_pumpkin_suit", "the-pumpkin-suit.mp4",
                 "The owner's Arctic lookout -- seven layers of cloth and one waterproof suit over them -- and the "
                 "dome's version: one removable jacket of duck over the frame and whatever insulation comes later. "
@@ -465,7 +469,7 @@ DELIVERABLES: tuple[Deliverable, ...] = (
 # Films made on the web engine (Lesson(engine="web")): lesson_registry does not re-stage them in
 # the Cabin World, so they get no cabin_ deliverable. Named here rather than read from the registry,
 # which imports lessons that import this module. validate_deliverables checks the list is whole.
-WEB_FILMS = ("smart_dome", "rings", "dome_park", "byod", "byod_deepseek", "byod_polished")
+WEB_FILMS = ("domesim_tour", "smart_dome", "rings", "dome_park", "byod", "byod_deepseek", "byod_polished")
 
 # The Cabin World re-renders (rerender/ queue): one per film above, never
 # replacing it. Named "cabin-<original stem>.mp4", as the queue's blueprints say.

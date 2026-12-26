@@ -60,6 +60,9 @@ PRESETS: tuple[RenderPreset, ...] = (
     ),
 
     EPISODE_PRESET,
+    _video("domesim_tour", "domesim_tour", "domesim-guided-tour.mp4",
+           "Captioned MacroAutomate tour. Use film make domesim_tour.",
+           size="1536x864", fps="10", no_narration=True, compose_segments=False),
 
     # -- the two big ones ---------------------------------------------
     _video("master", "master", "domesim-master-presentation.mp4",

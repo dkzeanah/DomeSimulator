@@ -125,6 +125,11 @@ def kind_of(key: str) -> str:
 # ----------------------------------------------------------------------
 
 SPECS: dict[str, TeaserSpec] = {
+    "domesim_tour": TeaserSpec(Beat("sketch", "Find matching panels by colour."),
+        (Beat("forge", "Compare edge profiles."), Beat("infill", "Follow the cut."),
+         Beat("world", "Step back and see the site.")),
+        cta="Look inside the shell.", cta_words="Orbit the cutaway in Drawing Studio.",
+        outreach="What would you build?", outreach_words="Watch the full DomeSim tour."),
     "smart_dome": TeaserSpec(
         hook=Beat("panels", window=(0.14, 0.7)),
         beats=(
@@ -256,6 +261,26 @@ SPECS: dict[str, TeaserSpec] = {
         hook=Beat("open", "Every dome in these films starts with one number: {{dm.phi}}.",
                   "It starts with one number: {{dm.phi}}.", "DOME FROM SCRATCH"),
         beats=(Beat("pipeline"), Beat("coordinates"), Beat("project"), Beat("frame"))),
+    # Marking the jacket out: the degree is the hook, the arcs the method, the check the answer.
+    "cabin_mark_out": TeaserSpec(
+        hook=Beat("degree",
+                  "One degree off at a {{mk.long}}-inch edge puts its far end {{mk.deg}} inches out. So mark it with lengths, not angles.",
+                  "1 degree = {{mk.deg}} inches.", "LENGTHS, NOT ANGLES", window=(0.05, 0.6)),
+        beats=(
+            Beat("swing",
+                 "Two sticks. Swing two arcs. Where they cross is the corner.",
+                 "Two arcs. One corner.", window=(0.3, 0.9)),
+            Beat("check",
+                 "Then tape the diagonals: {{mk.mid_diag_t}}, {{mk.mid_diag_t}}, {{mk.mid_span_t}}. A wrong corner reads {{mk.wrong_t}}.",
+                 "Check it before the knife.", "CHECK", window=(0.2, 0.75)),
+            Beat("challenge",
+                 "{{mk.pieces}} cuts from one roll. Mark it faster and truer.",
+                 "{{mk.pieces}} cuts. Beat it.", "BEAT IT", window=(0.2, 0.8)),
+        ),
+        cta="Every length is worked on screen in the full film, linked below.",
+        cta_words="Every length, worked on screen.",
+        outreach="Think you can mark it truer? Prove it. Please do.",
+        outreach_words="Beat it. Please do."),
     # The owner's jacket: the Arctic story is the hook, the roll's width the turn, pattern B the answer.
     "cabin_pumpkin_suit": TeaserSpec(
         hook=Beat("lookout",

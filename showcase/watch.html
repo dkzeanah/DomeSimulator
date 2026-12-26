@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DomeSim · Workshop tour</title>
+<style>
+*{box-sizing:border-box}
+body{background:#081e1e;color:#fffdf6;margin:0 auto;padding:3vw;max-width:1900px;font:16px/1.45 'Segoe UI',sans-serif}
+header,main{display:flex;justify-content:space-between;gap:22px}
+header{align-items:center;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:clamp(21px,3vw,35px);margin:0}small,time{color:#9de1cc;font-weight:600;letter-spacing:.06em}
+section{flex:1;min-width:0}
+video{width:100%;display:block;max-height:74vh;background:#041111;border-radius:10px}
+aside{width:330px;max-height:76vh;overflow:auto}
+button,input{font:inherit;color:inherit;background:#143333;border:1px solid #34504d;border-radius:6px;padding:9px 14px}
+button{cursor:pointer}button:hover,button[aria-current=true]{background:#ffc36d;color:#142625}
+button[aria-current=true] time,button:hover time{color:inherit}
+aside button{display:block;text-align:left;width:100%;margin:0 0 5px;border:0}
+time{font-size:13px;display:inline-block;width:53px}
+input{position:sticky;top:0;background:#0f2928;width:100%;margin-bottom:10px}
+input::placeholder{color:#c4d7d5}
+p{color:#c4d7d5}strong{color:#ffc36d}
+@media(max-width:950px){main{display:block}aside{width:100%;max-height:45vh}video{max-height:57vh}}
+</style>
+<header><div><small>DOMESIM &nbsp; / &nbsp; GUIDED TOUR</small><h1>From model to workshop</h1></div>
+<div><button id="orientation">Switch to phone</button> <button id="preview">Watch teaser</button></div></header>
+<main><section><video controls playsinline preload="metadata"></video>
+<p aria-live="polite"><strong></strong> <span></span></p></section>
+<aside><input type="search" aria-label="Search tour steps" placeholder="Find a tool or action…"><nav aria-label="Chapters"></nav></aside></main>
+<script>
+const cuts=__CUTS__, v=document.querySelector('video'), nav=document.querySelector('nav'),
+search=document.querySelector('input'), orientation=document.querySelector('#orientation'), preview=document.querySelector('#preview')
+let short=0, phone=0, resume=0
+function load(at,play){
+  v.src=cuts[short].files[phone]
+  v.currentTime=at
+  if(play)v.play().catch(()=>{})
+  orientation.textContent=phone?'Switch to landscape':'Switch to phone'
+  preview.textContent=short?'Return to full tour':'Watch teaser'
+  list()
+}
+function list(){
+  const q=search.value.toLowerCase().trim(), cut=cuts[short]
+  nav.replaceChildren()
+  for(const [t,title,hint] of q?cut.steps:cut.chapters){
+    if(q && !(title+' '+hint).toLowerCase().includes(q))continue
+    const b=document.createElement('button'), time=document.createElement('time')
+    time.textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+    b.append(time,title)
+    b.dataset.at=t
+    b.onclick=()=>{v.currentTime=t;v.play().catch(()=>{})}
+    nav.append(b)
+  }
+  if(!nav.children.length)nav.textContent='No matching steps. Try a shorter search.'
+  highlight()
+}
+function highlight(){
+  const t=v.currentTime+.001, cut=cuts[short]
+  const step=cut.steps.findLast(s=>s[0]<=t)
+  document.querySelector('strong').textContent=step[1]
+  document.querySelector('span').textContent=step[2]
+  const active=search.value.trim()?step:cut.chapters.findLast(s=>s[0]<=t)
+  for(const b of nav.children)b.setAttribute('aria-current',Number(b.dataset.at)===active[0])
+}
+v.ontimeupdate=highlight
+search.oninput=list
+orientation.onclick=()=>{phone=1-phone;load(v.currentTime,!v.paused)}
+preview.onclick=()=>{if(!short)resume=v.currentTime;short=1-short;search.value='';load(short?0:resume,true)}
+load(0,false)
+</script>
+</html>

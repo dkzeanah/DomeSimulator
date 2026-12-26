@@ -1,0 +1,2 @@
+landscape: C:\Users\Don\Desktop\DomeSim\deliverables\0688-web-domesim-guided-tour-teaser\web-domesim-guided-tour-teaser.mp4
+portrait:  C:\Users\Don\Desktop\DomeSim\deliverables\0688-web-domesim-guided-tour-teaser\web-domesim-guided-tour-teaser-vertical.mp4

@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><canvas></canvas>
+<script>
+function stage({phone, section, chapter, app, title, hint, tag, total}) {
+  const c=document.querySelector("canvas"), w=c.width=phone?864:1536, h=c.height=phone?1536:864;
+  const ctx=c.getContext("2d");
+  ctx.fillStyle="#102927";ctx.fillRect(0,0,w,h);
+  const gold="#ffc36d", mint="#9de1cc", paper="#fffdf6";
+  function text(s,x,y,size,color,bold=true,max=w-2*x) {
+    ctx.fillStyle=color;ctx.font=(bold?'bold ':'')+size+'px "Segoe UI", sans-serif';
+    ctx.fillText(s,x,y,max)
+  }
+  function wrap(s,y,size,step,limit) {
+    ctx.font=size+'px "Segoe UI", sans-serif';
+    let line="";
+    for (const word of s.split(" ")){
+      if(ctx.measureText(line+" "+word).width>limit){
+        text(line,40,y,size,paper,false);y+=step;line="";
+      }
+      line+=(line?" ":"")+word;
+    }
+    text(line,40,y,size,paper,false)
+  }
+  if(phone) {
+    text("DOMESIM    /    "+section+"   OF   "+total,40,62,27,gold);
+    text(chapter,40,127,47,paper);
+    text(app,40,618,28,mint);
+    text(title,40,1213,46,gold);
+    wrap(hint,1280,35,47,770);
+    text(tag,40,1492,24,mint);
+  } else {
+    text("DOMESIM    /    "+section+"   "+chapter.toUpperCase(),34,732,21,mint,true,890);
+    text(app.toUpperCase(),967,732,21,mint,true,530);
+    text(title,34,777,36,gold);
+    text(hint,34,824,28,paper,false);
+  }
+  return c.toDataURL().split(",")[1];
+}
+</script>

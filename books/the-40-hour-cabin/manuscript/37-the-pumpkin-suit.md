@@ -148,9 +148,10 @@ piece has to lie within the 72 inches. Six of the seven still carry the full
 the roll is {{tt_jc.cap_a_lap}} inches (a {{tt_jc.cap_a_tab}}-inch tab), so the cap's lap
 over the middle band is short along A's three edges. That is the price of cutting
 without strips, and the reason for the grown cut above. In this version each piece sits
-centred in its own section of the roll, with {{tt_jc.margin}} inch of cloth at each end:
-cap A in {{tt_jc.cap_a_len}} inches, each middle section in {{tt_jc.mid_len}}, cap B in
-{{tt_jc.cap_b_len}}, leaving {{tt_jc.left}} inches of roll. The software draws it full size; Chapter {{ch.tooling}} gives the command.
+centred in its own section of the roll, and the roll the pieces do not need is shared out
+evenly, {{tt_jc.margin}} inches of cloth at each end of every piece: cap A is
+{{tt_jc.cap_a_len}} inches long, each middle section {{tt_jc.mid_len}}, cap B
+{{tt_jc.cap_b_len}}, and the seven sections take all {{tt_jc.used}} inches of the roll. The software draws it full size; Chapter {{ch.tooling}} gives the command.
 
 **Sewing the strips.** Lay the strip on the outside, over the blank's top edge, by
 two inches, so on the dome the upper cloth laps over the lower like the shingle laps.

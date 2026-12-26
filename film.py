@@ -377,6 +377,9 @@ def _main(argv: list[str] | None = None) -> int:
         if not film_charter.gate(a.lesson) and a.cmd == "make":
             print("not made: a rule marked 'block' fails (py -3.12 -m film_charter serve to see it)")
             return 2
+    if a.lesson == "domesim_tour":
+        from showcase.video import run
+        return run(a.cmd)
     web_only = False
     if a.cmd in ("make", "stills"):
         from two_v_demo.lesson_registry import get_lesson

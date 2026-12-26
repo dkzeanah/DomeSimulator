@@ -496,10 +496,10 @@ def export_package(doc=None,palette="Cedar / sage",progress=print):
 
 class Studio:
     """Orbitable drawing workspace using the same editable document as world3d."""
-    def __init__(self,root):
+    def __init__(self,root,*,load=True):
         import tkinter as tk
         from tkinter import ttk
-        self.root=root; self.doc=new_document(); self.selected=None
+        self.root=root; self.doc=new_document(load=load); self.selected=None
         self.yaw=-65; self.elevation=25; self.drag=None; self.last_faces=[]
         root.title("sketch-gpt | Dome drawing studio"); root.geometry("1440x920")
         left=ttk.Frame(root,padding=14,width=300); left.pack(side="left",fill="y"); left.pack_propagate(False)

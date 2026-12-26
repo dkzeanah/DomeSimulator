@@ -1,0 +1,69 @@
+{
+  "schema": "domesim.video-source.v1",
+  "created": "2026-12-24T01:24:50",
+  "lesson": "teaser_cabin_mark_out",
+  "engine": "web",
+  "title": "Mark It Out: Lengths, Not Angles, for the Dome's Cloth Jacket: the teaser",
+  "chapters": [
+    {
+      "slug": "degree",
+      "title": "LENGTHS, NOT ANGLES",
+      "narration": [
+        "One degree off at a 72.00-inch edge puts its far end 1.26 inches out. So mark it with lengths, not angles."
+      ],
+      "equations": [],
+      "start": 0.0,
+      "end": 10.2535
+    },
+    {
+      "slug": "swing",
+      "title": "Where two arcs cross",
+      "narration": [
+        "Two sticks. Swing two arcs. Where they cross is the corner."
+      ],
+      "equations": [],
+      "start": 10.2535,
+      "end": 15.5957
+    },
+    {
+      "slug": "check",
+      "title": "CHECK",
+      "narration": [
+        "Then tape the diagonals: 114 7/8, 114 7/8, 126 15/16. A wrong corner reads 9 13/16."
+      ],
+      "equations": [],
+      "start": 15.5957,
+      "end": 29.035400000000003
+    },
+    {
+      "slug": "challenge",
+      "title": "BEAT IT",
+      "narration": [
+        "7 cuts from one roll. Mark it faster and truer."
+      ],
+      "equations": [],
+      "start": 29.0354,
+      "end": 33.5527
+    },
+    {
+      "slug": "teaser_cta",
+      "title": "THE FULL FILM",
+      "narration": [
+        "Every length is worked on screen in the full film, linked below."
+      ],
+      "equations": [],
+      "start": 33.5527,
+      "end": 38.6589
+    },
+    {
+      "slug": "teaser_outreach",
+      "title": "YOUR TURN",
+      "narration": [
+        "Think you can mark it truer? Prove it. Please do."
+      ],
+      "equations": [],
+      "start": 38.659,
+      "end": 43.659
+    }
+  ]
+}

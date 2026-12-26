@@ -112,6 +112,35 @@ def unfold_chain(chain: tuple[int, ...], edge_in: float = 72.0) -> list[tuple[li
     return out
 
 
+def tape(x: float) -> str:
+    """A length as it reads on a tape measure: whole inches and the nearest sixteenth (114 7/8)."""
+    s = round(abs(x) * 16)
+    whole, f = divmod(s, 16)
+    if not f:
+        return f"{whole}"
+    g = math.gcd(f, 16)
+    return f"{whole} {f // g}/{16 // g}" if whole else f"{f // g}/{16 // g}"
+
+
+def checks(net, folds) -> list[tuple[int, int, float]]:
+    """The check diagonals of a marked-out piece: every pair of its hubs (``net``, in order round the
+    piece) joined by neither an outside strut line nor a fold, as (i, j, length): the tape check that
+    certifies a layout before the cloth is cut. It catches a corner taken from the wrong crossing of
+    its two arcs, cloth that crept between marks, and small errors in several struts adding up."""
+    net = [np.asarray(p, float) for p in net]
+    n = len(net)
+    near = lambda a, b: float(np.linalg.norm(a - b)) < 1e-3
+    out = []
+    for i in range(n):
+        for j in range(i + 1, n):
+            if j - i in (1, n - 1):
+                continue
+            if any((near(a, net[i]) and near(b, net[j])) or (near(a, net[j]) and near(b, net[i])) for a, b in folds):
+                continue
+            out.append((i, j, float(np.linalg.norm(net[j] - net[i]))))
+    return out
+
+
 def _clip_low(ids, pts, V, z_cut):
     """The part of a flat face whose 3-D height is at least z_cut (the face is planar, so height is
     linear across it): a Sutherland-Hodgman clip on height."""

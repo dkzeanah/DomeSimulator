@@ -26,7 +26,6 @@ import os
 from pathlib import Path
 
 import launcher_common as lc
-import render_presets
 
 ROOT = Path(__file__).resolve().parent
 
@@ -172,7 +171,11 @@ def make_tool_nav(tk, ttk):
     return ToolNav
 
 
-def main() -> int:
+def main(*, tour=None) -> int:
+    # Building the stills presets evaluates the full lesson library. A live
+    # tour never exports a film and shouldn't wait for those calculations.
+    if tour is None:
+        import render_presets
     w = lc.build_widgets()
     tk, ttk = w["tk"], w["ttk"]
     LabeledEntry, LabeledCombo = w["LabeledEntry"], w["LabeledCombo"]
@@ -212,6 +215,10 @@ def main() -> int:
         root, text="DomeSim Launcher",
         font=("Segoe UI", 13, "bold"))
     header.pack(anchor="w", padx=12, pady=(8, 0))
+    if tour is None:
+        ttk.Button(root, text="Guided tour", command=lambda: run_module(
+            "showcase", [], "MacroAutomate guided tour")).place(
+                relx=1, x=-12, y=4, anchor="ne")
     header_help = ttk.Label(
         root, text="Pick a tool on the left, set it up, press its button. "
                    "3-D tools open fullscreen: Escape releases the mouse, "
@@ -1264,13 +1271,16 @@ def main() -> int:
 
     ttk.Separator(mc_preset_holder).pack(fill="x", pady=(0, 6))
     section(mc_preset_holder, "Video preset — reproduce a published render")
-    mc_preset = LabeledCombo(
-        mc_preset_holder, "Video preset",
-        render_presets.PRESET_LABELS, render_presets.PRESET_LABELS[0])
+    preset_labels = ["(live tour)"] if tour else render_presets.PRESET_LABELS
+    mc_preset = LabeledCombo(mc_preset_holder, "Video preset", preset_labels, preset_labels[0])
     mc_preset.pack(fill="x", pady=3)
-    action_help(mc_preset_holder, mc_preset, {
-        preset.label: preset.summary for preset in render_presets.PRESETS
-    })
+    if tour:
+        mc_preset.widget.configure(state="disabled")
+    else:
+        action_help(mc_preset_holder, mc_preset, {
+            preset.label: preset.summary for preset in render_presets.PRESETS
+        })
+        mc_preset.var.trace_add("write", apply_preset)
     note(mc_preset_holder,
          "Pick one and every field below fills in with the exact setup "
          "that produced that video — lesson, action, size, frame rate, "
@@ -1281,7 +1291,6 @@ def main() -> int:
          "rate moves every chapter boundary after it. You can still edit "
          "anything after applying a preset — the fields are only filled "
          "in, never locked.")
-    mc_preset.var.trace_add("write", apply_preset)
     ttk.Separator(mc_preset_holder).pack(fill="x", pady=(6, 2))
 
     def go_masterclass():
@@ -1355,7 +1364,9 @@ def main() -> int:
     voice_tabs = ttk.Notebook(voice_tab)
     voice_tabs.pack(fill="both", expand=True)
     from local_voice_studio.presentation_voice_gui import PresentationVoicePanel
-    presentation_voice = PresentationVoicePanel(voice_tabs, persist=not smoketest)
+    voice_options = {"library": tour.scratch / "takes"} if tour else {}
+    presentation_voice = PresentationVoicePanel(
+        voice_tabs, persist=not smoketest and tour is None, **voice_options)
     voice_tabs.add(presentation_voice, text="Presentation Voice — text to audio")
     t, body, foot = scrollable_tab("Local voice tools & recording", voice_tabs)
 
@@ -1364,7 +1375,7 @@ def main() -> int:
         # otherwise used by generic launch help and subprocess logs.
         is_voice = notebook.select() == str(voice_tab)
         is_workbench = is_voice and voice_tabs.select() == str(presentation_voice)
-        if is_workbench or any(visible() for visible in manual_reference_panels):
+        if tour or is_workbench or any(visible() for visible in manual_reference_panels):
             header_help.pack_forget()
             log_frame.pack_forget()
         else:
@@ -2606,10 +2617,11 @@ def main() -> int:
                  "already used are skipped, and repeated recordings are caught.")
     mv_box = tk.Text(mv_tab, height=6, wrap="none", font=("Consolas", 9))
     mv_box.pack(fill="x")
-    try:
-        mv_box.insert("1.0", (mv.HOME / "last-list.txt").read_text(encoding="utf-8"))
-    except OSError:
-        pass
+    if tour is None:
+        try:
+            mv_box.insert("1.0", (mv.HOME / "last-list.txt").read_text(encoding="utf-8"))
+        except OSError:
+            pass
 
     def mv_add(lines) -> None:
         current = mv_box.get("1.0", "end").strip()
@@ -2635,13 +2647,13 @@ def main() -> int:
     ttk.Button(mv_row, text="Clear", command=lambda: mv_box.delete("1.0", "end")).pack(side="left")
 
     section(mv_tab, "2. Build, or strengthen with more")
-    mv_name = LabeledEntry(mv_tab, "Your name", "Donovan Zeanah")
+    mv_name = LabeledEntry(mv_tab, "Your name", "" if tour else "Donovan Zeanah")
     mv_name.pack(fill="x", pady=2)
-    mv_own = tk.BooleanVar(value=(mv.PROJECT_DIR / "consent.json").is_file())
+    mv_own = tk.BooleanVar(value=tour is None and (mv.PROJECT_DIR / "consent.json").is_file())
     ttk.Checkbutton(mv_tab, variable=mv_own,
                     text="These are recordings of my own voice, and I'm allowed to use them"
                     ).pack(anchor="w", pady=(2, 4))
-    mv_status = ttk.Label(mv_tab, text=mv.summary(), justify="left", wraplength=730,
+    mv_status = ttk.Label(mv_tab, text="" if tour else mv.summary(), justify="left", wraplength=730,
                           style="Live.TLabel")
 
     def mv_refresh() -> None:
@@ -3214,6 +3226,13 @@ def main() -> int:
         else:
             append_log(f"no tab matching {wanted!r}; opening on the first")
 
+    if tour:
+        voice_tab_layout()
+        tour.attach(root, notebook, close_launcher, {
+            "wedge": rw_action, "size": sketch_claude_size,
+            "lesson": mc_lesson, "demo": demo, "stage": rs_stage, "book": wb_action,
+            "park": park_mode,
+        })
     root.mainloop()
     return 0
 

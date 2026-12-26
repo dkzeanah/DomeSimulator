@@ -2190,6 +2190,7 @@ def _build() -> tuple[Token, ...]:
         *_jacket_tokens(),
         *_jacket_overfit_tokens(),
         *_jacket_cut72_tokens(),
+        *_marking_tokens(),
 
         # -- build choices ---------------------------------------------
         Token("jig.head_overfit_in", "stock deliberately left long",
@@ -3535,6 +3536,14 @@ def _jacket_cut72_tokens() -> list[Token]:
     from dome_cover.jacket_cut72 import token_values
     vals = token_values()
     return [Token(name, "the owner's original cut within the roll: " + name.split(".", 1)[1], lambda name=name: vals[name])
+            for name in vals]
+
+
+def _marking_tokens() -> list[Token]:
+    """Marking the jacket out on the cloth (``dome_cover.marking``): lengths, arcs and check diagonals."""
+    from dome_cover.marking import token_values
+    vals = token_values()
+    return [Token(name, "marking the jacket out: " + name.split(".", 1)[1], lambda name=name: vals[name])
             for name in vals]
 
 

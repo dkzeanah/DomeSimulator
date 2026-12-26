@@ -16,6 +16,7 @@ from .lesson_cabin_irori import CABIN_IRORI_LESSON
 from .lesson_ten_thousand_days import CABIN_TEN_THOUSAND_DAYS_LESSON
 from .lesson_cloth_ground import CABIN_CLOTH_AND_GROUND_LESSON
 from .lesson_pumpkin_suit import CABIN_PUMPKIN_SUIT_LESSON
+from .lesson_mark_out import CABIN_MARK_OUT_LESSON
 from .lesson_cabin_panel_method import CABIN_PANEL_METHOD_LESSON
 from .lesson_cabin_shop import CABIN_SHOP_LESSON
 from .lesson_seam_climate import CABIN_SEAM_CLIMATE_LESSON
@@ -67,6 +68,7 @@ from .lesson_rings import RINGS_LESSON
 from .lesson_smart_dome import SMART_DOME_LESSON
 from .lessons import TWO_V_LESSON, Lesson
 from .lesson_sketch_gpt_episode import SKETCH_GPT_EPISODE
+from .lesson_showcase import TOUR
 
 
 LESSONS: dict[str, Lesson] = {
@@ -91,13 +93,13 @@ LESSONS: dict[str, Lesson] = {
                    CABIN_LINSEED_OIL_LESSON, CABIN_IRORI_LESSON,
                    CABIN_TEN_THOUSAND_DAYS_LESSON,
                    CABIN_CLOTH_AND_GROUND_LESSON,
-                   CABIN_PUMPKIN_SUIT_LESSON,
+                   CABIN_PUMPKIN_SUIT_LESSON, CABIN_MARK_OUT_LESSON,
                    CABIN_SEAM_CLIMATE_LESSON, CABIN_PANEL_METHOD_LESSON,
                    CABIN_SHOP_LESSON, CABIN_CELL_WALL_LESSON,
                    SKY_WEB_LESSON, EVERY_PIECE_LESSON, CABIN_STYLES_LESSON,
                    WEDGE_BEYOND_LESSON, WEDGE_GRAMMAR_LESSON,
                    STAPLE_LESSON, PROMO_LESSON,
-                   TRIANGLE_FILL_LESSON, SKETCH_GPT_EPISODE,
+                   TRIANGLE_FILL_LESSON, SKETCH_GPT_EPISODE, TOUR,
                    RINGS_LESSON, SMART_DOME_LESSON)
 }
 

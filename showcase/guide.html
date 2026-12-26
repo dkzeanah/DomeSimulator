@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DomeSim field guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f1;color:#123431;font:17px/1.55 "Segoe UI",sans-serif}
+header{background:#103632;color:white}
+header>div,main{max-width:1060px;margin:auto;padding:32px}
+header>div{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px}
+small{color:#ffca81;letter-spacing:.18em;font-weight:700}
+h1{font:500 clamp(38px,5vw,65px)/1.06 Georgia,serif;margin:12px 0}
+header p{color:#e6efe6;margin-bottom:0}
+figure{margin:0;aspect-ratio:2.58;overflow:hidden;border-radius:8px;background:#a2bed7}
+img{width:185%;margin:-40.5% 0 0 -47%}
+nav{display:flex;gap:10px 24px;flex-wrap:wrap;margin:0 0 24px}
+a{color:#126b5c;font-weight:600;text-underline-offset:4px}
+.tools{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+button,input{font:inherit;border:1px solid #90a9a2;border-radius:6px;padding:10px 14px}
+input{flex:1;min-width:180px;color:inherit;background:white}
+button{background:#174b45;color:white;cursor:pointer}
+button:hover{background:#21665d}
+details{border-top:1px solid #c1cec7;scroll-margin-top:16px}
+summary{padding:16px 4px;cursor:pointer;font-weight:650}
+summary::marker,li::marker{color:#b35a20}
+summary span{display:inline-block;font-size:.87em;font-weight:600;color:#426763;width:28%}
+details[open] summary{color:#0b7466}
+details p{margin:0 16px 22px;padding:12px 18px;border-left:4px solid #d58536;background:#f3ead8}
+ol{margin:0 18px 30px;padding-left:28px}
+li{padding:6px 12px}
+li strong{display:block}
+footer{border-top:1px solid #c1cec7;padding-top:30px;margin-top:12px;font-size:.92em}
+@media(max-width:740px){
+header>div{display:block}header>div,main{padding:22px}
+figure{margin-top:24px}summary span{display:block;width:auto;margin-bottom:2px}
+summary{list-style:none}summary span:after{content:"  +"}details[open] span:after{content:"  −"}
+details p,ol{margin-left:0;margin-right:0}li{padding-right:0}
+}
+@media print{header{color:inherit;background:white}header p,small{color:inherit}
+header>div{display:block}figure,nav,.tools,footer{display:none}li,summary{break-inside:avoid}}
+</style>
+<header id="top"><div>
+<section><small>DOMESIM &nbsp; / &nbsp; FIELD GUIDE</small>
+<h1>From frame to finished dome</h1>
+<p>Start in the DomeSim Launcher. Find the tool by its sidebar name, open it and follow the steps below. Each shortcut belongs to the window shown.</p></section>
+<figure><img src="data:image/jpeg;base64,{{photo}}" alt="The wedge dome on its foundation in the DomeSim world"></figure>
+</div></header>
+<main>
+<nav aria-label="Popular chapters"><a href="#sketch">Dome Sketch</a><a href="#forge">Panel Creator</a>
+<a href="#infill">Triangle Infill</a><a href="#world">3D world</a><a href="#director">Director</a><a href="#library">Library</a></nav>
+<p>To watch the steps on a configured Windows computer, click <b>Guided tour</b> in the launcher. Choosing a chapter pauses playback. Press <b>Next</b> to advance one step or <b>Resume</b> for automatic playback. Use the regular apps to save your own work.</p>
+<div class="tools"><input aria-label="Search the guide" type="search" placeholder="Search tools, actions and shortcuts">
+<button type="button">Expand all</button></div>
+<p role="status" hidden>No matches. Try “jig”, “cost” or “skin”.</p>
+{{chapters}}
+<footer><a href="#top">Back to top</a> &nbsp; / &nbsp; Use the model to explore design choices. Project-specific engineering and fabrication checks are separate.</footer>
+</main>
+<script>
+const chapters = [...document.querySelectorAll('details')];
+const search = document.querySelector('input'), toggle = document.querySelector('button');
+function expand(open) {
+  for (const chapter of chapters) chapter.open = !chapter.hidden && open;
+  toggle.textContent = open ? 'Collapse all' : 'Expand all';
+}
+function filter() {
+  const value = search.value.trim().toLowerCase();
+  for (const chapter of chapters) chapter.hidden = !chapter.textContent.toLowerCase().includes(value);
+  document.querySelector('[role=status]').hidden = chapters.some(c => !c.hidden);
+  expand(!!value);
+}
+search.addEventListener('input',filter);
+toggle.onclick = () => expand(toggle.textContent === 'Expand all');
+function reveal(id) {
+  const chapter = document.getElementById(id);
+  if (chapter && chapter.tagName === 'DETAILS') {
+    search.value = ''; filter(); chapter.open = true; chapter.scrollIntoView();
+  }
+}
+for (const link of document.querySelectorAll('nav a')) link.onclick = () => reveal(link.hash.slice(1));
+window.addEventListener('hashchange', () => reveal(location.hash.slice(1)));
+window.addEventListener('beforeprint', () => {search.value='';filter();expand(true)});
+reveal(location.hash.slice(1));
+</script>
+</html>
