@@ -125,3 +125,8 @@ tmp/sketch-claude-drafts/
 
 # the owner's own unlocked Dome Sketch (mysketch/serve.py), kept apart from the website's copy
 mysketch/
+
+# >>> repopublisher: files kept out of the repository
+/tmp/brushreel/
+/tmp/lesson-stills/
+# <<< repopublisher

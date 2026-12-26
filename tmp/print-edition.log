@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Don\Desktop\DomeSimulator\wedge_book\print_edition.py", line 882, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Don\Desktop\DomeSimulator\wedge_book\print_edition.py", line 869, in main
+    path = build()
+           ^^^^^^^
+  File "C:\Users\Don\Desktop\DomeSimulator\wedge_book\print_edition.py", line 682, in build
+    pages = measure(working, entries)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Don\Desktop\DomeSimulator\wedge_book\print_edition.py", line 600, in measure
+    import pymupdf
+ModuleNotFoundError: No module named 'pymupdf'
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html

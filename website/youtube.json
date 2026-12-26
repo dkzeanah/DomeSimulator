@@ -1,5 +1,44 @@
 {
  "_about": "Each film's YouTube copy, by its library slug. Written by website/scripts/youtube_upload.py; the film pages play these. A film not in episodes.json also carries its own title and copy.",
+ "2v-masterclass": {
+  "id": "vPg5CMZYSZc"
+ },
+ "assembly-line-energy-masterclass": {
+  "id": "ffGtK1xEt9E"
+ },
+ "beyond-the-dome-building-with-wedges": {
+  "id": "7IGQSBemI9Q"
+ },
+ "cabin-2v-geodesic-masterclass": {
+  "id": "Wb2VeoV_p0o"
+ },
+ "cabin-dome-house-lookbook": {
+  "id": "28PZNQsBrRQ"
+ },
+ "cabin-stem-cell-hero-cut": {
+  "id": "WwmH23GiBVU"
+ },
+ "cabin-stem-cell-utility-core-build": {
+  "id": "Q6ZUpywxdzw"
+ },
+ "cabin-the-seam-does-four-jobs": {
+  "id": "VpHr4_B0hSM"
+ },
+ "cabin-the-vance-network-mini-series": {
+  "id": "UMXS-yd6vMo"
+ },
+ "cabin-two-trees-all-at-once": {
+  "id": "2fizzwcZE-U"
+ },
+ "closing-the-triangle": {
+  "id": "_DUO2IAtBaw"
+ },
+ "concept-wedge-coverage": {
+  "id": "scn7mR5QcPA"
+ },
+ "dome-kickstarter": {
+  "id": "yL4FgsskrVY"
+ },
  "dome_case_bare_shell": {
   "id": "yENbgHmBxns"
  },
@@ -8,6 +47,9 @@
  },
  "dome_case_energy": {
   "id": "m8owjwM-2IE"
+ },
+ "dome_case_financing": {
+  "id": "stqhGntr7Dw"
  },
  "dome_case_manufacturing": {
   "id": "PXRYj9ZJ6Jc"
@@ -21,10 +63,364 @@
  "dome_case_resilience": {
   "id": "t92jsOqGk_U"
  },
+ "dome_case_triangles": {
+  "id": "ZFtwNWdk6vk"
+ },
  "dome_case_utility_core": {
   "id": "hqqhQ3EN3sQ"
  },
  "dome_housing_case": {
   "id": "P3IWHDupDfY"
+ },
+ "eight-cuts-to-a-house": {
+  "id": "kdLrJCBVqeE"
+ },
+ "every-dome-in-the-world": {
+  "id": "cg4rNHu3brY"
+ },
+ "every-piece-numbered": {
+  "id": "30lvSTuASSs"
+ },
+ "frankendome-build": {
+  "id": "DQeR8lP_iHI"
+ },
+ "frankendome-montage": {
+  "id": "LdqazX8Nq_c"
+ },
+ "hex-dome-masterclass": {
+  "id": "mKwpjp5kxUY"
+ },
+ "hubless-compound-cut": {
+  "id": "70sX-I8Bgg0"
+ },
+ "linseed-oil-for-a-dome": {
+  "id": "Mjdp6MBrtfg"
+ },
+ "sketch-claude-level-with-me-s01e01-half-the-fold": {
+  "id": "GfdTD-jfE_Y"
+ },
+ "sketch-claude-level-with-me-s01e02-load-path": {
+  "id": "FDeDJmiGYhc"
+ },
+ "sketch-claude-level-with-me-s01e03-frequency": {
+  "id": "E4EimR6dj6w"
+ },
+ "sketch-claude-level-with-me-s01e04-play-house": {
+  "id": "tB62rGSIaIY"
+ },
+ "sketch-claude-level-with-me-s01e05-debugging": {
+  "id": "SikFUJ-FIiI"
+ },
+ "sketch-claude-level-with-me-s01e06-tension-and-compression": {
+  "id": "8BfATrzM7gA"
+ },
+ "sketch-claude-level-with-me-s01e07-the-hub-that-isn-t-there": {
+  "id": "mOg08eqevuk"
+ },
+ "sketch-claude-level-with-me-s01e08-pinwheel": {
+  "id": "SiN04MV_3bo"
+ },
+ "sketch-claude-level-with-me-s01e09-the-last-panel": {
+  "id": "AMHtbpF59VQ"
+ },
+ "sketch-claude-level-with-me-s01e10-the-storm": {
+  "id": "cKhYH8PxHOw"
+ },
+ "storytime-my-own-home": {
+  "id": "wIIPo2eptX8"
+ },
+ "ten-dome-builds-master-20260829-135242-chatgpt": {
+  "id": "6-KYR8kx8Dw"
+ },
+ "the-20-dollar-pine": {
+  "id": "0NaDAqWXNw8"
+ },
+ "the-40-hour-cabin-cold-open": {
+  "id": "IysSJnSo-YY",
+  "title": "The 40 Hour Cabin -- cold open",
+  "description": "# The 40 Hour Cabin -- cold open\n\nLandscape: `the-40-hour-cabin-cold-open-v2.mp4`  \nPhone: `the-40-hour-cabin-cold-open-vertical-v2.mp4`  \nLength: 11.0 s. Picture from the Cabin World (`wedge_book.cold_open`); every member is the raw-wedge solver's. Music: an original cue synthesised by `two_v_demo.score` -- no samples, no licence.\n\n## YouTube\n\n**Title:** The 40 Hour Cabin: a dome from one log\n\nOne log, ripped into 8 wedges with a chainsaw. 120 of them make this dome.\n\nFrom *Geodesic Dome Wedge Method: The 40 Hour Cabin* by Donovan Zeanah.\n\n0:00 the end grain  \n0:01 the crane  \n0:08 the reveal\n\n#geodesicdome #cabinbuild #chainsawmilling #timberframe #buildyourowncabin #offgrid #woodworking #tinyhome #domehome #diy\n\n## Facebook\n\nOne log, ripped into 8 wedges with a chainsaw. 120 of them make this dome. The 40 Hour Cabin, by Donovan Zeanah.\n\n#geodesicdome #cabinbuild #chainsawmilling #timberframe #buildyourowncabin #offgrid #woodworking #tinyhome #domehome #diy\n\n## Instagram / TikTok / Shorts\n\nOne log, ripped into 8 wedges with a chainsaw. 120 of them make this dome.\n\n#geodesicdome #cabinbuild #chainsawmilling #timberframe #buildyourowncabin #offgrid #woodworking #tinyhome #domehome #diy\n\n## Numbers used\n\n* wedges per log section: `cabin_world.landmarks().splits` = 8\n* members in the dome: `systems.build_clock()['members']` = 120",
+  "chapters": [
+   {
+    "t": 0,
+    "title": "the end grain"
+   },
+   {
+    "t": 1,
+    "title": "the crane"
+   },
+   {
+    "t": 8,
+    "title": "the reveal"
+   }
+  ],
+  "duration": 11.0,
+  "series": "Films"
+ },
+ "the-house-that-was-a-tree": {
+  "id": "NahiV_EQeLo"
+ },
+ "the-panel-method-3v-dome": {
+  "id": "X0eEkZNqevo"
+ },
+ "the-shop-the-campaign-buys": {
+  "id": "QLQTrsS_Y_c"
+ },
+ "the-sky-web": {
+  "id": "xBeD3BT2pmA"
+ },
+ "the-staple-house": {
+  "id": "xUqQeb4lLQw"
+ },
+ "the-wedge-as-a-structural-member": {
+  "id": "shg1R8-PROw",
+  "title": "The Wedge as a Structural Member",
+  "description": "The wedge's natural home.\n\nThe dome on this hill is a two-frequency geodesic, and it is the perfect building for a split wedge, for four reasons at once. It needs only two stick lengths, which is what a bucked log makes. It loads every member along its grain, which is the one thing a wedge is superb at. The angle split out of the log, 45 degrees, is exactly the seam budget the dome spends. And it is coarse enough to forgive a variable stick. 120 members, two lengths, and the member is more general than the dome.",
+  "chapters": [
+   {
+    "t": 0,
+    "title": "Why a two-frequency dome"
+   },
+   {
+    "t": 39,
+    "title": "Area was never the argument"
+   },
+   {
+    "t": 72,
+    "title": "The connection makes the structure"
+   },
+   {
+    "t": 105,
+    "title": "Mirror the wedge, reverse the taper"
+   },
+   {
+    "t": 135,
+    "title": "What the shape wants to become"
+   },
+   {
+    "t": 167,
+    "title": "Which split, for which job"
+   },
+   {
+    "t": 205,
+    "title": "A second moment is not a load"
+   },
+   {
+    "t": 236,
+    "title": "Do the one thing"
+   },
+   {
+    "t": 255,
+    "title": "Follow the experiments"
+   }
+  ],
+  "duration": 276.0,
+  "series": "Films"
+ },
+ "the-wedge-dome-explained": {
+  "id": "052aHy1N1hI"
+ },
+ "web-2v-geodesic-masterclass": {
+  "id": "G2FlUYg0XnU",
+  "title": "2V Geodesic Masterclass",
+  "description": "Your 72 in and 63.5 in members are already telling us the sphere.\n\nA 2V dome does not ask its two strut classes to be in the golden ratio.",
+  "chapters": [
+   {
+    "t": 0,
+    "title": "The question hidden in two boards"
+   },
+   {
+    "t": 22,
+    "title": "Why domes triangulate"
+   },
+   {
+    "t": 44,
+    "title": "The five regular starting points"
+   },
+   {
+    "t": 66,
+    "title": "Where the golden ratio really lives"
+   },
+   {
+    "t": 93,
+    "title": "Put the icosahedron on a unit sphere"
+   },
+   {
+    "t": 113,
+    "title": "Split every parent edge in half"
+   },
+   {
+    "t": 132,
+    "title": "Project the midpoints outward"
+   },
+   {
+    "t": 152,
+    "title": "Measure and group every chord"
+   },
+   {
+    "t": 173,
+    "title": "Four routes to the same answer"
+   },
+   {
+    "t": 199,
+    "title": "Audit the 72 in / 63.5 in dome"
+   },
+   {
+    "t": 220,
+    "title": "From radius to a cut list"
+   },
+   {
+    "t": 242,
+    "title": "Panels, hubs, and build sequence"
+   },
+   {
+    "t": 266,
+    "title": "Close the measurement loop"
+   },
+   {
+    "t": 289,
+    "title": "The whole transformation"
+   }
+  ],
+  "duration": 308.0,
+  "series": "Masterclasses"
+ },
+ "which-way-the-seam-breathes": {
+  "id": "4QURC1irlI0",
+  "title": "Which Way the Seam Breathes",
+  "description": "Which way should the seam breathe?\n\nEvery one of this dome's 55 seams has a channel inside it. Air can go in through it, out through it, round in a loop, through a desiccant or past one, over a cold plate or a warm one. That is a lot of choices. This film works out which one to make, and when, from one number.",
+  "chapters": [
+   {
+    "t": 0,
+    "title": "One channel, many jobs"
+   },
+   {
+    "t": 25,
+    "title": "Inner skin, outer skin"
+   },
+   {
+    "t": 61,
+    "title": "A plate is a heat pump"
+   },
+   {
+    "t": 93,
+    "title": "Compare dew points, not humidity"
+   },
+   {
+    "t": 129,
+    "title": "Will it condense?"
+   },
+   {
+    "t": 156,
+    "title": "Fifteen to twenty degrees colder"
+   },
+   {
+    "t": 192,
+    "title": "Plate first, wood second"
+   },
+   {
+    "t": 226,
+    "title": "Seven modes"
+   },
+   {
+    "t": 258,
+    "title": "The weathers we assumed"
+   },
+   {
+    "t": 281,
+    "title": "What the controller chose"
+   },
+   {
+    "t": 308,
+    "title": "The loop and the purge"
+   },
+   {
+    "t": 337,
+    "title": "The dome's levels, from the solver"
+   },
+   {
+    "t": 365,
+    "title": "The ring that cannot drain"
+   },
+   {
+    "t": 392,
+    "title": "Condense low, drain at the rim"
+   },
+   {
+    "t": 426,
+    "title": "Warm air rises"
+   },
+   {
+    "t": 453,
+    "title": "Why the desiccant stays out of the seams"
+   },
+   {
+    "t": 487,
+    "title": "And it cannot be dried where it sits"
+   },
+   {
+    "t": 512,
+    "title": "Two drawers and a gate"
+   },
+   {
+    "t": 544,
+    "title": "What the desiccant will not do"
+   },
+   {
+    "t": 571,
+    "title": "The stove's heat, never its air"
+   },
+   {
+    "t": 601,
+    "title": "The layout"
+   },
+   {
+    "t": 630,
+    "title": "A correction: the cap never opens"
+   },
+   {
+    "t": 662,
+    "title": "In at the crown, under the cap"
+   },
+   {
+    "t": 689,
+    "title": "Down the seams, out facing the ground"
+   },
+   {
+    "t": 726,
+    "title": "In winter the air falls by itself"
+   },
+   {
+    "t": 768,
+    "title": "The water leaves by the same door"
+   },
+   {
+    "t": 802,
+    "title": "Two ways, both doors at the bottom"
+   },
+   {
+    "t": 833,
+    "title": "Where it stops working"
+   },
+   {
+    "t": 862,
+    "title": "Dew point decides"
+   },
+   {
+    "t": 885,
+    "title": "Do the one thing"
+   },
+   {
+    "t": 904,
+    "title": "Follow the experiments"
+   }
+  ],
+  "duration": 0.0,
+  "series": "Films"
+ },
+ "why-build-this-way": {
+  "id": "KdnHmawUr7Y"
+ },
+ "zome-construction-masterclass": {
+  "id": "c5hWlxIG09Q"
  }
 }

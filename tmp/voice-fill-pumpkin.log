@@ -1,0 +1,9 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+voices for cabin_pumpkin_suit: 9 of 12 cached; 3 to make
+  10: voiced (209,088 bytes)
+  11: refused (NoAudioReceived), try 1 of 200; waiting 15 s
+  11: voiced (120,096 bytes)
+  12: refused (NoAudioReceived), try 1 of 200; waiting 15 s
+  12: voiced (174,816 bytes)
+True

@@ -1,0 +1,54 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.10)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+294 figures: 260 film frames, 30 solver shots, 4 drawings
+  why_build: 3 frames
+  wedge: 6 frames
+  why: 7 frames
+  world: 13 frames
+  harvest: 3 frames
+  all_domes: 14 frames
+  pine_value: 2 frames
+  cuts: 4 frames
+  build: 12 frames
+  seed_pitch: 28 frames
+  line: 4 frames
+  zome: 9 frames
+  module_build: 5 frames
+  byod: 11 frames
+  look: 1 frames
+  hex: 7 frames
+  hype6: 1 frames
+  scratch: 15 frames
+  dome_park: 17 frames
+  cabin_wedge_explained: 9 frames
+  cabin_sky_web: 7 frames
+  cabin_styles: 13 frames
+  cabin_every_piece: 11 frames
+  cabin_seam_climate: 10 frames
+  master: 6 frames
+  cabin_linseed_oil: 2 frames
+  cabin_irori: 3 frames
+  2v: 5 frames
+  cabin_panel_method: 13 frames
+  hype: 4 frames
+  world_chatgpt: 1 frames
+  kick: 4 frames
+  kick2: 3 frames
+  pitch_hero: 2 frames
+  franken: 4 frames
+  hype3: 1 frames
+  solver: 26 figures
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Don\Desktop\DomeSimulator\wedge_book\paper.py", line 204, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Don\Desktop\DomeSimulator\wedge_book\paper.py", line 198, in main
+    validate_paper()
+  File "C:\Users\Don\Desktop\DomeSimulator\wedge_book\paper.py", line 162, in validate_paper
+    assert not missing, f"{len(missing)} figures have no paper version: {missing[:6]}"
+           ^^^^^^^^^^^
+AssertionError: 4 figures have no paper version: ['grammar-families', 'grammar-composite', 'grammar-dyad', 'grammar-archetypes']
+copied drawings: ['seam-section', 'mast-and-floor', 'floating-dome', 'breathing-cap']
+made 286, credited 26
